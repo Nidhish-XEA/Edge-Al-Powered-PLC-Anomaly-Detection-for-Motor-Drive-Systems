@@ -1,0 +1,51 @@
+CWRU .mat files
+       ↓
+Continuous vibration signals
+       ↓
+WINDOWING
+WINDOW_SIZE = 1024
+STRIDE = 512
+       ↓
+45,273 windows
+       ↓
+┌───────────────────────────────────┐
+│ ONE WINDOW                        │
+│                                   │
+│ 1,024 vibration samples           │
+│          ↓                        │
+│ Conv1D: 8 filters, kernel 9       │
+│          ↓                        │
+│ 8 feature maps                    │
+│          ↓                        │
+│ MaxPooling                        │
+│          ↓                        │
+│ Conv1D: 16 filters, kernel 5      │
+│          ↓                        │
+│ 16 feature maps                   │
+│          ↓                        │
+│ GlobalAveragePooling              │
+│          ↓                        │
+│ 16 numbers                        │
+│          ↓                        │
+│ Dense(6)                          │
+│          ↓                        │
+│ 6 class outputs                   │
+└───────────────────────────────────┘
+       ↓
+Prediction
+       ↓
+Compare with actual class
+       ↓
+Loss
+       ↓
+Backpropagation
+       ↓
+Update the 838 parameters
+       ↓
+Next batch
+       ↓
+Eventually all training windows
+       ↓
+Next epoch
+       ↓
+... × 15
