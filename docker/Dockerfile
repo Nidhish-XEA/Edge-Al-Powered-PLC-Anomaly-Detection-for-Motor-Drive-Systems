@@ -2,7 +2,7 @@
 FROM python:3.12-slim
 
 # Install only pure numpy and psutil as required
-RUN pip install --no-cache-dir numpy psutil
+RUN pip install --no-cache-dir numpy psutil pymodbus==3.7.4
 
 WORKDIR /app
 ENV PYTHONPATH=/app
@@ -15,7 +15,9 @@ COPY src/data/preprocess.py /app/src/data/
 COPY src/inference/edge_engine.py /app/src/inference/
 COPY results/models/anomaly_vib_v1.npz /app/results/models/
 COPY results/models/anomaly_vib_v1.json /app/results/models/
+COPY src/inference/__init__.py /app/src/inference/
 COPY docker/container_replay.py /app/docker/
+COPY docker/edge_runner.py /app/docker/
 COPY docker/data/ /app/docker/data/
 
 # Default entrypoint runs the replay benchmark

@@ -141,7 +141,7 @@ if model_info:
     st.sidebar.markdown(f"**Sampling Rate:** `{model_info.get('fs_nominal_hz', 64000)} Hz`")
     st.sidebar.markdown(f"**Window Size:** `{model_info.get('window_samples', 16000)} samples (0.25 s)`")
     st.sidebar.markdown(f"**Model Artifact Size:** `{model_info.get('size_kb', 4.31)} KB`")
-    train_bearings = ", ".join(model_info.get("train_bearings", []))
+    train_bearings = ", ".join(model_info.get("train_healthy_bearings", []))
     st.sidebar.markdown(f"**Train Bearings:** `{train_bearings}`")
 else:
     st.sidebar.warning("Model metadata not found at `results/models/`")

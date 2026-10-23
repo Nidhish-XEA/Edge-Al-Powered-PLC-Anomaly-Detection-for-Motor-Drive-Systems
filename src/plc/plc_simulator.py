@@ -100,8 +100,12 @@ class PlcSimulator:
 
     def _scan_loop(self) -> None:
         """Periodic PLC scan cycle (50 ms interval, keyed on stream time)."""
-        # Use an internal client connection to execute the scan cycle
-        client = ModbusTcpClient(self.host, port=self.port)
+        # When the server binds to a wildcard address (0.0.0.0 / ::) the
+        # internal client must connect to the loopback address instead;
+        # connecting to 0.0.0.0 as a destination fails on Windows.
+        _WILDCARDS = {"0.0.0.0", "::", ""}
+        scan_host = "127.0.0.1" if self.host in _WILDCARDS else self.host
+        client = ModbusTcpClient(scan_host, port=self.port)
         retry_count = 0
         while not client.connect() and not self._stop_event.is_set():
             time.sleep(0.05)
@@ -170,8 +174,7 @@ class PlcSimulator:
                         client.write_coil(1, new_coil_maint)
 
             except Exception as e:
-                if not self._stop_event.is_set():
-                    logger.error("Scan loop error: %s", e)
+                logger.warning("Scan loop error: %s", e)
 
             elapsed = time.perf_counter() - t0
             sleep_time = max(0.002, 0.05 - elapsed)

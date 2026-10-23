@@ -36,6 +36,8 @@ MODEL_PATH = ROOT / "results" / "models" / "anomaly_vib_v1.npz"
 LIVE_CSV = ROOT / "results" / "demo" / "live.csv"
 
 PLAYLIST_BEARINGS = ["K005", "KA04", "KB23", "K006", "KA16"]
+TEST16_BEARINGS   = ["K005", "KA04", "KB23", "KB24", "KA16", "KI04", "K006"]
+TEST16_NOTE       = "test bearing, never used in training"
 
 STATE_NAMES = {0: "NORMAL", 1: "WARNING", 2: "ALARM"}
 
@@ -55,6 +57,7 @@ def _init_live_csv(csv_path: Path) -> None:
                 "health_pct",
                 "alarm_state",
                 "latency_us",
+                "note",
             ])
 
 
@@ -68,6 +71,7 @@ def _append_live_csv(
     health_pct: float,
     alarm_state: int,
     latency_us: float,
+    note: str = "",
 ) -> None:
     ts = datetime.now().isoformat(timespec="milliseconds")
     with csv_path.open("a", newline="", encoding="utf-8") as f:
@@ -82,6 +86,7 @@ def _append_live_csv(
             f"{health_pct:.2f}",
             alarm_state,
             f"{latency_us:.1f}",
+            note,
         ])
 
 
@@ -100,6 +105,20 @@ def get_playlist_files(index_df: pd.DataFrame) -> list[tuple[str, Path]]:
     return playlist
 
 
+def get_test16_files(index_df: pd.DataFrame) -> list[tuple[str, Path]]:
+    """Select one representative file per bearing for the test16 playlist."""
+    playlist = []
+    for b in TEST16_BEARINGS:
+        subset = index_df[index_df["bearing"] == b]
+        if not subset.empty:
+            row = subset.iloc[0]
+            full_path = ROOT / Path(row["path"])
+            playlist.append((b, full_path))
+        else:
+            print(f"Warning: bearing {b} not found in file index (skipping from test16).")
+    return playlist
+
+
 def run_recording(
     engine: EdgeEngine,
     rec_path: Path,
@@ -107,6 +126,7 @@ def run_recording(
     speed: float,
     live_csv_path: Path,
     chunk_size: int = 1600,
+    note: str = "",
 ) -> None:
     """Process a single recording file through the engine."""
     _init_live_csv(live_csv_path)
@@ -151,6 +171,7 @@ def run_recording(
                 health_pct=hpct,
                 alarm_state=state,
                 latency_us=lat,
+                note=note,
             )
 
             state_str = STATE_NAMES.get(state, str(state))
@@ -167,6 +188,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--bearing", help="Bearing code to stream (e.g. K005, KA04)")
     parser.add_argument("--file", "--recording", dest="file", help="Path or filename to MAT recording")
     parser.add_argument("--playlist", action="store_true", help="Run preset playlist of healthy & damaged bearings")
+    parser.add_argument("--test16", action="store_true", help="Run test16 playlist (test bearings only, never used in training): K005,KA04,KB23,KB24,KA16,KI04,K006")
     parser.add_argument("--speed", type=float, default=1.0, help="Replay speed multiplier (default: 1.0, 0 = unthrottled)")
     parser.add_argument("--loop", action="store_true", help="Loop playlist or file continuously")
     parser.add_argument("--plc-host", default="127.0.0.1", help="Modbus PLC host")
@@ -184,7 +206,11 @@ def main(argv: list[str] | None = None) -> None:
 
     # Determine files to run
     file_list: list[tuple[str, Path]] = []
-    if args.playlist:
+    use_test16 = False
+    if args.test16:
+        file_list = get_test16_files(index_df)
+        use_test16 = True
+    elif args.playlist:
         file_list = get_playlist_files(index_df)
     elif args.file:
         fpath = Path(args.file)
@@ -236,6 +262,7 @@ def main(argv: list[str] | None = None) -> None:
         iteration += 1
         print(f"\n--- Sequence Iteration {iteration} ---")
         for bearing, fpath in file_list:
+            note = TEST16_NOTE if use_test16 else ""
             run_recording(
                 engine=engine,
                 rec_path=fpath,
@@ -243,6 +270,7 @@ def main(argv: list[str] | None = None) -> None:
                 speed=args.speed,
                 live_csv_path=LIVE_CSV,
                 chunk_size=args.chunk_size,
+                note=note,
             )
         if not args.loop:
             break

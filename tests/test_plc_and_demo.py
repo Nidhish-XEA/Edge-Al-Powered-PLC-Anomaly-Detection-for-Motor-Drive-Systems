@@ -194,6 +194,7 @@ def test_end_to_end_demo_live_csv(tmp_path, plc_server):
             "health_pct",
             "alarm_state",
             "latency_us",
+            "note",
         ]
         assert reader.fieldnames == expected_cols
         rows = list(reader)
@@ -221,3 +222,53 @@ def test_end_to_end_demo_live_csv(tmp_path, plc_server):
     # In all 3 recordings, K005 stays strictly in NORMAL
     assert all(s == 0 for s in k005_states), f"K005 had non-zero states: {[s for s in k005_states if s != 0]}"
     assert any(s == 2 for s in ka04_states), "Damaged KA04 should trigger ALARM (2)"
+
+
+def test_plc_wildcard_host_heartbeat_and_alarm_coil():
+    """Simulator bound on 0.0.0.0: HR0 must increment and Coil 0 must follow HR4==2.
+
+    Regression test for the scan-loop bug where connecting to 0.0.0.0 as a
+    TCP destination failed on Windows, leaving HR0 frozen and coils unmanaged.
+    """
+    test_port = 5049
+    sim = PlcSimulator(host="0.0.0.0", port=test_port)
+    sim.start(block=False)
+    time.sleep(0.4)  # allow server to bind and scan loop to connect
+
+    client = PlcClient(host="127.0.0.1", port=test_port)
+    assert client.connect(), "Could not connect to simulator on 0.0.0.0"
+
+    # 1. HR0 must be counting (not frozen at 0)
+    r1 = client.read_all()
+    assert r1 is not None
+    hb1 = r1["heartbeat"]
+    time.sleep(1.0)
+    r2 = client.read_all()
+    assert r2 is not None
+    hb2 = r2["heartbeat"]
+    assert hb2 > hb1, (
+        f"Heartbeat did not increment over 1 s on 0.0.0.0 host "
+        f"(hb1={hb1}, hb2={hb2}); scan-loop likely failed to connect"
+    )
+
+    # 2. Coil 0 must follow HR4 == 2 (ALARM)
+    client.write_inference(window_index=1, anomaly_score=30.0,
+                           health_pct=20.0, alarm_state=2, latency_us=500)
+    time.sleep(0.15)
+    r3 = client.read_all()
+    assert r3["alarm_state"] == 2
+    assert r3["alarm_coil"] is True, (
+        "Coil 0 did not assert on ALARM when simulator bound on 0.0.0.0"
+    )
+
+    # 3. Coil 0 clears on NORMAL
+    client.write_inference(window_index=2, anomaly_score=5.0,
+                           health_pct=95.0, alarm_state=0, latency_us=100)
+    time.sleep(0.15)
+    r4 = client.read_all()
+    assert r4["alarm_coil"] is False, "Coil 0 should clear when back to NORMAL"
+
+    client.close()
+    sim.stop()
+    time.sleep(0.1)
+

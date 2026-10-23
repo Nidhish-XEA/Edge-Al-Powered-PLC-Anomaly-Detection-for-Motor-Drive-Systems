@@ -31,7 +31,8 @@ python src/inference/run_edge_demo.py --playlist --speed 4 --loop
 ```
 
 *Options and Defaults:*
-- `--playlist`: Cycles through representative bearings: Healthy `K005` $\rightarrow$ Real Damage `KA04` $\rightarrow$ Real Damage `KB23` $\rightarrow$ Healthy `K006` $\rightarrow$ Real Damage `KA16`.
+- `--playlist`: Cycles through representative bearings: Healthy `K005` → Real Damage `KA04` → Real Damage `KB23` → Healthy `K006` → Real Damage `KA16`.
+- `--test16`: Cycles through all **test-split bearings only** (never used in training): `K005 → KA04 → KB23 → KB24 → KA16 → KI04 → K006`. Each window is tagged `"test bearing, never used in training"` in the `note` column of `live.csv` and visible in the dashboard table.
 - `--speed 4`: 4x accelerated replay (use `--speed 1` for 1x real-time pacing, or `--speed 0` for unthrottled execution).
 - `--bearing <BEARING_ID>`: Stream all recordings for a single bearing (e.g. `--bearing KA04`).
 - `--file <PATH>`: Stream a specific `.mat` recording file.
@@ -110,3 +111,62 @@ pytest tests -v
 2. **Small Healthy Test Cohort:** Due to dataset constraints, the P2 split reserves only 2 healthy bearings (`K005`, `K006`) in the test split, while 3 healthy bearings (`K001`, `K002`, `K003`) are used for training and 1 (`K004`) for validation thresholding.
 3. **P2 Real-Damage Detection Rate (7 / 14 Bearings):** Under the realistic P2 evaluation setting (trained only on healthy baseline bearings), the vibration-only Mahalanobis detector reliably detects 7 out of the 14 real-damage bearings (`KA04`, `KA16`, `KB23`, `KB24`, `KI16`, `KI17`, `KI18` reach alarm on $\ge 50\%$ of recordings), while early/subtle fatigue damages (e.g., `KA30`, `KI04`, `KI21`) fall below the healthy-variance threshold in overall vibration power.
 4. **Anomaly Detection Only:** The model computes unsupervised statistical distance relative to healthy motor operations; it does not perform fault-type diagnosis or severity classification (outer race, inner race, cage, ball).
+
+---
+
+## 7. Demo with the Engine in the Resource-Limited Container
+
+This section shows how to run the full edge demo entirely inside a Docker container
+(1 CPU core, 512 MB RAM) while keeping the native PLC simulator and Streamlit dashboard
+on the host unchanged.
+
+> **Note:** Label all timing figures from this setup as
+> "Docker on Windows/WSL2, x86, NOT edge hardware; --cpus limits time, not clock speed."
+
+### Prerequisites
+
+- Docker Desktop running (daemon reachable via `docker ps`).
+- The project is built and 52 tests pass (`pytest tests -q`).
+
+### Exact 3 Commands
+
+Open three separate PowerShell terminals in the project root.
+
+**Terminal 1 – PLC Simulator (bind to all interfaces so the container can reach it)**
+
+```powershell
+cd "D:\New folder\NEW PRJ_109\Motor-Anomaly-Detection"
+python src/plc/plc_simulator.py --host 0.0.0.0 --port 5020
+```
+
+**Terminal 2 – Containerised Edge Runner (builds image on first run, mounts `results/demo/`)**
+
+```powershell
+cd "D:\New folder\NEW PRJ_109\Motor-Anomaly-Detection"
+.\docker\run_edge_container.ps1 -Speed 4
+```
+
+The script:
+- Builds `motor-edge-runner` from `docker/Dockerfile` (python:3.12-slim, numpy, psutil, pymodbus==3.7.4).
+- Runs the container with `--cpus=1 --memory=512m --network bridge --add-host host.docker.internal:host-gateway`.
+- Mounts `results/demo/` into the container so `live.csv` is written directly to the host.
+- Streams the playlist K005 → KA04 → KB23 → K006 → KA16 at 4x speed.
+
+To use the **test16 playlist** (all 7 test-split bearings, tagged "test bearing, never used in training" in live.csv):
+
+```powershell
+.\docker\run_edge_container.ps1 -Speed 4 -Playlist "test16"
+```
+
+> **Note:** KB24 and KA16 must be present in `docker/data/` (run `python docker/export_test16.py` once, then rebuild the image).
+
+**Terminal 3 – Streamlit Dashboard (unchanged from native demo)**
+
+```powershell
+cd "D:\New folder\NEW PRJ_109\Motor-Anomaly-Detection"
+streamlit run src/dashboard/app.py
+```
+
+Open [http://localhost:8501](http://localhost:8501). The dashboard reads `results/demo/live.csv`
+and polls the PLC at `127.0.0.1:5020`, both of which are populated by the container run above.
+
