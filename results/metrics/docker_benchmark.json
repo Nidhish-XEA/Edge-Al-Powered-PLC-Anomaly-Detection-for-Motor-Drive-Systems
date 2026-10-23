@@ -1,0 +1,145 @@
+{
+  "benchmark_metadata": {
+    "hardware_notice": "Docker on Windows/WSL2, x86, NOT edge hardware; --cpus limits time, not clock speed",
+    "operating_condition": "N09_M07_F10 (all 25 recordings from this single condition)",
+    "peak_memory_notice": "Peak memory includes the Python interpreter and the loaded recordings",
+    "load_check_notice": "Load check does not cover jitter or I/O",
+    "docker_image": "edge-anomaly-bench:v1",
+    "base_image": "python:3.12-slim",
+    "dependencies": [
+      "numpy==2.5.4",
+      "psutil==7.2.2"
+    ],
+    "chunk_size_samples": 1600,
+    "nominal_fs_hz": 64000.0,
+    "window_duration_ms": 250.0,
+    "n_recordings": 25,
+    "total_samples": 6413049,
+    "total_windows": 399,
+    "total_stream_time_s": 100.2039
+  },
+  "host_verification": {
+    "status": "PASS",
+    "max_absolute_score_difference": 0.0,
+    "threshold_tolerance": 1e-6,
+    "recordings_verified": [
+      "N09_M07_F10_K005_1.mat",
+      "N09_M07_F10_K005_10.mat",
+      "N09_M07_F10_K005_11.mat"
+    ]
+  },
+  "runs": {
+    "run_512m": {
+      "flags": "--cpus=1 --memory=512m --network none",
+      "exit_code": 0,
+      "oom_killed": false,
+      "total_processing_time_s": 0.396,
+      "real_time_factor": 0.003952,
+      "peak_memory_bytes": 23277568,
+      "peak_memory_mb": 22.2,
+      "latency_ms": {
+        "mean": 0.9161,
+        "std": 0.1567,
+        "p50": 0.8675,
+        "p95": 1.2476,
+        "p99": 1.5508,
+        "min": 0.8114,
+        "max": 2.4755
+      },
+      "slowdown_projections": {
+        "hypothetical 1x slower core": {
+          "mean_ms": 0.9161,
+          "mean_load_pct": 0.37,
+          "p99_ms": 1.5508,
+          "p99_load_pct": 0.62,
+          "max_ms": 2.4755,
+          "max_load_pct": 0.99,
+          "deadline_holds": true
+        },
+        "hypothetical 5x slower core": {
+          "mean_ms": 4.5805,
+          "mean_load_pct": 1.83,
+          "p99_ms": 7.754,
+          "p99_load_pct": 3.1,
+          "max_ms": 12.3775,
+          "max_load_pct": 4.95,
+          "deadline_holds": true
+        },
+        "hypothetical 10x slower core": {
+          "mean_ms": 9.161,
+          "mean_load_pct": 3.66,
+          "p99_ms": 15.508,
+          "p99_load_pct": 6.2,
+          "max_ms": 24.755,
+          "max_load_pct": 9.9,
+          "deadline_holds": true
+        },
+        "hypothetical 20x slower core": {
+          "mean_ms": 18.322,
+          "mean_load_pct": 7.33,
+          "p99_ms": 31.016,
+          "p99_load_pct": 12.41,
+          "max_ms": 49.51,
+          "max_load_pct": 19.8,
+          "deadline_holds": true
+        }
+      }
+    },
+    "run_1g": {
+      "flags": "--cpus=1 --memory=1g --network none",
+      "exit_code": 0,
+      "oom_killed": false,
+      "total_processing_time_s": 0.3992,
+      "real_time_factor": 0.003984,
+      "peak_memory_bytes": 24203264,
+      "peak_memory_mb": 23.08,
+      "latency_ms": {
+        "mean": 0.9209,
+        "std": 0.1776,
+        "p50": 0.8663,
+        "p95": 1.3136,
+        "p99": 1.5695,
+        "min": 0.8039,
+        "max": 2.8496
+      },
+      "slowdown_projections": {
+        "hypothetical 1x slower core": {
+          "mean_ms": 0.9209,
+          "mean_load_pct": 0.37,
+          "p99_ms": 1.5695,
+          "p99_load_pct": 0.63,
+          "max_ms": 2.8496,
+          "max_load_pct": 1.14,
+          "deadline_holds": true
+        },
+        "hypothetical 5x slower core": {
+          "mean_ms": 4.6045,
+          "mean_load_pct": 1.84,
+          "p99_ms": 7.8475,
+          "p99_load_pct": 3.14,
+          "max_ms": 14.248,
+          "max_load_pct": 5.7,
+          "deadline_holds": true
+        },
+        "hypothetical 10x slower core": {
+          "mean_ms": 9.209,
+          "mean_load_pct": 3.68,
+          "p99_ms": 15.695,
+          "p99_load_pct": 6.28,
+          "max_ms": 28.496,
+          "max_load_pct": 11.4,
+          "deadline_holds": true
+        },
+        "hypothetical 20x slower core": {
+          "mean_ms": 18.418,
+          "mean_load_pct": 7.37,
+          "p99_ms": 31.39,
+          "p99_load_pct": 12.56,
+          "max_ms": 56.992,
+          "max_load_pct": 22.8,
+          "deadline_holds": true
+        }
+      }
+    }
+  }
+}

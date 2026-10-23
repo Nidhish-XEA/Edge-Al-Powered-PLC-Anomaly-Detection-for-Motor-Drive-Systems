@@ -1,0 +1,10 @@
+# Docker build context ignore file
+data/
+results/*
+!results/models/
+.git
+.pytest_cache
+__pycache__
+*/__pycache__
+paderborn_downloads/
+*.mat

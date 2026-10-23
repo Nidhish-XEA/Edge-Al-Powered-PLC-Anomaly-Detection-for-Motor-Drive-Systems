@@ -1,0 +1,223 @@
+"""Task B – Integration and Unit Tests for PLC Simulator and Live Demo Pipeline.
+
+Verifies:
+  1. PLC Simulator: Starts in background thread, writes HR1..HR5, client reads back matching values.
+  2. PLC State & Coil Logic (Stream Time Keyed):
+     - Heartbeat increments cyclically.
+     - Coil 0 asserts immediately on ALARM (state 2).
+     - Coil 1 (Maintenance Request) keys strictly on STREAM TIME (>= 2.0 s of continuous
+       ALARM in stream seconds, i.e., >= 8 consecutive windows of 0.25 s), NOT wall-clock time.
+     - Speed Invariance: identical maintenance request behavior at speed 4 and speed 0 (unthrottled).
+     - Coils 0 and 1 clear immediately on return to NORMAL (0).
+  3. End-to-end demo execution on at least 3 whole K005 healthy recordings and 1 damaged (KA04) recording,
+     producing live.csv with all required columns and auditing healthy states.
+"""
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+import time
+import pytest
+
+from src.data.loader import load_recording
+from src.inference.edge_engine import EdgeEngine
+from src.inference.run_edge_demo import run_recording
+from src.plc.plc_simulator import PlcClient, PlcSimulator
+
+ROOT = Path(__file__).resolve().parents[1]
+MODEL_PATH = ROOT / "results" / "models" / "anomaly_vib_v1.npz"
+
+
+@pytest.fixture(scope="module")
+def plc_server():
+    """Spin up a PLC simulator on an ephemeral test port."""
+    test_port = 5048
+    sim = PlcSimulator(port=test_port)
+    sim.start(block=False)
+    time.sleep(0.3)
+    yield test_port
+    sim.stop()
+    time.sleep(0.2)
+
+
+def test_plc_register_read_write(plc_server):
+    port = plc_server
+    client = PlcClient(port=port)
+    assert client.connect(), "Failed to connect to test PLC"
+
+    # Write synthetic inference values
+    ok = client.write_inference(
+        window_index=42,
+        anomaly_score=15.75,
+        health_pct=58.4,
+        alarm_state=1,
+        latency_us=450.0,
+    )
+    assert ok, "write_inference returned False"
+    time.sleep(0.15)
+
+    tags = client.read_all()
+    assert tags is not None
+    assert tags["window_index"] == 42
+    assert abs(tags["anomaly_score"] - 15.75) < 0.01
+    assert abs(tags["health_pct"] - 58.4) < 0.1
+    assert tags["alarm_state"] == 1
+    assert tags["latency_us"] == 450
+    assert tags["heartbeat"] > 0
+    client.close()
+
+
+def test_plc_alarm_and_maintenance_stream_time(plc_server):
+    """Verify maintenance request triggers after >= 2.0 s of continuous ALARM in stream time (8 windows)."""
+    port = plc_server
+    client = PlcClient(port=port)
+    assert client.connect()
+
+    # Reset to normal first
+    client.write_inference(0, 5.0, 95.0, 0, 100)
+    time.sleep(0.1)
+
+    # 1. Feed 4 windows in ALARM (4 * 0.25s = 1.0s stream time) -> Coil 0 True, Coil 1 False
+    for w in range(1, 5):
+        client.write_inference(w, 30.0, 20.0, 2, 200)
+        time.sleep(0.06)
+
+    tags = client.read_all()
+    assert tags["alarm_state"] == 2
+    assert tags["alarm_coil"] is True, "Coil 0 should be True during ALARM"
+    assert tags["maintenance_request"] is False, "Coil 1 must NOT latch before 2.0 s stream time (only 1.0 s fed)"
+
+    # 2. Feed 4 more windows in ALARM (total 8 windows = 2.0s stream time) -> Coil 1 latches
+    for w in range(5, 9):
+        client.write_inference(w, 30.0, 20.0, 2, 200)
+        time.sleep(0.06)
+
+    tags = client.read_all()
+    assert tags["maintenance_request"] is True, "Coil 1 should latch after >= 2.0 s stream time (8 windows in ALARM)"
+
+    # 3. Recover to NORMAL (0) -> Coils clear
+    client.write_inference(9, 5.0, 95.0, 0, 100)
+    time.sleep(0.12)
+    tags = client.read_all()
+    assert tags["alarm_state"] == 0
+    assert tags["alarm_coil"] is False, "Coil 0 should clear on NORMAL"
+    assert tags["maintenance_request"] is False, "Coil 1 should clear on NORMAL"
+
+    client.close()
+
+
+def test_plc_maintenance_speed_invariance(plc_server):
+    """Assert identical maintenance request outcome at fast speeds (speed 4 and unthrottled)."""
+    port = plc_server
+    client = PlcClient(port=port)
+    assert client.connect()
+
+    # Sequence A: 8 windows in ALARM at fast rate (10ms per window, like speed 0)
+    client.write_inference(0, 5.0, 95.0, 0, 100)
+    time.sleep(0.1)
+    for w in range(1, 9):
+        client.write_inference(w, 35.0, 10.0, 2, 150)
+        time.sleep(0.015)
+    time.sleep(0.1)
+    tags_fast = client.read_all()
+    assert tags_fast["maintenance_request"] is True, "Fast replay (speed 0) failed to trigger maintenance request"
+
+    # Reset
+    client.write_inference(10, 5.0, 95.0, 0, 100)
+    time.sleep(0.1)
+
+    # Sequence B: 8 windows in ALARM at moderate rate (60ms per window, like speed 4)
+    for w in range(11, 19):
+        client.write_inference(w, 35.0, 10.0, 2, 150)
+        time.sleep(0.06)
+    time.sleep(0.1)
+    tags_moderate = client.read_all()
+    assert tags_moderate["maintenance_request"] is True, "Moderate replay (speed 4) failed to trigger maintenance request"
+
+    # Clear
+    client.write_inference(20, 5.0, 95.0, 0, 100)
+    time.sleep(0.1)
+    tags_clean = client.read_all()
+    assert tags_clean["maintenance_request"] is False
+    client.close()
+
+
+def test_end_to_end_demo_live_csv(tmp_path, plc_server):
+    """Run >=3 full healthy K005 recordings and 1 damaged recording through the engine."""
+    test_csv = tmp_path / "live_test.csv"
+    assert MODEL_PATH.exists(), f"Model not found at {MODEL_PATH}"
+    engine = EdgeEngine(MODEL_PATH)
+    client = PlcClient(port=plc_server)
+    assert client.connect()
+
+    k005_files = sorted(list((ROOT / "data" / "extracted" / "paderborn" / "K005").rglob("*.mat")))
+    ka04_files = sorted(list((ROOT / "data" / "extracted" / "paderborn" / "KA04").rglob("*.mat")))
+    assert len(k005_files) >= 3, f"Expected >= 3 K005 files, found {len(k005_files)}"
+    assert ka04_files, "No KA04 files found"
+
+    # Process 3 whole K005 recordings (all windows)
+    k005_test_files = k005_files[:3]
+    for hf in k005_test_files:
+        run_recording(
+            engine=engine,
+            rec_path=hf,
+            plc=client,
+            speed=0.0,
+            live_csv_path=test_csv,
+            chunk_size=1600,
+        )
+
+    # Process 1 whole KA04 damaged recording
+    damaged_file = ka04_files[0]
+    run_recording(
+        engine=engine,
+        rec_path=damaged_file,
+        plc=client,
+        speed=0.0,
+        live_csv_path=test_csv,
+        chunk_size=1600,
+    )
+
+    client.close()
+
+    # Verify CSV structure and content
+    assert test_csv.exists()
+    with test_csv.open("r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        expected_cols = [
+            "timestamp",
+            "bearing",
+            "recording",
+            "window_index",
+            "anomaly_score",
+            "threshold",
+            "health_pct",
+            "alarm_state",
+            "latency_us",
+        ]
+        assert reader.fieldnames == expected_cols
+        rows = list(reader)
+
+    # 3 K005 recordings x 16 windows + 1 KA04 x 16 windows = 64 windows
+    assert len(rows) >= 60, f"Expected >= 60 windows, got {len(rows)}"
+
+    k005_rows = [r for r in rows if r["bearing"] == "K005"]
+    ka04_rows = [r for r in rows if r["bearing"] == "KA04"]
+
+    assert len(k005_rows) >= 48, f"Expected >= 48 windows for 3 K005 recordings, got {len(k005_rows)}"
+    k005_states = [int(r["alarm_state"]) for r in k005_rows]
+    ka04_states = [int(r["alarm_state"]) for r in ka04_rows]
+
+    # Detailed audit of healthy K005
+    alarm_k005 = [s for s in k005_states if s == 2]
+    warn_k005 = [s for s in k005_states if s == 1]
+    normal_k005 = [s for s in k005_states if s == 0]
+
+    print(f"\nAudit of 3 full K005 recordings ({len(k005_states)} windows total):")
+    print(f"  NORMAL (0)  : {len(normal_k005)} windows ({len(normal_k005)/len(k005_states)*100:.1f}%)")
+    print(f"  WARNING (1) : {len(warn_k005)} windows ({len(warn_k005)/len(k005_states)*100:.1f}%)")
+    print(f"  ALARM (2)   : {len(alarm_k005)} windows ({len(alarm_k005)/len(k005_states)*100:.1f}%)")
+
+    # In all 3 recordings, K005 stays strictly in NORMAL
+    assert all(s == 0 for s in k005_states), f"K005 had non-zero states: {[s for s in k005_states if s != 0]}"
+    assert any(s == 2 for s in ka04_states), "Damaged KA04 should trigger ALARM (2)"

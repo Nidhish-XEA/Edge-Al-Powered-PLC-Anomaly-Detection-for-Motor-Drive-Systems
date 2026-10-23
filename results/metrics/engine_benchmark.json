@@ -1,0 +1,28 @@
+{
+  "disclaimer": "Windows desktop emulation (1-core affinity), NOT edge hardware",
+  "cpu_core_affinity": 0,
+  "n_recordings_evaluated": 24,
+  "total_windows_processed": 384,
+  "total_stream_time_seconds": 96.14,
+  "total_wall_processing_time_seconds": 0.722,
+  "throughput_windows_per_sec": 531.9,
+  "real_time_factor": 0.007509,
+  "latency_us": {
+    "mean": 1132.1,
+    "median": 1046.05,
+    "p95": 1616.31,
+    "p99": 1909.1,
+    "min": 1005.1,
+    "max": 2848.7
+  },
+  "model_size_bytes": {
+    "npz": 3406,
+    "json": 1012,
+    "total": 4418,
+    "total_kb": 4.31
+  },
+  "process_resources": {
+    "peak_rss_mb": 103.16,
+    "cpu_percent": 92.9
+  }
+}

@@ -1,0 +1,28 @@
+dataset: paderborn
+extracted_root: data/extracted/paderborn
+excluded_files: configs/excluded_files.txt
+
+metadata_dir: data/processed/metadata
+splits_dir: data/processed/metadata/splits
+windows_dir: data/processed/windows
+
+nominal_fs_high: 64000
+nominal_fs_mech: 4000
+
+window_s: 0.25
+hop_s: 0.25
+
+high_rate_channels:
+  - vibration_1
+  - phase_current_1
+  - phase_current_2
+
+mech_rate_channels:
+  - force
+  - speed
+  - torque
+
+n_fft_bands: 8
+
+random_seed: 42
+n_cv_folds: 3

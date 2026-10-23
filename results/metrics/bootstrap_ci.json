@@ -1,0 +1,658 @@
+{
+  "wilson_score_intervals": {
+    "p1_fold0_current": {
+      "healthy": {
+        "detected": 1,
+        "total": 2,
+        "proportion": 0.5,
+        "wilson_95_ci": [
+          0.0945,
+          0.9055
+        ]
+      },
+      "artificial": {
+        "detected": 1,
+        "total": 4,
+        "proportion": 0.25,
+        "wilson_95_ci": [
+          0.0456,
+          0.6994
+        ]
+      },
+      "real": {
+        "detected": 3,
+        "total": 5,
+        "proportion": 0.6,
+        "wilson_95_ci": [
+          0.2307,
+          0.8824
+        ]
+      }
+    },
+    "p1_fold0_fusion": {
+      "healthy": {
+        "detected": 1,
+        "total": 2,
+        "proportion": 0.5,
+        "wilson_95_ci": [
+          0.0945,
+          0.9055
+        ]
+      },
+      "artificial": {
+        "detected": 4,
+        "total": 4,
+        "proportion": 1.0,
+        "wilson_95_ci": [
+          0.5101,
+          1.0
+        ]
+      },
+      "real": {
+        "detected": 5,
+        "total": 5,
+        "proportion": 1.0,
+        "wilson_95_ci": [
+          0.5655,
+          1.0
+        ]
+      }
+    },
+    "p1_fold0_vibration": {
+      "healthy": {
+        "detected": 1,
+        "total": 2,
+        "proportion": 0.5,
+        "wilson_95_ci": [
+          0.0945,
+          0.9055
+        ]
+      },
+      "artificial": {
+        "detected": 4,
+        "total": 4,
+        "proportion": 1.0,
+        "wilson_95_ci": [
+          0.5101,
+          1.0
+        ]
+      },
+      "real": {
+        "detected": 5,
+        "total": 5,
+        "proportion": 1.0,
+        "wilson_95_ci": [
+          0.5655,
+          1.0
+        ]
+      }
+    },
+    "p1_fold1_current": {
+      "healthy": {
+        "detected": 0,
+        "total": 2,
+        "proportion": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.6576
+        ]
+      },
+      "artificial": {
+        "detected": 0,
+        "total": 4,
+        "proportion": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.4899
+        ]
+      },
+      "real": {
+        "detected": 0,
+        "total": 5,
+        "proportion": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.4345
+        ]
+      }
+    },
+    "p1_fold1_fusion": {
+      "healthy": {
+        "detected": 0,
+        "total": 2,
+        "proportion": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.6576
+        ]
+      },
+      "artificial": {
+        "detected": 1,
+        "total": 4,
+        "proportion": 0.25,
+        "wilson_95_ci": [
+          0.0456,
+          0.6994
+        ]
+      },
+      "real": {
+        "detected": 1,
+        "total": 5,
+        "proportion": 0.2,
+        "wilson_95_ci": [
+          0.0362,
+          0.6245
+        ]
+      }
+    },
+    "p1_fold1_vibration": {
+      "healthy": {
+        "detected": 0,
+        "total": 2,
+        "proportion": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.6576
+        ]
+      },
+      "artificial": {
+        "detected": 1,
+        "total": 4,
+        "proportion": 0.25,
+        "wilson_95_ci": [
+          0.0456,
+          0.6994
+        ]
+      },
+      "real": {
+        "detected": 2,
+        "total": 5,
+        "proportion": 0.4,
+        "wilson_95_ci": [
+          0.1176,
+          0.7693
+        ]
+      }
+    },
+    "p1_fold2_current": {
+      "healthy": {
+        "detected": 1,
+        "total": 2,
+        "proportion": 0.5,
+        "wilson_95_ci": [
+          0.0945,
+          0.9055
+        ]
+      },
+      "artificial": {
+        "detected": 0,
+        "total": 4,
+        "proportion": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.4899
+        ]
+      },
+      "real": {
+        "detected": 1,
+        "total": 4,
+        "proportion": 0.25,
+        "wilson_95_ci": [
+          0.0456,
+          0.6994
+        ]
+      }
+    },
+    "p1_fold2_fusion": {
+      "healthy": {
+        "detected": 0,
+        "total": 2,
+        "proportion": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.6576
+        ]
+      },
+      "artificial": {
+        "detected": 2,
+        "total": 4,
+        "proportion": 0.5,
+        "wilson_95_ci": [
+          0.15,
+          0.85
+        ]
+      },
+      "real": {
+        "detected": 4,
+        "total": 4,
+        "proportion": 1.0,
+        "wilson_95_ci": [
+          0.5101,
+          1.0
+        ]
+      }
+    },
+    "p1_fold2_vibration": {
+      "healthy": {
+        "detected": 0,
+        "total": 2,
+        "proportion": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.6576
+        ]
+      },
+      "artificial": {
+        "detected": 2,
+        "total": 4,
+        "proportion": 0.5,
+        "wilson_95_ci": [
+          0.15,
+          0.85
+        ]
+      },
+      "real": {
+        "detected": 4,
+        "total": 4,
+        "proportion": 1.0,
+        "wilson_95_ci": [
+          0.5101,
+          1.0
+        ]
+      }
+    },
+    "p2_current": {
+      "healthy": {
+        "detected": 0,
+        "total": 2,
+        "proportion": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.6576
+        ]
+      },
+      "artificial": {
+        "detected": 0,
+        "total": 0,
+        "proportion": NaN,
+        "wilson_95_ci": [
+          NaN,
+          NaN
+        ]
+      },
+      "real": {
+        "detected": 0,
+        "total": 14,
+        "proportion": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.2153
+        ]
+      }
+    },
+    "p2_fusion": {
+      "healthy": {
+        "detected": 0,
+        "total": 2,
+        "proportion": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.6576
+        ]
+      },
+      "artificial": {
+        "detected": 0,
+        "total": 0,
+        "proportion": NaN,
+        "wilson_95_ci": [
+          NaN,
+          NaN
+        ]
+      },
+      "real": {
+        "detected": 4,
+        "total": 14,
+        "proportion": 0.2857,
+        "wilson_95_ci": [
+          0.1172,
+          0.5465
+        ]
+      }
+    },
+    "p2_vibration": {
+      "healthy": {
+        "detected": 0,
+        "total": 2,
+        "proportion": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.6576
+        ]
+      },
+      "artificial": {
+        "detected": 0,
+        "total": 0,
+        "proportion": NaN,
+        "wilson_95_ci": [
+          NaN,
+          NaN
+        ]
+      },
+      "real": {
+        "detected": 7,
+        "total": 14,
+        "proportion": 0.5,
+        "wilson_95_ci": [
+          0.268,
+          0.732
+        ]
+      }
+    }
+  },
+  "stratified_bearing_bootstrap_auroc": {
+    "p1_fold0": {
+      "n_healthy_bearings": 2,
+      "n_artificial_bearings": 4,
+      "n_real_bearings": 5,
+      "features": {
+        "vibration": {
+          "auroc_all": {
+            "point": 0.8311,
+            "ci_95": [
+              0.5593,
+              0.99
+            ]
+          },
+          "auroc_artificial": {
+            "point": 0.8271,
+            "ci_95": [
+              0.5093,
+              0.9978
+            ]
+          },
+          "auroc_real": {
+            "point": 0.8343,
+            "ci_95": [
+              0.5333,
+              0.994
+            ]
+          }
+        },
+        "current": {
+          "auroc_all": {
+            "point": 0.4631,
+            "ci_95": [
+              0.1125,
+              0.7602
+            ]
+          },
+          "auroc_artificial": {
+            "point": 0.3634,
+            "ci_95": [
+              0.0047,
+              0.7758
+            ]
+          },
+          "auroc_real": {
+            "point": 0.5427,
+            "ci_95": [
+              0.1425,
+              0.8828
+            ]
+          }
+        },
+        "fusion": {
+          "auroc_all": {
+            "point": 0.7872,
+            "ci_95": [
+              0.4355,
+              0.9939
+            ]
+          },
+          "auroc_artificial": {
+            "point": 0.7342,
+            "ci_95": [
+              0.2998,
+              0.9939
+            ]
+          },
+          "auroc_real": {
+            "point": 0.8295,
+            "ci_95": [
+              0.4772,
+              0.9959
+            ]
+          }
+        }
+      }
+    },
+    "p1_fold1": {
+      "n_healthy_bearings": 2,
+      "n_artificial_bearings": 4,
+      "n_real_bearings": 5,
+      "features": {
+        "vibration": {
+          "auroc_all": {
+            "point": 0.8352,
+            "ci_95": [
+              0.5341,
+              1.0
+            ]
+          },
+          "auroc_artificial": {
+            "point": 0.7179,
+            "ci_95": [
+              0.2107,
+              0.998
+            ]
+          },
+          "auroc_real": {
+            "point": 0.929,
+            "ci_95": [
+              0.7885,
+              1.0
+            ]
+          }
+        },
+        "current": {
+          "auroc_all": {
+            "point": 0.2906,
+            "ci_95": [
+              0.0014,
+              0.7233
+            ]
+          },
+          "auroc_artificial": {
+            "point": 0.2363,
+            "ci_95": [
+              0.0006,
+              0.6571
+            ]
+          },
+          "auroc_real": {
+            "point": 0.3341,
+            "ci_95": [
+              0.0017,
+              0.8254
+            ]
+          }
+        },
+        "fusion": {
+          "auroc_all": {
+            "point": 0.6647,
+            "ci_95": [
+              0.2696,
+              0.9991
+            ]
+          },
+          "auroc_artificial": {
+            "point": 0.5677,
+            "ci_95": [
+              0.0918,
+              0.9831
+            ]
+          },
+          "auroc_real": {
+            "point": 0.7422,
+            "ci_95": [
+              0.3645,
+              0.9994
+            ]
+          }
+        }
+      }
+    },
+    "p1_fold2": {
+      "n_healthy_bearings": 2,
+      "n_artificial_bearings": 4,
+      "n_real_bearings": 4,
+      "features": {
+        "vibration": {
+          "auroc_all": {
+            "point": 0.8987,
+            "ci_95": [
+              0.7841,
+              0.9837
+            ]
+          },
+          "auroc_artificial": {
+            "point": 0.8063,
+            "ci_95": [
+              0.6225,
+              0.9559
+            ]
+          },
+          "auroc_real": {
+            "point": 0.9911,
+            "ci_95": [
+              0.9737,
+              1.0
+            ]
+          }
+        },
+        "current": {
+          "auroc_all": {
+            "point": 0.2617,
+            "ci_95": [
+              0.1007,
+              0.4669
+            ]
+          },
+          "auroc_artificial": {
+            "point": 0.1639,
+            "ci_95": [
+              0.0513,
+              0.3125
+            ]
+          },
+          "auroc_real": {
+            "point": 0.3594,
+            "ci_95": [
+              0.0962,
+              0.6512
+            ]
+          }
+        },
+        "fusion": {
+          "auroc_all": {
+            "point": 0.7452,
+            "ci_95": [
+              0.5277,
+              0.9338
+            ]
+          },
+          "auroc_artificial": {
+            "point": 0.5605,
+            "ci_95": [
+              0.2819,
+              0.8392
+            ]
+          },
+          "auroc_real": {
+            "point": 0.9299,
+            "ci_95": [
+              0.8232,
+              0.9955
+            ]
+          }
+        }
+      }
+    },
+    "p2": {
+      "n_healthy_bearings": 2,
+      "n_artificial_bearings": 0,
+      "n_real_bearings": 14,
+      "features": {
+        "vibration": {
+          "auroc_all": {
+            "point": 0.8912,
+            "ci_95": [
+              0.6668,
+              0.9999
+            ]
+          },
+          "auroc_artificial": {
+            "point": NaN,
+            "ci_95": [
+              NaN,
+              NaN
+            ]
+          },
+          "auroc_real": {
+            "point": 0.8912,
+            "ci_95": [
+              0.6629,
+              1.0
+            ]
+          }
+        },
+        "current": {
+          "auroc_all": {
+            "point": 0.3031,
+            "ci_95": [
+              0.0027,
+              0.6817
+            ]
+          },
+          "auroc_artificial": {
+            "point": NaN,
+            "ci_95": [
+              NaN,
+              NaN
+            ]
+          },
+          "auroc_real": {
+            "point": 0.3031,
+            "ci_95": [
+              0.0027,
+              0.6779
+            ]
+          }
+        },
+        "fusion": {
+          "auroc_all": {
+            "point": 0.7734,
+            "ci_95": [
+              0.4712,
+              0.9944
+            ]
+          },
+          "auroc_artificial": {
+            "point": NaN,
+            "ci_95": [
+              NaN,
+              NaN
+            ]
+          },
+          "auroc_real": {
+            "point": 0.7734,
+            "ci_95": [
+              0.4654,
+              0.9982
+            ]
+          }
+        }
+      }
+    }
+  }
+}

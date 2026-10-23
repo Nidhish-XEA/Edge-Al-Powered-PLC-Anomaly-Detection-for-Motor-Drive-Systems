@@ -1,0 +1,2541 @@
+##### K001
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/1
+Profile of rolling bearing damage (Bearing: K001)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU
+Application specific information
+Identification
+Bearing code - K001
+Sample number - -
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles -
+Lifetime h >50
+Load N 1000-3000
+Dynamic equivalent load  N -
+Rotational speed min-1 1500-2000
+Load direction ° -
+Comment - -
+
+##### K002
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/1
+Profile of rolling bearing damage (Bearing: K002)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU
+Application specific information
+Identification
+Bearing code - K002
+Sample number - -
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles -
+Lifetime h 19
+Load N 3000
+Dynamic equivalent load  N -
+Rotational speed min-1 2900
+Load direction ° -
+Comment - -
+
+##### K003
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/1
+Profile of rolling bearing damage (Bearing: K003)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU
+Application specific information
+Identification
+Bearing code - K003
+Sample number - -
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles -
+Lifetime h 1
+Load N 3000
+Dynamic equivalent load  N -
+Rotational speed min-1 3000
+Load direction ° -
+Comment - -
+
+##### K004
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/1
+Profile of rolling bearing damage (Bearing: K004)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU
+Application specific information
+Identification
+Bearing code - K004
+Sample number - -
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles -
+Lifetime h 5
+Load N 3000
+Dynamic equivalent load  N -
+Rotational speed min-1 3000
+Load direction ° -
+Comment - -
+
+##### K005
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/1
+Profile of rolling bearing damage (Bearing: K005)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU
+Application specific information
+Identification
+Bearing code - K005
+Sample number - -
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles -
+Lifetime h 10
+Load N 3000
+Dynamic equivalent load  N -
+Rotational speed min-1 3000
+Load direction ° -
+Comment - -
+
+##### K006
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/1
+Profile of rolling bearing damage (Bearing: K006)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU
+Application specific information
+Identification
+Bearing code - K006
+Sample number - -
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles -
+Lifetime h 16
+Load N 3000
+Dynamic equivalent load  N -
+Rotational speed min-1 2900
+Load direction ° -
+Comment - -
+
+##### KA01
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KA01)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - MTK
+Application specific information
+Identification
+Bearing code - KA01
+Sample number - 6203-A1
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles
+artificial damage, bearing was not operated
+Lifetime h:min
+Load N
+Dynamic equivalent load  N
+Rotational speed min-1
+Load direction °
+Comment -
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   artificial
+Sub-mode  n/a
+Symptom  n/a
+Damage
+location
+Component  OR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 0.25
+Extent of damage 1
+Width               mm total
+Depth mm 1
+Characteristic of
+damage single point
+Damage occurrence Damage method EDM machining
+Cause of damage
+(category) artificial
+Cause of damage
+(detailed) n/a
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KA03
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KA03)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - MTK
+Application specific information
+Identification
+Bearing code - KA03
+Sample number - 6203-A3
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles
+artificial damage, bearing was not operated
+Lifetime h:min
+Load N
+Dynamic equivalent load  N
+Rotational speed min-1
+Load direction °
+Comment -
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   artificial
+Sub-mode  n/a
+Symptom  n/a
+Damage
+location
+Component  OR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 3
+Extent of damage 2
+Width               mm 2
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method electric engraver
+Cause of damage
+(category) artificial
+Cause of damage
+(detailed) n/a
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KA04
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KA04)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm 24.00
+Diameter of outer raceway mm 33.10
+Pitch circle diameter mm 28.55
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N 4750
+Dynamic load rating N 9500
+Speed limit min-1 12000
+Manufacturer - FAG
+Application specific information
+Identification
+Bearing code - KA04
+Sample number - 15-03
+Place of
+operation Installation site - 03
+Installation type (system type) - bearing damage test bench (KAt)
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles 2166300
+Lifetime h:min 12:01
+Load N 3800
+Dynamic equivalent load  N 3800
+Rotational speed min-1 2900
+Load direction ° 0
+Comment - n/a
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   fatigue
+Sub-mode  n/a
+Symptom  Pitting
+Damage
+location
+Component  OR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 2
+Extent of damage 1
+Width               mm 3
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method lifetime  test
+Cause of damage
+(category)
+operating conditions
+and lubricant
+Cause of damage
+(detailed)
+overload, wrong
+viscosity, contamination
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KA05
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KA05)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU
+Application specific information
+Identification
+Bearing code - KA05
+Sample number - 6203-A5
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles
+artificial damage, bearing was not operated
+Lifetime h:min
+Load N
+Dynamic equivalent load  N
+Rotational speed min-1
+Load direction °
+Comment -
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   artificial
+Sub-mode  n/a
+Symptom  n/a
+Damage
+location
+Component  OR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 1
+Extent of damage 1
+Width               mm 1
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method electric engraver
+Cause of damage
+(category) artificial
+Cause of damage
+(detailed) n/a
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KA06
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KA06)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU
+Application specific information
+Identification
+Bearing code - KA06
+Sample number - 6203-A6
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles
+artificial damage, bearing was not operated
+Lifetime h:min
+Load N
+Dynamic equivalent load  N
+Rotational speed min-1
+Load direction °
+Comment -
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   artificial
+Sub-mode  n/a
+Symptom  n/a
+Damage
+location
+Component  OR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 3
+Extent of damage 2
+Width               mm 3
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method electric engraver
+Cause of damage
+(category) artificial
+Cause of damage
+(detailed) n/a
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KA07
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KA07)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU
+Application specific information
+Identification
+Bearing code - KA07
+Sample number - 6203-A7
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles
+artificial damage, bearing was not operated
+Lifetime h:min
+Load N
+Dynamic equivalent load  N
+Rotational speed min-1
+Load direction °
+Comment -
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   artificial
+Sub-mode  n/a
+Symptom  n/a
+Damage
+location
+Component  OR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 0.9
+Extent of damage 1
+Width               mm 0.9
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method drilled
+Cause of damage
+(category) artificial
+Cause of damage
+(detailed) n/a
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KA08
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KA08)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU
+Application specific information
+Identification
+Bearing code - KA08
+Sample number - 6203-A8
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles
+artificial damage, bearing was not operated
+Lifetime h:min
+Load N
+Dynamic equivalent load  N
+Rotational speed min-1
+Load direction °
+Comment -
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   artificial
+Sub-mode  n/a
+Symptom  n/a
+Damage
+location
+Component  AR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 2
+Extent of damage 2
+Width               mm 2
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method drilled
+Cause of damage
+(category) artificial
+Cause of damage
+(detailed) n/a
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KA09
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KA09)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU
+Application specific information
+Identification
+Bearing code - KA09
+Sample number - 6203-A9
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles
+artificial damage, bearing was not operated
+Lifetime h:min
+Load N
+Dynamic equivalent load  N
+Rotational speed min-1
+Load direction °
+Comment -
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   artificial
+Sub-mode  n/a
+Symptom  n/a
+Damage
+location
+Component  OR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 3
+Extent of damage 2
+Width               mm 3
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method drilled
+Cause of damage
+(category) artificial
+Cause of damage
+(detailed) n/a
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KA15
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KA15)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm 24.00
+Diameter of outer raceway mm 33.10
+Pitch circle diameter mm 28.55
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N 4750
+Dynamic load rating N 9500
+Speed limit min-1 12000
+Manufacturer - FAG
+Application specific information
+Identification
+Bearing code - KA15
+Sample number - 13-04
+Place of
+operatio
+n
+Installation site - 04
+Installation type (system type) - bearing damage test bench (KAt)
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles 1189000
+Lifetime h:min 6:01
+Load N 3800
+Dynamic equivalent load  N -
+Rotational speed min-1 2900
+Load direction ° 0
+Comment - n/a
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   plastic deformation
+Sub-mode  deformation by foreign objects
+Symptom  particle-caused indentations
+Damage
+location
+Component  OR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm <1
+Extent of damage 1
+Width               mm <1
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method lifetime  test
+Cause of damage
+(category)
+operating conditions
+and lubricant
+Cause of damage
+(detailed)
+overload, wrong
+viscosity, contamination
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KA16
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KA16)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - MTK
+Application specific information
+Identification
+Bearing code - KA16
+Sample number - 15-04
+Place of
+operatio
+n
+Installation site - 04
+Installation type (system type) - bearing damage test bench (KAt)
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles 1586300
+Lifetime h:min 9:01
+Load N 3800
+Dynamic equivalent load  N -
+Rotational speed min-1 2900
+Load direction ° 0
+Comment - n/a
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 2
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   fatigue fatigue
+Sub-mode  n/a n/a
+Symptom  Pitting Pitting
+Damage
+location
+Component  OR OR
+Position of damage raceway raceway
+Damage combination R R
+Arrangement of the
+respective damages random random
+Geometry
+Length mm 2 3
+Extent of damage 2 2
+Width               mm total total
+Depth mm n/a n/a
+Characteristic of
+damage single point single point
+Damage occurrence Damage method lifetime  test lifetime  test
+Cause of damage
+(category)
+operating conditions
+and lubricant
+operating conditions
+and lubricant
+Cause of damage
+(detailed)
+overload, wrong
+viscosity, contamination
+overload, wrong
+viscosity, contamination
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KA22
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KA22)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU / IBB
+Application specific information
+Identification
+Bearing code - KA22
+Sample number - 19-01
+Place of
+operatio
+n
+Installation site - 01
+Installation type (system type) - bearing damage test bench (KAt)
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles 2531700
+Lifetime h:min 14:01
+Load N 3000
+Dynamic equivalent load  N -
+Rotational speed min-1 2900
+Load direction ° 0
+Comment - n/a
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   fatigue
+Sub-mode  n/a
+Symptom  Pitting
+Damage
+location
+Component  OR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm < 2
+Extent of damage 1
+Width               mm 1
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method lifetime  test
+Cause of damage
+(category)
+operating conditions
+and lubricant
+Cause of damage
+(detailed)
+overload, wrong
+viscosity, contamination
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KA30
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KA30)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - MTK
+Application specific information
+Identification
+Bearing code - KA30
+Sample number - 15-01
+Place of
+operatio
+n
+Installation site - 01
+Installation type (system type) - bearing damage test bench (KAt)
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles 3746800
+Lifetime h:min 21:01
+Load N -
+Dynamic equivalent load  N 3800
+Rotational speed min-1 2900
+Load direction ° 0
+Comment - n/a
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   plastic deformation
+Sub-mode  deformation by foreign objects
+Symptom  particle-caused indentations
+Damage
+location
+Component  OR
+Position of damage raceway
+Damage combination R
+Arrangement of the
+respective damages random
+Geometry
+Length mm <1
+Extent of damage 1
+Width               mm <1
+Depth mm n/a
+Characteristic of
+damage distributed
+Damage occurrence Damage method lifetime  test
+Cause of damage
+(category)
+operating conditions
+and lubricant
+Cause of damage
+(detailed)
+overload, wrong
+viscosity, contamination
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KB23
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KB23)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - MTK
+Application specific information
+Identification
+Bearing code - KB23
+Sample number - 11-04
+Place of
+operatio
+n
+Installation site - 04
+Installation type (system type) - bearing damage test bench (KAt)
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles 3683000
+Lifetime h:min 21:01
+Load N 3800
+Dynamic equivalent load  N -
+Rotational speed min-1 2900
+Load direction ° 0
+Comment - n/a
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 3
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   fatigue fatigue fatigue
+Sub-mode  n/a n/a n/a
+Symptom  Pitting Pitting Pitting
+Damage
+location
+Component  IR IR OR
+Position of damage raceway raceway raceway
+Damage combination R R R
+Arrangement of the
+respective damages random random without repetitive damage
+Geometry
+Length mm 1.5 3 3
+Extent of damage 1 2 2
+Width               mm 6 6 2
+Depth mm n/a n/a  n/a
+Characteristic of
+damage single point single point single point
+Damage occurrence Damage method lifetime  test lifetime  test lifetime  test
+Cause of damage
+(category)
+operating conditions
+and lubricant
+operating conditions
+and lubricant
+operating conditions
+and lubricant
+Cause of damage
+(detailed)
+overload, wrong
+viscosity, contamination
+overload, wrong
+viscosity, contamination
+overload, wrong
+viscosity, contamination
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KB24
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KB24)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm 24
+Diameter of outer raceway mm 33.1
+Pitch circle diameter mm 28.55
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N 4750
+Dynamic load rating N 9500
+Speed limit min-1 12000
+Manufacturer - FAG
+Application specific information
+Identification
+Bearing code - KB24
+Sample number - 12-01
+Place of
+operatio
+n
+Installation site - 01
+Installation type (system type) - bearing damage test bench (KAt)
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles 2769500
+Lifetime h:min 15:01
+Load N 3800
+Dynamic equivalent load  N -
+Rotational speed min-1 2900
+Load direction ° 0
+Comment - n/a
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 2
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   fatigue plastic deformation
+Sub-mode  n/a deformation by foreign objects
+Symptom  Pitting particle-caused indentations
+Damage
+location
+Component  IR OR
+Position of damage raceway raceway
+Damage combination M M
+Arrangement of the
+respective damages
+without repetitive
+damage random
+Geometry
+Length mm 9.4 <1
+Extent of damage 3 n/a
+Width               mm total <1
+Depth mm n/a n/a
+Characteristic of
+damage distributed single point
+Damage occurrence Damage method lifetime  test lifetime  test
+Cause of damage
+(category)
+operating conditions
+and lubricant
+operating conditions
+and lubricant
+Cause of damage
+(detailed)
+overload, wrong
+viscosity, contamination
+overload, wrong
+viscosity, contamination
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KB27
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KB27)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm 24.00
+Diameter of outer raceway mm 33.10
+Pitch circle diameter mm 28.55
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N 4750
+Dynamic load rating N 9500
+Speed limit min-1 12000
+Manufacturer - FAG
+Application specific information
+Identification
+Bearing code - KB27
+Sample number - 11-01
+Place of
+operatio
+n
+Installation site - 01
+Installation type (system type) - bearing damage test bench (KAt)
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles 3683000
+Lifetime h:min 21:01
+Load N 3800
+Dynamic equivalent load  N -
+Rotational speed min-1 2900
+Load direction ° 0
+Comment - n/a
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 2
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   plastic deformation plastic deformation
+Sub-mode  deformation by foreign objects deformation by foreign objects
+Symptom  particle-caused indentations particle-caused indentations
+Damage
+location
+Component  OR IR
+Position of damage raceway raceway
+Damage combination M M
+Arrangement of the
+respective damages random random
+Geometry
+Length mm <1 <1
+Extent of damage 1 1
+Width               mm <1 <1
+Depth mm n/a n/a
+Characteristic of
+damage distributed distributed
+Damage occurrence Damage method lifetime  test lifetime  test
+Cause of damage
+(category)
+operating conditions
+and lubricant
+operating conditions
+and lubricant
+Cause of damage
+(detailed)
+overload, wrong
+viscosity, contamination
+overload, wrong
+viscosity, contamination
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KI01
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KI01)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - MTK
+Application specific information
+Identification
+Bearing code - KI01
+Sample number - 6203-I1
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles
+artificial damage, bearing was not operated
+Lifetime h:min
+Load N
+Dynamic equivalent load  N
+Rotational speed min-1
+Load direction °
+Comment -
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   artificial
+Sub-mode  n/a
+Symptom  n/a
+Damage
+location
+Component  IR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 0.25
+Extent of damage 1
+Width               mm total
+Depth mm 1
+Characteristic of
+damage single point
+Damage occurrence Damage method n/a
+Cause of damage
+(category) artificial
+Cause of damage
+(detailed) n/a
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KI03
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KI03)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - MTK
+Application specific information
+Identification
+Bearing code - KI03
+Sample number - 6203-I3
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles
+artificial damage, bearing was not operated
+Lifetime h:min
+Load N
+Dynamic equivalent load  N
+Rotational speed min-1
+Load direction °
+Comment -
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   artificial
+Sub-mode  n/a
+Symptom  n/a
+Damage
+location
+Component  IR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm < 2
+Extent of damage 1
+Width               mm < 1
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method electric engraver
+Cause of damage
+(category) artificial
+Cause of damage
+(detailed) n/a
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KI04
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KI04)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - MTK
+Application specific information
+Identification
+Bearing code - KI04
+Sample number - 15-02
+Place of
+operatio
+n
+Installation site - 02
+Installation type (system type) - bearing damage test bench (KAt)
+Operator - KAt
+Operating conditions Number of load cycles cycles 2166300
+Lifetime h:min 12:01
+Load N 3800
+Dynamic equivalent load  N -
+Rotational speed min-1 2900
+Load direction ° 0
+Comment - n/a
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 2
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   fatigue plastic deformation
+Sub-mode  fatigue below the surface deformation by foreign objects
+Symptom  Pitting particle-caused indentations
+Damage
+location
+Component  IR OR
+Position of damage raceway raceway
+Damage combination M M
+Arrangement of the
+respective damages
+without repetitive
+damage random
+Geometry
+Length mm 2
+Extent of damage 1 n/a
+Width               mm 1
+Depth mm n/a
+Characteristic of
+damage single point single point
+Damage occurrence Damage method lifetime  test lifetime  test
+Cause of damage
+(category)
+operating conditions
+and lubricant
+operating conditions
+and lubricant
+Cause of damage
+(detailed)
+overload, wrong
+viscosity, contamination
+overload, wrong
+viscosity, contamination
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KI05
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KI05)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU
+Application specific information
+Identification
+Bearing code - KI05
+Sample number - 6203-I5
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles
+artificial damage, bearing was not operated
+Lifetime h:min
+Load N
+Dynamic equivalent load  N
+Rotational speed min-1
+Load direction °
+Comment -
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   artificial
+Sub-mode  n/a
+Symptom  n/a
+Damage
+location
+Component  IR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 1
+Extent of damage 1
+Width               mm 1
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method electric engraver
+Cause of damage
+(category) artificial
+Cause of damage
+(detailed) n/a
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KI07
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KI07)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU
+Application specific information
+Identification
+Bearing code - KI07
+Sample number - 6203-I7
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles
+artificial damage, bearing was not operated
+Lifetime h:min
+Load N
+Dynamic equivalent load  N
+Rotational speed min-1
+Load direction °
+Comment -
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   artificial
+Sub-mode  n/a
+Symptom  n/a
+Damage
+location
+Component  IR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 2.2
+Extent of damage 2
+Width               mm 1
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method electric engraver
+Cause of damage
+(category) artificial
+Cause of damage
+(detailed) n/a
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KI08
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KI08)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - IBU
+Application specific information
+Identification
+Bearing code - KI08
+Sample number - 6203-I8
+Place of
+operatio
+n
+Installation site - -
+Installation type (system type) - -
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles
+artificial damage, bearing was not operated
+Lifetime h:min
+Load N
+Dynamic equivalent load  N
+Rotational speed min-1
+Load direction °
+Comment -
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   artificial
+Sub-mode  n/a
+Symptom  n/a
+Damage
+location
+Component  IR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 3
+Extent of damage 2
+Width               mm 1
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method electric engraver
+Cause of damage
+(category) artificial
+Cause of damage
+(detailed) n/a
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KI14
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KI14)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - MTK
+Application specific information
+Identification
+Bearing code - KI14
+Sample number - 11-02
+Place of
+operatio
+n
+Installation site - 02
+Installation type (system type) - bearing damage test bench (KAt)
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles 3683000
+Lifetime h:min 21:01
+Load N 3800
+Dynamic equivalent load  N
+Rotational speed min-1 2900
+Load direction ° 0
+Comment - n/a
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 2
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   fatigue plastic deformation
+Sub-mode  n/a deformation by foreign objects
+Symptom  Pitting particle-caused indentations
+Damage
+location
+Component  IR OR
+Position of damage raceway raceway
+Damage combination M M
+Arrangement of the
+respective damages
+without repetitive
+damage random
+Geometry
+Length mm 1 1
+Extent of damage 1 n/a
+Width               mm 1 1
+Depth mm n/a n/a
+Characteristic of
+damage single point single point
+Damage occurrence Damage method lifetime  test lifetime  test
+Cause of damage
+(category)
+operating conditions
+and lubricant
+operating conditions
+and lubricant
+Cause of damage
+(detailed)
+overload, wrong
+viscosity, contamination
+overload, wrong
+viscosity, contamination
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KI16
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KI16)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm 24.00
+Diameter of outer raceway mm 33.10
+Pitch circle diameter mm 28.55
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N 4750
+Dynamic load rating N 9500
+Speed limit min-1 12000
+Manufacturer - FAG
+Application specific information
+Identification
+Bearing code - KI16
+Sample number - 14-04
+Place of
+operatio
+n
+Installation site - 04
+Installation type (system type) - bearing damage test bench (KAt)
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles 609000
+Lifetime h:min 3:01
+Load N 3800
+Dynamic equivalent load  N -
+Rotational speed min-1 2900
+Load direction ° 0
+Comment - n/a
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   fatigue
+Sub-mode  n/a
+Symptom  Pitting
+Damage
+location
+Component  IR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 6
+Extent of damage 3
+Width               mm total
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method lifetime  test
+Cause of damage
+(category)
+operating conditions
+and lubricant
+Cause of damage
+(detailed)
+overload, wrong
+viscosity, contamination
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KI17
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KI17)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - MTK
+Application specific information
+Identification
+Bearing code - KI17
+Sample number - 16-02
+Place of
+operatio
+n
+Installation site - 02
+Installation type (system type) - bearing damage test bench (KAt)
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles 3436500
+Lifetime h:min 19:01
+Load N 3800
+Dynamic equivalent load  N -
+Rotational speed min-1 2900
+Load direction ° 0
+Comment - n/a
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 2
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   fatigue fatigue
+Sub-mode  n/a n/a
+Symptom  Pitting Pitting
+Damage
+location
+Component  IR IR
+Position of damage raceway raceway
+Damage combination R R
+Arrangement of the
+respective damages random random
+Geometry
+Length mm 1 1
+Extent of damage 1 1
+Width               mm 2 2
+Depth mm n/a n/a
+Characteristic of
+damage single point single point
+Damage occurrence Damage method lifetime  test lifetime  test
+Cause of damage
+(category)
+operating conditions
+and lubricant
+operating conditions
+and lubricant
+Cause of damage
+(detailed)
+overload, wrong
+viscosity, contamination
+overload, wrong
+viscosity, contamination
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KI18
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KI18)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm n/a
+Diameter of outer raceway mm n/a
+Pitch circle diameter mm 29.05
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N n/a
+Dynamic load rating N n/a
+Speed limit min-1 n/a
+Manufacturer - MTK
+Application specific information
+Identification
+Bearing code - KI18
+Sample number - 16-04
+Place of
+operatio
+n
+Installation site - 04
+Installation type (system type) - bearing damage test bench (KAt)
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles 1276000
+Lifetime h:min 7:01
+Load N 3800
+Dynamic equivalent load  N -
+Rotational speed min-1 2900
+Load direction ° 0
+Comment - n/a
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   fatigue
+Sub-mode  n/a
+Symptom  Pitting
+Damage
+location
+Component  IR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 2.5
+Extent of damage 2
+Width               mm total
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method lifetime  test
+Cause of damage
+(category)
+operating conditions
+and lubricant
+Cause of damage
+(detailed)
+overload, wrong
+viscosity, contamination
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage
+
+##### KI21
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+1/2
+Profile of rolling bearing damage (Bearing: KI21)
+Category Unit Specification/Value
+General
+info
+Bearing Type - deep groove ball bearing
+Bearing designation
+(dimension series, bore code) - 6203
+Suffix - -
+Manufacturer specific information
+Geometry
+Diameter of inner raceway mm 24.00
+Diameter of outer raceway mm 33.10
+Pitch circle diameter mm 28.55
+Number of rolling elements pc. 8
+Rolling element diameter mm 6.75
+Length of rolling element mm 6.75
+Nominal pressure angle ° 0
+Parameters Static load rating N 4750
+Dynamic load rating N 9500
+Speed limit min-1 12000
+Manufacturer - FAG
+Application specific information
+Identification
+Bearing code - KI21
+Sample number - 18-01
+Place of
+operatio
+n
+Installation site - 01
+Installation type (system type) - bearing damage test bench (KAt)
+Operator - Chair of design and Drive Technology, Paderborn
+Operating conditions Number of load cycles cycles 3610500
+Lifetime h:min 20:01
+Load N -
+Dynamic equivalent load  N 3220
+Rotational speed min-1 2900
+Load direction ° 0
+Comment - n/a
+Profile of rolling bearing damage Dipl.-Ing. Christian Lessmeier  Chair of Design and Drive Technology
+Pohlweg 47-49, 33098 Paderborn, Germany Prof. Dr.-Ing. Detmar Zimmer
+Tel.: +49 5251-60-2299
+Email: christian.lessmeier@upb.de
+2/2
+Number of damages 1
+Category Damage 1 Damage 2 Damage 3
+Damage
+Type of Damage
+Mode   fatigue
+Sub-mode  n/a
+Symptom  Pitting
+Damage
+location
+Component  IR
+Position of damage raceway
+Damage combination S
+Arrangement of the
+respective damages
+without repetitive
+damage
+Geometry
+Length mm 1
+Extent of damage 1
+Width               mm 2
+Depth mm n/a
+Characteristic of
+damage single point
+Damage occurrence Damage method lifetime  test
+Cause of damage
+(category)
+operating conditions
+and lubricant
+Cause of damage
+(detailed)
+overload, wrong
+viscosity, contamination
+Legend
+OR: outer ring
+IR: inner ring
+S: single damage
+R: repetitive damage
+M: multiple damage

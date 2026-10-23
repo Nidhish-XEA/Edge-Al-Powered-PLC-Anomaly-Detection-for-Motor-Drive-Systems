@@ -1,0 +1,6 @@
+data/
+docker/data/
+results/figures/*.png
+__pycache__/
+.pytest_cache/
+tmp_re/
