@@ -1,5 +1,6 @@
 # Docker build context ignore file
 data/
+docker/data/
 results/*
 !results/models/
 .git

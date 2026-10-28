@@ -27,28 +27,43 @@ Replays 64 kHz vibration signals, extracts 13 features per 16,000-sample window 
 
 ```powershell
 cd "D:\New folder\NEW PRJ_109\Motor-Anomaly-Detection"
-python src/inference/run_edge_demo.py --playlist --speed 4 --loop
+python src/inference/run_edge_demo.py --playlist test --speed 4 --loop
 ```
 
-*Options and Defaults:*
-- `--playlist`: Cycles through representative bearings: Healthy `K005` → Real Damage `KA04` → Real Damage `KB23` → Healthy `K006` → Real Damage `KA16`.
-- `--test16`: Cycles through all **test-split bearings only** (never used in training): `K005 → KA04 → KB23 → KB24 → KA16 → KI04 → K006`. Each window is tagged `"test bearing, never used in training"` in the `note` column of `live.csv` and visible in the dashboard table.
+*Playlist Options (Role-Aware):*
+- `--playlist test` (**Default**): Streams all 16 P2 test bearings (unseen in model fitting; healthy first: `K005`, `K006`, then 14 real-damage bearings).
+- `--playlist val`: Streams the 3 validation bearings (`K004` healthy, `KA03`, `KI08` artificial damage).
+- `--playlist train`: Streams the 13 training-split bearings (`K001`..`K003` healthy, 10 artificial damage).
+- `--playlist all`: Streams all 32 bearings across test, validation, and training splits.
+- `--playlist playlist`: Legacy 5-bearing playlist (`K005` → `KA04` → `KB23` → `K006` → `KA16`).
+- `--playlist test16`: Legacy 7-bearing test playlist.
 - `--speed 4`: 4x accelerated replay (use `--speed 1` for 1x real-time pacing, or `--speed 0` for unthrottled execution).
 - `--bearing <BEARING_ID>`: Stream all recordings for a single bearing (e.g. `--bearing KA04`).
 - `--file <PATH>`: Stream a specific `.mat` recording file.
 - `--plc-host 127.0.0.1` and `--plc-port 5020`: Target PLC address.
 - `--no-plc`: Run inference and CSV logging without connecting to Modbus PLC.
 
+> [!NOTE]
+> **Reporting Rule:** Detection performance is reported **only for TEST bearings** (`p2_role == "test"`). Validation and training bearings are available for inspection and contrast, but are explicitly badged with "model has seen this data". Upon completion of any playlist pass, a summary table is exported to `results/demo/playlist_summary.csv`.
+
 ---
 
 ### Terminal 3: Real-Time Streamlit Dashboard
-Launches the browser dashboard with health percentage gauge, debounced alarm status badge, live anomaly score timeline with threshold line, and real-time PLC Modbus register table.
+Launches the browser dashboard with health percentage gauge, debounced alarm status badge, live anomaly score timeline with threshold line, real-time PLC Modbus register table (HR0..HR7), and context signals panel.
 
 ```powershell
 cd "D:\New folder\NEW PRJ_109\Motor-Anomaly-Detection"
 streamlit run src/dashboard/app.py
 ```
 *Open [http://localhost:8501](http://localhost:8501) in your browser.*
+
+#### Context Signals Panel & 1 Hz Temperature Assumption
+The dashboard includes a dedicated section: **"Context signals for the same window (not used in the anomaly decision)"**:
+- **Phase Current RMS Timeline:** Real-time dual-line plot of `rms_i1` and `rms_i2` aligned to the same 0.25 s window indices as the vibration score timeline.
+- **Latest Current RMS:** Direct metric cards displaying root-mean-square amplitude for Phase 1 and Phase 2.
+- **Bearing Temperature:** Metric card with caption *"units not stated in file; 1 Hz, 4 to 5 samples per recording"*.
+- **Operational Boundary:** Phase current and temperature are read from the exact same recording file and exact same sample window as vibration, but are displayed strictly for situational awareness. They do **not** enter the `EdgeEngine`, do not modify the Mahalanobis distance, and have zero influence on health percentage or alarm state.
+- **1 Hz Temperature Timing Assumption:** The Paderborn dataset records temperature at nominal 1 Hz (4–5 samples across a 4-second recording). Analysis of the `.mat` channel time axis (`X[XIndex-1].Data`) across 10 diverse bearings and conditions verifies that sample $k$ occurs at $t \approx k$ seconds (worst deviation $< 5$ ms from integer seconds). Therefore, window $w$ at $t = w \times 0.25$ s maps directly to slot $k = \min(\lfloor t \rfloor, N - 1)$.
 
 ---
 
@@ -100,6 +115,9 @@ pytest tests -v
 | `HR3` | Holding Register 3 | Anomaly Score | Mahalanobis score $\times 100$ (clipped to $0 \dots 65535$) |
 | `HR4` | Holding Register 4 | Alarm State | `0` = NORMAL, `1` = WARNING, `2` = ALARM |
 | `HR5` | Holding Register 5 | Latency | Window processing latency in microseconds |
+| `HR6` | Holding Register 6 | Current RMS Phase 1 | Phase 1 RMS $\times 1000$ (clipped to $0 \dots 65535$; context signal only, not used in anomaly decision) |
+| `HR7` | Holding Register 7 | Temperature | Bearing temperature $\times 10$ (clipped to $0 \dots 65535$, 0 if NaN; context signal only, not used in anomaly decision; 1 Hz nominal, units not stated in file) |
+| `HR8` | Holding Register 8 | Role Code | P2 Split Role: `0` = TEST (unseen), `1` = VALIDATION (seen), `2` = TRAINING (seen) |
 | `Coil 0` | Coil 0 | Alarm Bit | Asserted when `HR4 == 2` |
 | `Coil 1` | Coil 1 | Maintenance Request | Latched if `HR4 == 2` persists for $\ge 2.0$ s of stream time (8 windows); reset on `HR4 == 0` |
 
@@ -139,7 +157,7 @@ cd "D:\New folder\NEW PRJ_109\Motor-Anomaly-Detection"
 python src/plc/plc_simulator.py --host 0.0.0.0 --port 5020
 ```
 
-**Terminal 2 – Containerised Edge Runner (builds image on first run, mounts `results/demo/`)**
+**Terminal 2 – Containerised Edge Runner (builds image on first run, mounts `results/demo/` and `docker/data/`)**
 
 ```powershell
 cd "D:\New folder\NEW PRJ_109\Motor-Anomaly-Detection"
@@ -149,16 +167,22 @@ cd "D:\New folder\NEW PRJ_109\Motor-Anomaly-Detection"
 The script:
 - Builds `motor-edge-runner` from `docker/Dockerfile` (python:3.12-slim, numpy, psutil, pymodbus==3.7.4).
 - Runs the container with `--cpus=1 --memory=512m --network bridge --add-host host.docker.internal:host-gateway`.
-- Mounts `results/demo/` into the container so `live.csv` is written directly to the host.
-- Streams the playlist K005 → KA04 → KB23 → K006 → KA16 at 4x speed.
+- Mounts `results/demo/` into the container so `live.csv` and `playlist_summary.csv` are written directly to the host.
+- Mounts `docker/data/` as a read-only volume (`-v "$ProjectRoot\docker\data:/app/docker/data:ro"`), allowing all 32 exported bearings to be streamed without bloating image size.
+- Streams the default `test` playlist (all 16 P2 test bearings: healthy first, then real damage) at 4x speed.
 
-To use the **test16 playlist** (all 7 test-split bearings, tagged "test bearing, never used in training" in live.csv):
+To select other playlists:
 
 ```powershell
-.\docker\run_edge_container.ps1 -Speed 4 -Playlist "test16"
-```
+# Stream all 32 bearings
+.\docker\run_edge_container.ps1 -Speed 4 -Playlist "all"
 
-> **Note:** KB24 and KA16 must be present in `docker/data/` (run `python docker/export_test16.py` once, then rebuild the image).
+# Stream validation bearings
+.\docker\run_edge_container.ps1 -Speed 4 -Playlist "val"
+
+# Stream training bearings
+.\docker\run_edge_container.ps1 -Speed 4 -Playlist "train"
+```
 
 **Terminal 3 – Streamlit Dashboard (unchanged from native demo)**
 

@@ -195,6 +195,14 @@ def test_end_to_end_demo_live_csv(tmp_path, plc_server):
             "alarm_state",
             "latency_us",
             "note",
+            "rms_i1",
+            "rms_i2",
+            "p2p_i1",
+            "p2p_i2",
+            "temp",
+            "group",
+            "p2_role",
+            "role_note",
         ]
         assert reader.fieldnames == expected_cols
         rows = list(reader)
@@ -272,3 +280,89 @@ def test_plc_wildcard_host_heartbeat_and_alarm_coil():
     sim.stop()
     time.sleep(0.1)
 
+
+
+def test_plc_hr6_hr7_context_registers(plc_server):
+    """HR6 (rms_i1 x 1000) and HR7 (temp x 10) round-trip correctly.
+
+    Context signals only; do not affect any anomaly-decision registers.
+    """
+    port = plc_server
+    client = PlcClient(port=port)
+    assert client.connect()
+
+    # Write known rms_i1 and temp values alongside a normal inference
+    rms_i1_val = 2.345      # HR6 = round(2.345 * 1000) = 2345
+    temp_val   = 48.62      # HR7 = round(48.62 * 10)   = 486
+    ok = client.write_inference(
+        window_index=99,
+        anomaly_score=10.0,
+        health_pct=80.0,
+        alarm_state=0,
+        latency_us=300.0,
+        rms_i1=rms_i1_val,
+        temp=temp_val,
+    )
+    assert ok, "write_inference (with rms_i1/temp) returned False"
+    time.sleep(0.15)
+
+    tags = client.read_all()
+    assert tags is not None
+
+    # HR1..HR5 must be unaffected
+    assert tags["window_index"] == 99
+    assert abs(tags["anomaly_score"] - 10.0) < 0.01
+    assert tags["alarm_state"] == 0
+
+    # HR6: rms_i1 round-trip within 1 count (0.001 in original units)
+    assert abs(tags["rms_i1"] - rms_i1_val) < 0.002, (
+        f"HR6 round-trip: expected≈{rms_i1_val:.3f}, got {tags['rms_i1']:.3f}"
+    )
+
+    # HR7: temp round-trip within 1 count (0.1 in original units)
+    assert abs(tags["temp"] - temp_val) < 0.2, (
+        f"HR7 round-trip: expected≈{temp_val:.1f}, got {tags['temp']:.1f}"
+    )
+
+    # HR6/HR7 NaN handling: NaN rms_i1 → HR6 = 0
+    client.write_inference(
+        window_index=100,
+        anomaly_score=10.0,
+        health_pct=80.0,
+        alarm_state=0,
+        latency_us=300.0,
+        rms_i1=float("nan"),
+        temp=float("nan"),
+    )
+    time.sleep(0.15)
+    tags2 = client.read_all()
+    assert tags2["rms_i1"] == 0.0, "NaN rms_i1 should write HR6 = 0"
+    assert tags2["temp"] == 0.0,   "NaN temp should write HR7 = 0"
+
+    client.close()
+
+
+def test_plc_hr8_role_code(plc_server):
+    """HR8 role code (0=test, 1=val, 2=train) round-trips correctly."""
+    port = plc_server
+    client = PlcClient(port=port)
+    assert client.connect()
+
+    for expected_role in [0, 1, 2]:
+        ok = client.write_inference(
+            window_index=1,
+            anomaly_score=10.0,
+            health_pct=85.0,
+            alarm_state=0,
+            latency_us=250.0,
+            role_code=expected_role,
+        )
+        assert ok, f"write_inference failed for role_code={expected_role}"
+        time.sleep(0.12)
+        tags = client.read_all()
+        assert tags is not None
+        assert tags["role_code"] == expected_role, (
+            f"HR8 round-trip failed: expected={expected_role}, got={tags['role_code']}"
+        )
+
+    client.close()

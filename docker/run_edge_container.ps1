@@ -33,7 +33,7 @@
 
 param(
     [double] $Speed    = 4,
-    [string] $Playlist = "K005,KA04,KB23,K006,KA16",
+    [string] $Playlist = "test",
     [switch] $Loop,
     [switch] $NoPLC
 )
@@ -84,6 +84,7 @@ docker run --rm `
     --network bridge `
     --add-host "host.docker.internal:host-gateway" `
     -v "${DemoDir}:/results/demo" `
+    -v "$ProjectRoot\docker\data:/app/docker/data:ro" `
     motor-edge-runner `
     python docker/edge_runner.py @RunnerArgs
 

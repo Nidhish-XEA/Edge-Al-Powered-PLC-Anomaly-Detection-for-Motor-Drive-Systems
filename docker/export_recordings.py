@@ -1,12 +1,19 @@
-"""Export >= 24 recordings as float32 .npy files for Docker edge emulation.
+"""Export recordings for Docker edge emulation for ALL 32 Paderborn bearings.
 
-Selects recordings from K005, K006, KA04, KB23, and KI04 (5 each = 25 recordings).
-Uses src.data.loader.load_recording to load the raw MAT files,
-extracts the vibration channel (float32), and saves to docker/data/{stem}.npy.
-Writes docker/data/manifest.json containing metadata.
+Exports float32 vibration, phase_current_1, phase_current_2, and temperature
+for each bearing into docker/data/ and updates docker/data/manifest.json.
+
+Default mode:
+    Exports 1 recording per bearing for operating condition N09_M07_F10,
+    recording 1 (or lowest-numbered usable recording; never excluded files).
+
+--all-conditions mode:
+    Exports 1 recording per bearing for each of the 4 operating conditions
+    (32 bearings x 4 conditions = 128 recordings).
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -18,71 +25,127 @@ if str(ROOT) not in sys.path:
 
 import numpy as np
 from src.data.loader import load_recording
+from src.inference.bearing_roles import BEARING_ROLES, get_bearing_info
 
 INDEX_CSV = ROOT / "data" / "processed" / "metadata" / "file_index.csv"
+EXCLUDED_PATH = ROOT / "configs" / "excluded_files.txt"
 OUT_DIR = ROOT / "docker" / "data"
 MANIFEST_PATH = OUT_DIR / "manifest.json"
 
-TARGET_BEARINGS = ["K005", "K006", "KA04", "KB23", "KI04"]
-RECORDINGS_PER_BEARING = 5
+DEFAULT_CONDITION = "N09_M07_F10"
+ALL_CONDITIONS = ["N09_M07_F10", "N15_M07_F10", "N15_M01_F10", "N15_M07_F04"]
 
 
-def main() -> None:
+def load_excluded_files() -> set[str]:
+    if not EXCLUDED_PATH.exists():
+        return set()
+    excluded = set()
+    for line in EXCLUDED_PATH.read_text(encoding="utf-8").splitlines():
+        line = line.split("#")[0].strip()
+        if line:
+            excluded.add(line)
+    return excluded
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Export recordings for Docker edge runner.")
+    parser.add_argument(
+        "--all-conditions",
+        action="store_true",
+        help="Export 1 recording per bearing for each of the 4 operating conditions",
+    )
+    args = parser.parse_args(argv)
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    excluded = load_excluded_files()
 
     with open(INDEX_CSV, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
-    # Group recordings by bearing
-    bearing_files: dict[str, list[dict]] = {b: [] for b in TARGET_BEARINGS}
+    # Group recordings by (bearing, condition)
+    # Filter out excluded files
+    candidates: dict[tuple[str, str], list[dict]] = {}
     for r in rows:
-        b = r["bearing"]
-        if b in bearing_files:
-            bearing_files[b].append(r)
+        fname = Path(r["path"]).name
+        if fname in excluded:
+            continue
+        key = (r["bearing"], r["condition"])
+        candidates.setdefault(key, []).append(r)
 
-    selected: list[dict] = []
-    for b in TARGET_BEARINGS:
-        flist = bearing_files[b]
-        if len(flist) < RECORDINGS_PER_BEARING:
-            raise ValueError(f"Bearing {b} only has {len(flist)} recordings, need {RECORDINGS_PER_BEARING}")
-        selected.extend(flist[:RECORDINGS_PER_BEARING])
+    # Sort each candidate list by repeat number, then filename
+    for key in candidates:
+        candidates[key].sort(key=lambda x: (int(x.get("repeat", 999)), x.get("file", "")))
 
-    print(f"Exporting {len(selected)} recordings to {OUT_DIR}...")
+    conditions_to_export = ALL_CONDITIONS if args.all_conditions else [DEFAULT_CONDITION]
+    all_bearings = sorted(BEARING_ROLES.keys())
+
+    selected_rows: list[dict] = []
+    for b in all_bearings:
+        for c in conditions_to_export:
+            key = (b, c)
+            cand_list = candidates.get(key, [])
+            if not cand_list:
+                print(f"[WARN] No recordings found for bearing {b} under {c}!")
+                continue
+            # Pick lowest repeat number
+            selected_rows.append(cand_list[0])
+
+    print(f"Exporting {len(selected_rows)} recordings to {OUT_DIR} (all_conditions={args.all_conditions})...")
     manifest_entries = []
 
-    for i, r in enumerate(selected, 1):
+    for i, r in enumerate(selected_rows, 1):
         rel_path = r["path"]
         mat_path = ROOT / rel_path
+        fname = Path(rel_path).name
+        stem = Path(rel_path).stem
+
+        npy_vib = f"{stem}.npy"
+        npy_i1 = f"{stem}_i1.npy"
+        npy_i2 = f"{stem}_i2.npy"
+
+        out_vib = OUT_DIR / npy_vib
+        out_i1 = OUT_DIR / npy_i1
+        out_i2 = OUT_DIR / npy_i2
+
         rec = load_recording(mat_path)
-
         vib = rec.vibration.astype(np.float32)
-        stem = Path(rec.filename).stem
-        npy_name = f"{stem}.npy"
-        npy_path = OUT_DIR / npy_name
+        cur1 = rec.current_1.astype(np.float32)
+        cur2 = rec.current_2.astype(np.float32)
 
-        np.save(npy_path, vib)
+        if not out_vib.exists():
+            np.save(str(out_vib), vib)
+        if not out_i1.exists():
+            np.save(str(out_i1), cur1)
+        if not out_i2.exists():
+            np.save(str(out_i2), cur2)
 
+        role_info = get_bearing_info(rec.bearing)
         entry = {
-            "filename": rec.filename,
-            "npy_file": npy_name,
             "bearing": rec.bearing,
+            "group": role_info["group"],
+            "p2_role": role_info["p2_role"],
             "condition": rec.condition,
-            "sample_count": int(len(vib)),
+            "file": rec.filename,
+            "samples": int(len(vib)),
+            "npy_file": npy_vib,
+            "npy_i1_file": npy_i1,
+            "npy_i2_file": npy_i2,
+            "temp": [round(float(v), 6) for v in rec.temp],
             "duration_s": round(float(rec.duration_s), 4),
         }
         manifest_entries.append(entry)
-        print(f"  [{i:02d}/{len(selected)}] {rec.bearing:5s} | {rec.filename:30s} -> {npy_name} ({len(vib)} samples)")
+        print(f"  [{i:03d}/{len(selected_rows)}] {rec.bearing:5s} ({role_info['p2_role']:5s}) | {fname:30s} -> {len(vib)} samples")
 
     manifest_data = {
         "n_recordings": len(manifest_entries),
-        "target_bearings": TARGET_BEARINGS,
+        "target_bearings": all_bearings,
         "recordings": manifest_entries,
     }
 
     with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
         json.dump(manifest_data, f, indent=2)
 
-    print(f"\nSaved manifest to {MANIFEST_PATH} with {len(manifest_entries)} recordings.")
+    print(f"\nSaved manifest to {MANIFEST_PATH} with {len(manifest_entries)} recordings across {len(all_bearings)} bearings.")
 
 
 if __name__ == "__main__":

@@ -2,10 +2,13 @@
 
 Features:
   - Real-time auto-refresh of live streaming results from `results/demo/live.csv`.
-  - Direct live query of Modbus TCP PLC registers (HR0..HR5) and coils (0..1).
+  - Direct live query of Modbus TCP PLC registers (HR0..HR8) and coils (0..1).
   - Health percentage gauge / metric and Alarm State badge (NORMAL, WARNING, ALARM).
+  - Role badge (TEST vs VALIDATION/TRAINING: "model has seen this data").
   - Streaming anomaly score timeline with decision threshold line.
-  - Live PLC Tag monitor table.
+  - Live PLC Tag monitor table (including HR6/HR7 context registers and HR8 role code).
+  - Context signals panel (phase current RMS, temperature) – not used in anomaly decision.
+  - Collapsible per-bearing summary table from `results/demo/playlist_summary.csv`.
   - Edge model metadata panel (training split, threshold, memory footprint).
   - Mandatory Disclaimer: "Anomaly detection only. Fault type not classified.
                          Windows desktop emulation, not edge hardware."
@@ -13,6 +16,7 @@ Features:
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 import sys
 import time
@@ -24,10 +28,12 @@ if str(ROOT) not in sys.path:
 import pandas as pd
 import streamlit as st
 
+from src.inference.bearing_roles import get_bearing_info
 from src.plc.plc_simulator import PlcClient
 
 # Paths
 LIVE_CSV = ROOT / "results" / "demo" / "live.csv"
+SUMMARY_CSV = ROOT / "results" / "demo" / "playlist_summary.csv"
 MODEL_JSON = ROOT / "results" / "models" / "anomaly_vib_v1.json"
 MODEL_NPZ = ROOT / "results" / "models" / "anomaly_vib_v1.npz"
 
@@ -78,6 +84,26 @@ st.markdown(
         display: inline-block;
         animation: pulse 1.5s infinite;
     }
+    .badge-role-test {
+        background-color: #2b6cb0;
+        color: white;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-weight: bold;
+        font-size: 0.8rem;
+        display: inline-block;
+        margin-top: 4px;
+    }
+    .badge-role-seen {
+        background-color: #d69e2e;
+        color: #1a202c;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-weight: bold;
+        font-size: 0.8rem;
+        display: inline-block;
+        margin-top: 4px;
+    }
     .disclaimer-banner {
         background-color: #1a202c;
         border-left: 4px solid #3182ce;
@@ -86,6 +112,15 @@ st.markdown(
         border-radius: 4px;
         color: #a0aec0;
         font-size: 0.9rem;
+    }
+    .context-banner {
+        background-color: #1a2030;
+        border-left: 4px solid #805ad5;
+        padding: 10px 16px;
+        margin-bottom: 10px;
+        border-radius: 4px;
+        color: #b794f4;
+        font-size: 0.85rem;
     }
     </style>
     """,
@@ -124,6 +159,13 @@ def query_plc(host: str = "127.0.0.1", port: int = 5020) -> dict | None:
     except Exception:
         pass
     return None
+
+
+def _safe_float(val, default: float = float("nan")) -> float:
+    try:
+        return float(val)
+    except (TypeError, ValueError):
+        return default
 
 
 # Sidebar
@@ -174,6 +216,9 @@ latest_health = 100.0
 latest_state = 0
 latest_latency = 0.0
 window_idx = 0
+latest_group = "N/A"
+latest_role = "N/A"
+latest_role_note = ""
 
 if not live_df.empty:
     last_row = live_df.iloc[-1]
@@ -184,6 +229,16 @@ if not live_df.empty:
     latest_state = int(last_row.get("alarm_state", 0))
     latest_latency = float(last_row.get("latency_us", 0.0))
     window_idx = int(last_row.get("window_index", 0))
+    latest_group = str(last_row.get("group", ""))
+    latest_role = str(last_row.get("p2_role", ""))
+    latest_role_note = str(last_row.get("role_note", ""))
+
+# Fall back to role helper if not in CSV row
+if latest_bearing != "N/A" and (not latest_role or latest_role == "N/A"):
+    info = get_bearing_info(latest_bearing)
+    latest_group = str(info["group"])
+    latest_role = str(info["p2_role"])
+    latest_role_note = str(info["role_note"])
 
 # Overwrite with direct PLC tags if connected
 if plc_tags is not None:
@@ -199,7 +254,17 @@ kpi1, kpi2, kpi3, kpi4, kpi5 = st.columns(5)
 with kpi1:
     st.markdown('<div class="metric-card">', unsafe_allow_html=True)
     st.metric("Monitored Bearing", latest_bearing)
-    st.caption(f"Window: #{window_idx:05d}")
+    if latest_role == "test":
+        role_badge = '<span class="badge-role-test">TEST</span>'
+    elif latest_role in ("val", "train"):
+        role_badge = f'<span class="badge-role-seen">{latest_role.upper()}: model has seen this data</span>'
+    else:
+        role_badge = ""
+    if role_badge:
+        st.markdown(role_badge, unsafe_allow_html=True)
+    st.caption(f"Group: {latest_group} | Win: #{window_idx:05d}")
+    if latest_role_note:
+        st.caption(f"_{latest_role_note}_")
     st.markdown('</div>', unsafe_allow_html=True)
 
 with kpi2:
@@ -246,7 +311,6 @@ with col_chart:
         chart_data = live_df.copy()
         chart_data["Threshold"] = threshold
         chart_data["Window"] = chart_data.index
-        # Prepare DataFrame for chart
         st.line_chart(
             chart_data.set_index("Window")[["anomaly_score", "Threshold"]],
             height=320,
@@ -258,6 +322,10 @@ with col_chart:
 with col_plc:
     st.subheader("🏭 PLC Modbus TCP Monitor")
     if plc_tags is not None:
+        rms_i1_plc = plc_tags.get("rms_i1", 0.0)
+        temp_plc = plc_tags.get("temp", 0.0)
+        role_code_plc = plc_tags.get("role_code", 0)
+        role_desc_map = {0: "0 (TEST)", 1: "1 (VALIDATION)", 2: "2 (TRAINING)"}
         plc_table = pd.DataFrame([
             {"Register / Coil": "HR0: Heartbeat", "Value": plc_tags["heartbeat"], "Description": "Cyclic 16-bit scan counter"},
             {"Register / Coil": "HR1: Window Counter", "Value": plc_tags["window_index"], "Description": "Stream window index % 65536"},
@@ -265,12 +333,91 @@ with col_plc:
             {"Register / Coil": "HR3: Anomaly Score (x100)", "Value": int(plc_tags["anomaly_score"] * 100), "Description": f"{plc_tags['anomaly_score']:.2f}"},
             {"Register / Coil": "HR4: Alarm State", "Value": plc_tags["alarm_state"], "Description": {0: "NORMAL", 1: "WARNING", 2: "ALARM"}.get(plc_tags["alarm_state"], "")},
             {"Register / Coil": "HR5: Latency (µs)", "Value": plc_tags["latency_us"], "Description": "Measured window latency"},
+            {"Register / Coil": "HR6: Current RMS×1000", "Value": int(round(rms_i1_plc * 1000)), "Description": f"Phase 1 RMS={rms_i1_plc:.3f} (context only)"},
+            {"Register / Coil": "HR7: Temperature×10", "Value": int(round(temp_plc * 10)), "Description": f"Temp={temp_plc:.1f} units not stated; 1 Hz (context only)"},
+            {"Register / Coil": "HR8: Role Code", "Value": role_code_plc, "Description": role_desc_map.get(role_code_plc, str(role_code_plc))},
             {"Register / Coil": "Coil 0: Alarm Bit", "Value": "ON" if plc_tags["alarm_coil"] else "OFF", "Description": "Asserted when State == 2"},
             {"Register / Coil": "Coil 1: Maintenance Req", "Value": "TRIGGERED" if plc_tags["maintenance_request"] else "CLEAR", "Description": "Latched if Alarm >= 2s"},
         ])
         st.table(plc_table.set_index("Register / Coil"))
     else:
         st.warning(f"PLC Simulator is currently disconnected at `{plc_host}:{plc_port}`. Start `src/plc/plc_simulator.py` to activate live Modbus registers.")
+
+# ── Context Signals Section ───────────────────────────────────────────────────
+st.markdown("---")
+st.subheader("📡 Context signals for the same window (not used in the anomaly decision)")
+st.markdown(
+    """
+    <div class="context-banner">
+        ℹ️ Phase current and temperature are read from the <strong>same recording file and the same 0.25 s window</strong>
+        as the vibration signal. They are shown here for situational awareness only and do
+        <strong>not</strong> influence the anomaly score, health percentage, alarm state or decision threshold.
+        Temperature assumption: one sample per ~1 second (nominal 1 Hz; 4–5 samples per recording).
+        Units not stated in file.
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+ctx_col1, ctx_col2, ctx_col3 = st.columns([2, 1, 1])
+
+with ctx_col1:
+    st.markdown("**Phase Current RMS over recent windows**")
+    if not live_df.empty and "rms_i1" in live_df.columns:
+        ctx_chart = live_df.copy()
+        ctx_chart["Window"] = ctx_chart.index
+        ctx_chart["rms_i1"] = pd.to_numeric(ctx_chart["rms_i1"], errors="coerce")
+        ctx_chart["rms_i2"] = pd.to_numeric(ctx_chart["rms_i2"], errors="coerce")
+        valid = ctx_chart[["rms_i1", "rms_i2"]].dropna(how="all")
+        if not valid.empty:
+            st.line_chart(
+                ctx_chart.set_index("Window")[["rms_i1", "rms_i2"]],
+                height=220,
+                use_container_width=True,
+            )
+        else:
+            st.info("No current data yet (context columns not present in this CSV batch).")
+    else:
+        st.info("No current data yet. Context columns appear after the first window from the updated runner.")
+
+with ctx_col2:
+    st.markdown("**Latest Current RMS**")
+    latest_rms_i1 = float("nan")
+    latest_rms_i2 = float("nan")
+    if not live_df.empty and "rms_i1" in live_df.columns:
+        latest_rms_i1 = _safe_float(live_df["rms_i1"].dropna().iloc[-1] if not live_df["rms_i1"].dropna().empty else float("nan"))
+        latest_rms_i2 = _safe_float(live_df["rms_i2"].dropna().iloc[-1] if not live_df["rms_i2"].dropna().empty else float("nan"))
+    if plc_tags is not None and "rms_i1" in plc_tags:
+        latest_rms_i1 = plc_tags["rms_i1"]
+    rms1_str = f"{latest_rms_i1:.4f}" if not math.isnan(latest_rms_i1) else "—"
+    rms2_str = f"{latest_rms_i2:.4f}" if not math.isnan(latest_rms_i2) else "—"
+    st.metric("RMS Phase 1", rms1_str)
+    st.metric("RMS Phase 2", rms2_str)
+
+with ctx_col3:
+    st.markdown("**Latest Temperature**")
+    latest_temp = float("nan")
+    if not live_df.empty and "temp" in live_df.columns:
+        temp_series = pd.to_numeric(live_df["temp"], errors="coerce").dropna()
+        if not temp_series.empty:
+            latest_temp = float(temp_series.iloc[-1])
+    if plc_tags is not None and "temp" in plc_tags and plc_tags["temp"] != 0.0:
+        latest_temp = plc_tags["temp"]
+    temp_str = f"{latest_temp:.2f}" if not math.isnan(latest_temp) else "—"
+    st.metric("Temperature", temp_str)
+    st.caption("units not stated in file; 1 Hz, 4 to 5 samples per recording")
+
+# ── Collapsible Per-Bearing Playlist Summary ──────────────────────────────────
+if SUMMARY_CSV.exists():
+    try:
+        summary_df = pd.read_csv(SUMMARY_CSV)
+        if not summary_df.empty:
+            st.markdown("---")
+            with st.expander("📊 Playlist Execution Summary (Per-Bearing)", expanded=True):
+                st.markdown("> **Note:** Detection performance is reported only for **TEST** bearings.")
+                st.dataframe(summary_df, use_container_width=True, hide_index=True)
+    except Exception as exc:
+        pass
 
 # Bottom Section: Recent CSV log
 st.subheader("📋 Recent Stream Windows (live.csv)")

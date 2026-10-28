@@ -122,7 +122,15 @@ With a 250 ms hop size (16,000 samples at 64,000 Hz), processing must complete w
 
 ---
 
-## 5. Limitations & Caveats
+## 6. Context Signals Streaming Extension (Demo Runner)
+
+In addition to standalone vibration benchmark replay, `docker/edge_runner.py` in the container now streams lock-step context signals alongside the vibration signal for the live demo:
+- **Phase Current Channels:** `phase_current_1` and `phase_current_2` (exported as float32 `.npy` files) are sliced at the exact same 1,600-sample chunk boundaries and 16,000-sample window boundaries.
+- **RMS and Peak-to-Peak Statistics:** For each completed window, root-mean-square and peak-to-peak amplitude (`rms_i1`, `rms_i2`, `p2p_i1`, `p2p_i2`) are calculated via `src/inference/context_signals.py`.
+- **Temperature:** The 1 Hz bearing temperature channel is mapped to each window using floor indexing of the window start time.
+- **Decoupled Architecture:** Context signals are written to `live.csv` and broadcast via Modbus to `HR6` (current RMS $\times 1000$), `HR7` (temperature $\times 10$), and `HR8` (role code: 0 = test, 1 = validation, 2 = training). They **never** enter the `EdgeEngine`, modify Mahalanobis distance, or influence health percentage or alarm state.
+- **External Volume Mount & Role-Aware Playlists:** To support streaming all 32 bearings without bloating Docker image layers, all 32 recordings (`N09_M07_F10` condition 1) are exported into `docker/data/` alongside `manifest.json`. The runner script mounts this directory read-only (`-v "$ProjectRoot/docker/data:/app/docker/data:ro"`), allowing dynamic selection of `--playlist test` (default, 16 unseen test bearings), `val` (3 validation bearings), `train` (13 training bearings), or `all` (32 bearings). Per-playlist detection summaries are recorded in `results/demo/playlist_summary.csv`.
+
 
 1. **Operating Condition Scope:**
    The benchmark evaluated 25 recordings from a single operating condition (`N09_M07_F10`). Signal properties under other speed/torque settings may affect specific branch or computational timings slightly.

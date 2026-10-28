@@ -7,6 +7,13 @@ Simulates an industrial PLC hosting Modbus holding registers and coils:
   - HR3: Anomaly score x 100 (clipped to 0..65535)
   - HR4: Alarm state (0 = NORMAL, 1 = WARNING, 2 = ALARM)
   - HR5: Last latency in microseconds (clipped to 0..65535)
+  - HR6: Phase-current RMS (channel 1) x 1000 (clipped 0..65535)
+         Context signal only – NOT used in anomaly decision.
+  - HR7: Bearing temperature x 10 (clipped 0..65535; 0 if NaN)
+         Context signal only – NOT used in anomaly decision.
+         Units not stated in file; 1 Hz, 4 to 5 samples per recording.
+  - HR8: Role code (0 = test, 1 = validation, 2 = training)
+         Metadata only – NOT used in anomaly decision.
   - Coil 0: Alarm bit (1 if alarm_state == 2, else 0)
   - Coil 1: Maintenance request (latched 1 if alarm_state stays 2 for >= 2.0 s;
             cleared when alarm_state returns to NORMAL = 0)
@@ -56,8 +63,8 @@ class PlcSimulator:
         self._server_thread: threading.Thread | None = None
         self._scan_thread: threading.Thread | None = None
 
-        # Data blocks: allocate 10 registers and 10 coils
-        self._hr_block = ModbusSequentialDataBlock(1, [0] * 10)
+        # Data blocks: allocate 16 registers and 10 coils (HR0..HR8 used)
+        self._hr_block = ModbusSequentialDataBlock(1, [0] * 16)
         self._co_block = ModbusSequentialDataBlock(1, [0] * 10)
         self._device = ModbusDeviceContext(hr=self._hr_block, co=self._co_block)
         self._context = ModbusServerContext(devices=self._device, single=True)
@@ -121,8 +128,8 @@ class PlcSimulator:
                 self._heartbeat = (self._heartbeat + 1) % 65536
                 client.write_register(0, self._heartbeat)
 
-                # 2. Read HR0..HR5 (window counter at HR1, alarm state at HR4)
-                res_hr = client.read_holding_registers(0, count=6)
+                # 2. Read HR0..HR8 (window counter at HR1, alarm state at HR4)
+                res_hr = client.read_holding_registers(0, count=9)
                 if res_hr and not res_hr.isError():
                     window_idx = res_hr.registers[1]
                     alarm_state = res_hr.registers[4]
@@ -214,25 +221,39 @@ class PlcClient:
         health_pct: float,
         alarm_state: int,
         latency_us: float,
+        rms_i1: float = float("nan"),
+        temp: float = float("nan"),
+        role_code: int = 0,
     ) -> bool:
-        """Write edge inference results to HR1..HR5."""
+        """Write edge inference results to HR1..HR8.
+
+        HR1..HR5 carry the anomaly-decision outputs (unchanged).
+        HR6 = phase-current RMS channel 1 × 1000 (clipped 0..65535).
+        HR7 = bearing temperature × 10 (clipped 0..65535; 0 if NaN).
+        HR8 = role code (0 = test, 1 = validation, 2 = training).
+        HR6..HR8 are context/metadata signals only – not used in anomaly decision.
+        """
+        import math
         hr1_win = int(window_index) % 65536
         hr2_hpct = int(round(health_pct * 10))
         hr3_score = min(65535, max(0, int(round(anomaly_score * 100))))
         hr4_alarm = int(alarm_state)
         hr5_lat = min(65535, max(0, int(round(latency_us))))
+        hr6_rms = 0 if math.isnan(rms_i1) else min(65535, max(0, int(round(rms_i1 * 1000))))
+        hr7_temp = 0 if math.isnan(temp) else min(65535, max(0, int(round(temp * 10))))
+        hr8_role = int(role_code) % 65536
 
         try:
-            res = self.client.write_registers(1, [hr1_win, hr2_hpct, hr3_score, hr4_alarm, hr5_lat])
+            res = self.client.write_registers(1, [hr1_win, hr2_hpct, hr3_score, hr4_alarm, hr5_lat, hr6_rms, hr7_temp, hr8_role])
             return not res.isError()
         except Exception as e:
             logger.error("Failed to write registers: %s", e)
             return False
 
     def read_all(self) -> dict[str, Any] | None:
-        """Read all holding registers HR0..HR5 and coils 0..1."""
+        """Read all holding registers HR0..HR8 and coils 0..1."""
         try:
-            res_hr = self.client.read_holding_registers(0, count=6)
+            res_hr = self.client.read_holding_registers(0, count=9)
             res_co = self.client.read_coils(0, count=2)
             if res_hr.isError() or res_co.isError():
                 return None
@@ -247,6 +268,11 @@ class PlcClient:
                 "anomaly_score": regs[3] / 100.0,
                 "alarm_state": regs[4],
                 "latency_us": regs[5],
+                # Context signals (not used in anomaly decision)
+                "rms_i1": regs[6] / 1000.0,
+                "temp": regs[7] / 10.0,
+                # Metadata
+                "role_code": regs[8],
                 "alarm_coil": bool(coils[0]),
                 "maintenance_request": bool(coils[1]),
             }
