@@ -1,0 +1,47 @@
+{
+  "version": "v2",
+  "created_at": "2026-11-02T17:00:49.833316+00:00",
+  "model_type": "mahalanobis_speed_stratified_cond_thresholds",
+  "candidate": "C4",
+  "feature_set": "vibration_only",
+  "feature_count": 13,
+  "feature_names": [
+    "vibration_1__rms",
+    "vibration_1__peak_to_peak",
+    "vibration_1__crest_factor",
+    "vibration_1__skewness",
+    "vibration_1__kurtosis",
+    "vibration_1__band_0",
+    "vibration_1__band_1",
+    "vibration_1__band_2",
+    "vibration_1__band_3",
+    "vibration_1__band_4",
+    "vibration_1__band_5",
+    "vibration_1__band_6",
+    "vibration_1__band_7"
+  ],
+  "threshold_global_fallback": 20.353172584862797,
+  "condition_thresholds": {
+    "N09_M07_F10": 20.903384525106773,
+    "N15_M07_F10": 14.57285095909471,
+    "N15_M01_F10": 14.341413183414398,
+    "N15_M07_F04": 14.642424545281143
+  },
+  "quantile": 0.95,
+  "nominal_fs": 64000.0,
+  "window_samples": 16000,
+  "window_s": 0.25,
+  "n_bands": 8,
+  "protocol": "P2",
+  "train_healthy_bearings": [
+    "K001",
+    "K002",
+    "K003"
+  ],
+  "val_healthy_bearings": [
+    "K004"
+  ],
+  "n_train_windows": 3600,
+  "n_val_windows": 1200,
+  "note": "Pre-registered Model v2: Speed-stratified centering + condition-specific thresholds."
+}
