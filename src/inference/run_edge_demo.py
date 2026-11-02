@@ -361,6 +361,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--no-plc", action="store_true", help="Disable PLC connection")
     parser.add_argument("--model", type=Path, default=MODEL_PATH, help="Path to exported model .npz")
     parser.add_argument("--chunk-size", type=int, default=1600, help="Chunk size in samples")
+    parser.add_argument("--live-csv", type=Path, default=LIVE_CSV, help="Path to live output CSV")
     args = parser.parse_args(argv)
 
     if not INDEX_PATH.exists():
@@ -414,8 +415,8 @@ def main(argv: list[str] | None = None) -> None:
             print(f"Warning: Could not connect to PLC Simulator at {args.plc_host}:{args.plc_port}. Continuing without PLC.")
             plc = None
 
-    _init_live_csv(LIVE_CSV)
-    print(f"Streaming results will be appended to: {LIVE_CSV}")
+    _init_live_csv(args.live_csv)
+    print(f"Streaming results will be appended to: {args.live_csv}")
 
     iteration = 0
     while True:
@@ -428,7 +429,7 @@ def main(argv: list[str] | None = None) -> None:
                 rec_path=fpath,
                 plc=plc,
                 speed=args.speed,
-                live_csv_path=LIVE_CSV,
+                live_csv_path=args.live_csv,
                 chunk_size=args.chunk_size,
             )
             summaries.append(res)

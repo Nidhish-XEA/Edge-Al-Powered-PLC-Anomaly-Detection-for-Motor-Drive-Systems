@@ -366,3 +366,116 @@ def test_plc_hr8_role_code(plc_server):
         )
 
     client.close()
+
+
+def test_demo_context_signal_alignment(tmp_path):
+    """(a) Alignment test: one recording at speed 0; for every CSV row k (1-based),
+    rms_i1, rms_i2, p2p_i1, p2p_i2 equal independent recomputation from load_recording
+    slices [(k-1)*16000:k*16000] within 1e-4, and temp equals temp[int((k-1)*0.25)].
+    """
+    from src.data.loader import load_recording
+    from src.inference.run_edge_demo import run_recording
+    import pandas as pd
+    import numpy as np
+
+    rec_file = ROOT / "data" / "extracted" / "paderborn" / "K005" / "K005" / "N09_M07_F10_K005_1.mat"
+    assert rec_file.exists(), f"Recording not found: {rec_file}"
+
+    test_csv = tmp_path / "live_alignment_check.csv"
+    engine = EdgeEngine(MODEL_PATH)
+    run_recording(
+        engine=engine,
+        rec_path=rec_file,
+        plc=None,
+        speed=0.0,
+        live_csv_path=test_csv,
+    )
+
+    df = pd.read_csv(test_csv)
+    assert len(df) == 16, f"Expected 16 windows, got {len(df)}"
+
+    rec = load_recording(rec_file)
+    i1 = rec.current_1
+    i2 = rec.current_2
+    temp = np.asarray(rec.temp, dtype=float)
+
+    for k in range(1, len(df) + 1):
+        row = df.iloc[k - 1]
+        start_idx = (k - 1) * 16000
+        end_idx = k * 16000
+        slice_i1 = i1[start_idx:end_idx]
+        slice_i2 = i2[start_idx:end_idx]
+
+        exp_rms_i1 = float(np.sqrt(np.mean(slice_i1.astype(np.float64) ** 2)))
+        exp_rms_i2 = float(np.sqrt(np.mean(slice_i2.astype(np.float64) ** 2)))
+        exp_p2p_i1 = float(np.ptp(slice_i1))
+        exp_p2p_i2 = float(np.ptp(slice_i2))
+
+        temp_slot = min(int((k - 1) * 0.25), len(temp) - 1)
+        exp_temp = float(temp[temp_slot])
+
+        assert abs(row["rms_i1"] - exp_rms_i1) < 1e-4, f"Row {k} rms_i1 mismatch: {row['rms_i1']} vs {exp_rms_i1}"
+        assert abs(row["rms_i2"] - exp_rms_i2) < 1e-4, f"Row {k} rms_i2 mismatch: {row['rms_i2']} vs {exp_rms_i2}"
+        assert abs(row["p2p_i1"] - exp_p2p_i1) < 1e-4, f"Row {k} p2p_i1 mismatch: {row['p2p_i1']} vs {exp_p2p_i1}"
+        assert abs(row["p2p_i2"] - exp_p2p_i2) < 1e-4, f"Row {k} p2p_i2 mismatch: {row['p2p_i2']} vs {exp_p2p_i2}"
+        assert abs(row["temp"] - exp_temp) < 1e-4, f"Row {k} temp mismatch: {row['temp']} vs {exp_temp}"
+
+
+def test_demo_and_docker_runner_csv_headers():
+    """(b) Header equals the 18-column list for both run_edge_demo.py and docker/edge_runner.py."""
+    from src.inference.run_edge_demo import _CSV_COLUMNS as demo_cols
+    from docker.edge_runner import _CSV_COLUMNS as docker_cols
+
+    expected_18 = [
+        "timestamp", "bearing", "recording", "window_index", "anomaly_score",
+        "threshold", "health_pct", "alarm_state", "latency_us", "note",
+        "rms_i1", "rms_i2", "p2p_i1", "p2p_i2", "temp",
+        "group", "p2_role", "role_note",
+    ]
+    assert len(expected_18) == 18
+    assert demo_cols == expected_18, f"run_edge_demo columns mismatch: {demo_cols}"
+    assert docker_cols == expected_18, f"docker/edge_runner columns mismatch: {docker_cols}"
+
+
+def test_bearing_role_notes_per_role():
+    """(c) Role note texts per role match the exact required strings."""
+    from src.inference.bearing_roles import BEARING_ROLES
+
+    assert len(BEARING_ROLES) == 32
+    for b, meta in BEARING_ROLES.items():
+        role = meta["p2_role"]
+        grp = meta["group"]
+        note = meta["role_note"]
+
+        if role == "test":
+            assert note == "TEST: never used in fitting", f"{b} test note mismatch: {note}"
+        elif role == "train" and grp == "healthy":
+            assert note == "TRAINING: healthy windows fitted the model", f"{b} train healthy mismatch: {note}"
+        elif role == "train" and grp == "artificial":
+            assert note == "TRAIN role; damaged windows not used by the deployed model", f"{b} train art mismatch: {note}"
+        elif role == "val" and b == "K004":
+            assert note == "VALIDATION: healthy K004 set the threshold", f"{b} K004 mismatch: {note}"
+        elif role == "val" and grp == "artificial":
+            assert note == "VALIDATION role; damaged windows not used by the deployed model", f"{b} val art mismatch: {note}"
+        else:
+            raise AssertionError(f"Unexpected bearing configuration: {b} {role} {grp}")
+
+
+def test_default_playlist_is_test():
+    """(d) Default playlist is 'test' across bearing roles, demo runner, and docker edge_runner."""
+    from src.inference.bearing_roles import PLAYLIST_TEST
+    from docker.edge_runner import _resolve_playlist_bearings
+    import argparse
+
+    # 1. 16 bearings in test playlist (2 healthy, 14 real)
+    assert len(PLAYLIST_TEST) == 16
+    assert PLAYLIST_TEST[:2] == ["K005", "K006"]
+    assert "KA04" in PLAYLIST_TEST and "KB23" in PLAYLIST_TEST
+
+    # 2. docker edge_runner resolves default 'test' to PLAYLIST_TEST
+    resolved_docker = _resolve_playlist_bearings("test")
+    assert resolved_docker == PLAYLIST_TEST
+
+    # 3. Check default playlist resolves to PLAYLIST_TEST when omitted
+    assert _resolve_playlist_bearings(None) == PLAYLIST_TEST
+

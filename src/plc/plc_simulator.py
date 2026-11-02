@@ -1,7 +1,7 @@
 """Task B – Modbus TCP PLC Simulator and Client Helper.
 
 Simulates an industrial PLC hosting Modbus holding registers and coils:
-  - HR0: Heartbeat (cyclic 16-bit counter updated by the 100 ms scan loop)
+  - HR0: Heartbeat (cyclic 16-bit counter updated by the 50 ms scan loop, ~20 Hz)
   - HR1: Window counter (low 16-bit: window_index % 65536)
   - HR2: Health percentage x 10 (0..1000)
   - HR3: Anomaly score x 100 (clipped to 0..65535)
@@ -39,6 +39,7 @@ LOG_FILE = ROOT / "results" / "demo" / "plc_events.log"
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 5020
+SCAN_INTERVAL_S: float = 0.05  # 50 ms nominal cycle (~20 Hz)
 
 logger = logging.getLogger("plc_simulator")
 
@@ -184,7 +185,7 @@ class PlcSimulator:
                 logger.warning("Scan loop error: %s", e)
 
             elapsed = time.perf_counter() - t0
-            sleep_time = max(0.002, 0.05 - elapsed)
+            sleep_time = max(0.002, SCAN_INTERVAL_S - elapsed)
             time.sleep(sleep_time)
 
         client.close()

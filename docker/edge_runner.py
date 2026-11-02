@@ -252,6 +252,7 @@ def _stream_recording(
     speed: float,
     chunk_size: int,
     note: str = "",
+    live_csv: Path = LIVE_CSV,
 ) -> dict[str, Any]:
     vib: np.ndarray = np.load(vib_path)
     i1: np.ndarray  = np.load(i1_path) if (i1_path and i1_path.exists()) else np.zeros_like(vib)
@@ -279,7 +280,7 @@ def _stream_recording(
     print(f"Role note: {role_note}", flush=True)
 
     engine.reset()
-    _init_csv(LIVE_CSV)
+    _init_csv(live_csv)
     rec_win_idx = 0  # 0-based completed window counter
 
     scores: list[float] = []
@@ -329,7 +330,7 @@ def _stream_recording(
                           rms_i1=ctx["rms_i1"], temp=t_val, role_code=role_code)
 
             _append_csv(
-                LIVE_CSV, bearing, rec_name,
+                live_csv, bearing, rec_name,
                 w_idx, score, thresh, hpct, state, lat,
                 note,
                 ctx["rms_i1"], ctx["rms_i2"], ctx["p2p_i1"], ctx["p2p_i2"],
@@ -408,6 +409,10 @@ def main(argv: list[str] | None = None) -> None:
         "--chunk-size", type=int, default=CHUNK_SIZE,
         help=f"Chunk size in samples (default: {CHUNK_SIZE})",
     )
+    parser.add_argument(
+        "--live-csv", type=Path, default=LIVE_CSV,
+        help=f"Path to live CSV output (default: {LIVE_CSV})",
+    )
     args = parser.parse_args(argv)
 
     playlist_bearings = _resolve_playlist_bearings(args.playlist)
@@ -439,6 +444,7 @@ def main(argv: list[str] | None = None) -> None:
                 plc=plc,
                 speed=args.speed,
                 chunk_size=args.chunk_size,
+                live_csv=args.live_csv,
             )
             summaries.append(res)
 

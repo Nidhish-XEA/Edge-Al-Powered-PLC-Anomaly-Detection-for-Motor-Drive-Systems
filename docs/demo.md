@@ -44,7 +44,7 @@ python src/inference/run_edge_demo.py --playlist test --speed 4 --loop
 - `--no-plc`: Run inference and CSV logging without connecting to Modbus PLC.
 
 > [!NOTE]
-> **Reporting Rule:** Detection performance is reported **only for TEST bearings** (`p2_role == "test"`). Validation and training bearings are available for inspection and contrast, but are explicitly badged with "model has seen this data". Upon completion of any playlist pass, a summary table is exported to `results/demo/playlist_summary.csv`.
+> **Reporting Rule:** healthy K001 to K003 fitted the model, healthy K004 set the threshold, artificial-damage bearings have train/validation roles but their damaged windows are not used by the deployed model, and performance is reported only for TEST bearings. Upon completion of any playlist pass, a summary table is exported to `results/demo/playlist_summary.csv`.
 
 ---
 
@@ -109,7 +109,7 @@ pytest tests -v
 
 | Modbus Address | Register / Coil | Name | Description / Scaling |
 |---|---|---|---|
-| `HR0` | Holding Register 0 | Heartbeat | Cyclic 16-bit scan counter incremented on every scan cycle |
+| `HR0` | Holding Register 0 | Heartbeat | Cyclic 16-bit scan counter incremented on every scan cycle (50 ms nominal interval, ~20 Hz) |
 | `HR1` | Holding Register 1 | Window Counter | Low 16-bit window index (`window_index % 65536`) |
 | `HR2` | Holding Register 2 | Health Condition | Health percentage $\times 10$ ($0 \dots 1000$; 500 = 50% at threshold) |
 | `HR3` | Holding Register 3 | Anomaly Score | Mahalanobis score $\times 100$ (clipped to $0 \dots 65535$) |
@@ -125,7 +125,7 @@ pytest tests -v
 
 ## 6. Known Limitations
 
-1. **Desktop Emulation Only:** The system has been validated exclusively in a Windows 11 desktop Python environment (with 1-core affinity). No real physical edge hardware (e.g., ARM Cortex-M or embedded Linux microcontrollers) is deployed or claimed.
+1. **Desktop Emulation Only:** The system has been tested only in a Windows desktop Python environment (with 1-core affinity). No real physical edge hardware (e.g., ARM Cortex-M or embedded Linux microcontrollers) is deployed or claimed.
 2. **Small Healthy Test Cohort:** Due to dataset constraints, the P2 split reserves only 2 healthy bearings (`K005`, `K006`) in the test split, while 3 healthy bearings (`K001`, `K002`, `K003`) are used for training and 1 (`K004`) for validation thresholding.
 3. **P2 Real-Damage Detection Rate (7 / 14 Bearings):** Under the realistic P2 evaluation setting (trained only on healthy baseline bearings), the vibration-only Mahalanobis detector reliably detects 7 out of the 14 real-damage bearings (`KA04`, `KA16`, `KB23`, `KB24`, `KI16`, `KI17`, `KI18` reach alarm on $\ge 50\%$ of recordings), while early/subtle fatigue damages (e.g., `KA30`, `KI04`, `KI21`) fall below the healthy-variance threshold in overall vibration power.
 4. **Anomaly Detection Only:** The model computes unsupervised statistical distance relative to healthy motor operations; it does not perform fault-type diagnosis or severity classification (outer race, inner race, cage, ball).

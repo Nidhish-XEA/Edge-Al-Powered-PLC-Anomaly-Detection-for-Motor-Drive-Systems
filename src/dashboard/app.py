@@ -4,7 +4,7 @@ Features:
   - Real-time auto-refresh of live streaming results from `results/demo/live.csv`.
   - Direct live query of Modbus TCP PLC registers (HR0..HR8) and coils (0..1).
   - Health percentage gauge / metric and Alarm State badge (NORMAL, WARNING, ALARM).
-  - Role badge (TEST vs VALIDATION/TRAINING: "model has seen this data").
+  - Role badge (TEST vs VALIDATION/TRAINING).
   - Streaming anomaly score timeline with decision threshold line.
   - Live PLC Tag monitor table (including HR6/HR7 context registers and HR8 role code).
   - Context signals panel (phase current RMS, temperature) – not used in anomaly decision.
@@ -256,8 +256,14 @@ with kpi1:
     st.metric("Monitored Bearing", latest_bearing)
     if latest_role == "test":
         role_badge = '<span class="badge-role-test">TEST</span>'
+    elif latest_group == "artificial":
+        role_badge = f'<span class="badge-role-seen">{latest_role.upper()}: damaged windows not used</span>'
+    elif latest_role == "train":
+        role_badge = '<span class="badge-role-seen">TRAINING: fitted on healthy data</span>'
+    elif latest_role == "val":
+        role_badge = '<span class="badge-role-seen">VALIDATION: threshold set on healthy data</span>'
     elif latest_role in ("val", "train"):
-        role_badge = f'<span class="badge-role-seen">{latest_role.upper()}: model has seen this data</span>'
+        role_badge = f'<span class="badge-role-seen">{latest_role.upper()}</span>'
     else:
         role_badge = ""
     if role_badge:
@@ -415,6 +421,7 @@ if SUMMARY_CSV.exists():
             st.markdown("---")
             with st.expander("📊 Playlist Execution Summary (Per-Bearing)", expanded=True):
                 st.markdown("> **Note:** Detection performance is reported only for **TEST** bearings.")
+                st.caption("One recording per bearing. Not a performance measure; see engine_p2_eval.csv for the full test result (7/14 real-damage bearings detected).")
                 st.dataframe(summary_df, use_container_width=True, hide_index=True)
     except Exception as exc:
         pass
