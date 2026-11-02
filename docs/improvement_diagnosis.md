@@ -83,3 +83,4 @@ Evaluating detection of the 12 artificial proxy damage bearings against healthy 
 1. At the three 1500 rpm conditions, condition-aware thresholding **more than doubles** proxy fault window detections (jumping from 16.7% to ~38–40%).
 2. On validation bearing `KA03`, detection jumps from **49.08%** (not detected) to **99.33%** (detected), turning an undetected damaged bearing into a robustly detected bearing.
 3. False alarms on healthy validation `K004` remain pegged at exactly 5.0% across all 4 operating conditions.
+

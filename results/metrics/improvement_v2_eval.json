@@ -1,0 +1,340 @@
+{
+  "status": "exploratory",
+  "notice": "test results of v1 were seen before this design",
+  "candidates_evaluated": [
+    "v1",
+    "C1",
+    "C2",
+    "C4"
+  ],
+  "primary_candidate": "C4",
+  "detection_count_real": {
+    "v1": 7,
+    "C1": 8,
+    "C4": 9,
+    "total_real": 14,
+    "wilson_95_ci_c4": [
+      0.3876,
+      0.8366
+    ]
+  },
+  "healthy_false_alarm_rates": {
+    "K005": {
+      "v1": 0.0008333333333333334,
+      "C4": 0.0
+    },
+    "K006": {
+      "v1": 0.0,
+      "C4": 0.0
+    }
+  },
+  "auroc_stratified_bootstrap": {
+    "v1": {
+      "point": 0.8912468501984127,
+      "ci_95": [
+        0.6605382824900794,
+        1.0
+      ]
+    },
+    "C4": {
+      "point": 0.9008839285714285,
+      "ci_95": [
+        0.6979334002976191,
+        1.0
+      ]
+    }
+  },
+  "confusion_matrices": {
+    "bearing_level": {
+      "v1": [
+        [
+          2,
+          0
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "C4": [
+        [
+          2,
+          0
+        ],
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    "window_level": {
+      "v1": [
+        [
+          2399,
+          1
+        ],
+        [
+          8604,
+          8196
+        ]
+      ],
+      "C4": [
+        [
+          2400,
+          0
+        ],
+        [
+          6460,
+          10340
+        ]
+      ]
+    }
+  },
+  "success_criteria": {
+    "healthy_far_criterion_met": true,
+    "detection_rate_criterion_met": true,
+    "verdict": "SUCCESS: v2 genuinely improves over baseline v1"
+  },
+  "per_bearing": [
+    {
+      "bearing": "K005",
+      "group": "healthy",
+      "v1_first15_flagged": 0.0008,
+      "v1_primary_flagged": 0.0008,
+      "v1_detected": false,
+      "c1_flagged": 0.0,
+      "c1_detected": false,
+      "c4_flagged": 0.0,
+      "c4_detected": false,
+      "c4_cond_N09_M07_F10": 0.0,
+      "c4_cond_N15_M07_F10": 0.0,
+      "c4_cond_N15_M01_F10": 0.0,
+      "c4_cond_N15_M07_F04": 0.0
+    },
+    {
+      "bearing": "K006",
+      "group": "healthy",
+      "v1_first15_flagged": 0.0,
+      "v1_primary_flagged": 0.0,
+      "v1_detected": false,
+      "c1_flagged": 0.0,
+      "c1_detected": false,
+      "c4_flagged": 0.0,
+      "c4_detected": false,
+      "c4_cond_N09_M07_F10": 0.0,
+      "c4_cond_N15_M07_F10": 0.0,
+      "c4_cond_N15_M01_F10": 0.0,
+      "c4_cond_N15_M07_F04": 0.0
+    },
+    {
+      "bearing": "KA04",
+      "group": "real",
+      "v1_first15_flagged": 1.0,
+      "v1_primary_flagged": 1.0,
+      "v1_detected": true,
+      "c1_flagged": 1.0,
+      "c1_detected": true,
+      "c4_flagged": 1.0,
+      "c4_detected": true,
+      "c4_cond_N09_M07_F10": 1.0,
+      "c4_cond_N15_M07_F10": 1.0,
+      "c4_cond_N15_M01_F10": 1.0,
+      "c4_cond_N15_M07_F04": 1.0
+    },
+    {
+      "bearing": "KA15",
+      "group": "real",
+      "v1_first15_flagged": 0.155,
+      "v1_primary_flagged": 0.1557,
+      "v1_detected": false,
+      "c1_flagged": 0.0883,
+      "c1_detected": false,
+      "c4_flagged": 0.0483,
+      "c4_detected": false,
+      "c4_cond_N09_M07_F10": 0.08,
+      "c4_cond_N15_M07_F10": 0.0167,
+      "c4_cond_N15_M01_F10": 0.0967,
+      "c4_cond_N15_M07_F04": 0.0
+    },
+    {
+      "bearing": "KA16",
+      "group": "real",
+      "v1_first15_flagged": 0.9992,
+      "v1_primary_flagged": 0.9992,
+      "v1_detected": true,
+      "c1_flagged": 1.0,
+      "c1_detected": true,
+      "c4_flagged": 1.0,
+      "c4_detected": true,
+      "c4_cond_N09_M07_F10": 1.0,
+      "c4_cond_N15_M07_F10": 1.0,
+      "c4_cond_N15_M01_F10": 1.0,
+      "c4_cond_N15_M07_F04": 1.0
+    },
+    {
+      "bearing": "KA22",
+      "group": "real",
+      "v1_first15_flagged": 0.25,
+      "v1_primary_flagged": 0.2504,
+      "v1_detected": false,
+      "c1_flagged": 0.3542,
+      "c1_detected": false,
+      "c4_flagged": 0.585,
+      "c4_detected": true,
+      "c4_cond_N09_M07_F10": 1.0,
+      "c4_cond_N15_M07_F10": 0.7033,
+      "c4_cond_N15_M01_F10": 0.6367,
+      "c4_cond_N15_M07_F04": 0.0
+    },
+    {
+      "bearing": "KA30",
+      "group": "real",
+      "v1_first15_flagged": 0.0,
+      "v1_primary_flagged": 0.0,
+      "v1_detected": false,
+      "c1_flagged": 0.0,
+      "c1_detected": false,
+      "c4_flagged": 0.0,
+      "c4_detected": false,
+      "c4_cond_N09_M07_F10": 0.0,
+      "c4_cond_N15_M07_F10": 0.0,
+      "c4_cond_N15_M01_F10": 0.0,
+      "c4_cond_N15_M07_F04": 0.0
+    },
+    {
+      "bearing": "KB23",
+      "group": "real",
+      "v1_first15_flagged": 1.0,
+      "v1_primary_flagged": 1.0,
+      "v1_detected": true,
+      "c1_flagged": 0.995,
+      "c1_detected": true,
+      "c4_flagged": 0.9775,
+      "c4_detected": true,
+      "c4_cond_N09_M07_F10": 0.91,
+      "c4_cond_N15_M07_F10": 1.0,
+      "c4_cond_N15_M01_F10": 1.0,
+      "c4_cond_N15_M07_F04": 1.0
+    },
+    {
+      "bearing": "KB24",
+      "group": "real",
+      "v1_first15_flagged": 1.0,
+      "v1_primary_flagged": 1.0,
+      "v1_detected": true,
+      "c1_flagged": 1.0,
+      "c1_detected": true,
+      "c4_flagged": 1.0,
+      "c4_detected": true,
+      "c4_cond_N09_M07_F10": 1.0,
+      "c4_cond_N15_M07_F10": 1.0,
+      "c4_cond_N15_M01_F10": 1.0,
+      "c4_cond_N15_M07_F04": 1.0
+    },
+    {
+      "bearing": "KB27",
+      "group": "real",
+      "v1_first15_flagged": 0.0108,
+      "v1_primary_flagged": 0.0109,
+      "v1_detected": false,
+      "c1_flagged": 0.0017,
+      "c1_detected": false,
+      "c4_flagged": 0.1,
+      "c4_detected": false,
+      "c4_cond_N09_M07_F10": 0.0,
+      "c4_cond_N15_M07_F10": 0.1533,
+      "c4_cond_N15_M01_F10": 0.2467,
+      "c4_cond_N15_M07_F04": 0.0
+    },
+    {
+      "bearing": "KI04",
+      "group": "real",
+      "v1_first15_flagged": 0.0,
+      "v1_primary_flagged": 0.0,
+      "v1_detected": false,
+      "c1_flagged": 0.0,
+      "c1_detected": false,
+      "c4_flagged": 0.0108,
+      "c4_detected": false,
+      "c4_cond_N09_M07_F10": 0.0,
+      "c4_cond_N15_M07_F10": 0.0,
+      "c4_cond_N15_M01_F10": 0.0433,
+      "c4_cond_N15_M07_F04": 0.0
+    },
+    {
+      "bearing": "KI14",
+      "group": "real",
+      "v1_first15_flagged": 0.2508,
+      "v1_primary_flagged": 0.2496,
+      "v1_detected": false,
+      "c1_flagged": 0.995,
+      "c1_detected": true,
+      "c4_flagged": 0.9675,
+      "c4_detected": true,
+      "c4_cond_N09_M07_F10": 0.87,
+      "c4_cond_N15_M07_F10": 1.0,
+      "c4_cond_N15_M01_F10": 1.0,
+      "c4_cond_N15_M07_F04": 1.0
+    },
+    {
+      "bearing": "KI16",
+      "group": "real",
+      "v1_first15_flagged": 0.6825,
+      "v1_primary_flagged": 0.6845,
+      "v1_detected": true,
+      "c1_flagged": 0.75,
+      "c1_detected": true,
+      "c4_flagged": 0.7292,
+      "c4_detected": true,
+      "c4_cond_N09_M07_F10": 0.11,
+      "c4_cond_N15_M07_F10": 1.0,
+      "c4_cond_N15_M01_F10": 1.0,
+      "c4_cond_N15_M07_F04": 0.8067
+    },
+    {
+      "bearing": "KI17",
+      "group": "real",
+      "v1_first15_flagged": 0.8083,
+      "v1_primary_flagged": 0.8106,
+      "v1_detected": true,
+      "c1_flagged": 0.9833,
+      "c1_detected": true,
+      "c4_flagged": 0.9533,
+      "c4_detected": true,
+      "c4_cond_N09_M07_F10": 0.8167,
+      "c4_cond_N15_M07_F10": 1.0,
+      "c4_cond_N15_M01_F10": 1.0,
+      "c4_cond_N15_M07_F04": 0.9967
+    },
+    {
+      "bearing": "KI18",
+      "group": "real",
+      "v1_first15_flagged": 0.6733,
+      "v1_primary_flagged": 0.6753,
+      "v1_detected": true,
+      "c1_flagged": 0.79,
+      "c1_detected": true,
+      "c4_flagged": 0.7742,
+      "c4_detected": true,
+      "c4_cond_N09_M07_F10": 0.21,
+      "c4_cond_N15_M07_F10": 0.8867,
+      "c4_cond_N15_M01_F10": 1.0,
+      "c4_cond_N15_M07_F04": 1.0
+    },
+    {
+      "bearing": "KI21",
+      "group": "real",
+      "v1_first15_flagged": 0.0,
+      "v1_primary_flagged": 0.0,
+      "v1_detected": false,
+      "c1_flagged": 0.0542,
+      "c1_detected": false,
+      "c4_flagged": 0.4708,
+      "c4_detected": false,
+      "c4_cond_N09_M07_F10": 0.0,
+      "c4_cond_N15_M07_F10": 0.9333,
+      "c4_cond_N15_M01_F10": 0.9133,
+      "c4_cond_N15_M07_F04": 0.0367
+    }
+  ]
+}

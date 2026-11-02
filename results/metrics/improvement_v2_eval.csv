@@ -1,0 +1,17 @@
+bearing,group,v1_first15_flagged,v1_primary_flagged,v1_detected,c1_flagged,c1_detected,c4_flagged,c4_detected,c4_cond_N09_M07_F10,c4_cond_N15_M07_F10,c4_cond_N15_M01_F10,c4_cond_N15_M07_F04
+K005,healthy,0.0008,0.0008,False,0.0,False,0.0,False,0.0,0.0,0.0,0.0
+K006,healthy,0.0,0.0,False,0.0,False,0.0,False,0.0,0.0,0.0,0.0
+KA04,real,1.0,1.0,True,1.0,True,1.0,True,1.0,1.0,1.0,1.0
+KA15,real,0.155,0.1557,False,0.0883,False,0.0483,False,0.08,0.0167,0.0967,0.0
+KA16,real,0.9992,0.9992,True,1.0,True,1.0,True,1.0,1.0,1.0,1.0
+KA22,real,0.25,0.2504,False,0.3542,False,0.585,True,1.0,0.7033,0.6367,0.0
+KA30,real,0.0,0.0,False,0.0,False,0.0,False,0.0,0.0,0.0,0.0
+KB23,real,1.0,1.0,True,0.995,True,0.9775,True,0.91,1.0,1.0,1.0
+KB24,real,1.0,1.0,True,1.0,True,1.0,True,1.0,1.0,1.0,1.0
+KB27,real,0.0108,0.0109,False,0.0017,False,0.1,False,0.0,0.1533,0.2467,0.0
+KI04,real,0.0,0.0,False,0.0,False,0.0108,False,0.0,0.0,0.0433,0.0
+KI14,real,0.2508,0.2496,False,0.995,True,0.9675,True,0.87,1.0,1.0,1.0
+KI16,real,0.6825,0.6845,True,0.75,True,0.7292,True,0.11,1.0,1.0,0.8067
+KI17,real,0.8083,0.8106,True,0.9833,True,0.9533,True,0.8167,1.0,1.0,0.9967
+KI18,real,0.6733,0.6753,True,0.79,True,0.7742,True,0.21,0.8867,1.0,1.0
+KI21,real,0.0,0.0,False,0.0542,False,0.4708,False,0.0,0.9333,0.9133,0.0367

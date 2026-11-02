@@ -68,3 +68,4 @@ The selected primary candidate will be evaluated on the 16 untouched P2 test bea
 - **Inference Runtime:** Pure Python standard library and NumPy only (`numpy`, `json`, `math`). Zero dependencies on `scipy`, `sklearn`, or native C extensions.
 - **Model Artifact Size:** Total artifact size (`.npz` + `.json`) must remain $< 100\text{ KB}$ (baseline v1 is $4.31\text{ KB}$).
 - **Latency Reporting:** Reported strictly as *"Windows desktop emulation"*, not physical edge validation.
+
