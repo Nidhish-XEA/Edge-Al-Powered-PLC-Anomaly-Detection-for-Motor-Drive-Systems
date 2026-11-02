@@ -18643,3 +18643,629 @@
 [2026-11-02 16:06:37.463] [PLC] Alarm state changed: WARNING -> ALARM
 [2026-11-02 16:06:41.034] [PLC] Stopping PLC Simulator...
 [2026-11-02 16:06:41.136] [PLC] PLC Simulator stopped cleanly.
+[2026-11-02 17:25:54.258] [PLC] Starting PLC Simulator Modbus TCP server on 127.0.0.1:5048
+[2026-11-02 17:25:54.410] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 17:25:54.738] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 17:25:54.889] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 17:25:54.989] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:25:55.443] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:25:55.493] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:25:55.493] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:25:55.748] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:25:55.847] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:25:55.948] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:25:55.949] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:25:56.099] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:25:56.504] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:25:56.655] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:25:56.655] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:25:57.008] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:25:57.017] [PLC] Starting PLC Simulator Modbus TCP server on 0.0.0.0:5049
+[2026-11-02 17:25:57.168] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 17:25:58.630] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:25:58.780] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:25:58.898] [PLC] Stopping PLC Simulator...
+[2026-11-02 17:25:58.999] [PLC] PLC Simulator stopped cleanly.
+[2026-11-02 17:25:59.122] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:25:59.881] [PLC] Stopping PLC Simulator...
+[2026-11-02 17:25:59.882] [PLC] PLC Simulator stopped cleanly.
+[2026-11-02 17:42:57.839] [PLC] Starting PLC Simulator Modbus TCP server on 127.0.0.1:5048
+[2026-11-02 17:42:57.991] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 17:42:59.302] [PLC] Starting PLC Simulator Modbus TCP server on 0.0.0.0:5049
+[2026-11-02 17:42:59.454] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 17:43:00.019] [PLC] Stopping PLC Simulator...
+[2026-11-02 17:43:00.020] [PLC] PLC Simulator stopped cleanly.
+[2026-11-02 17:43:14.233] [PLC] Starting PLC Simulator Modbus TCP server on 127.0.0.1:5048
+[2026-11-02 17:43:14.386] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 17:43:14.743] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 17:43:14.894] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 17:43:14.995] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:43:15.400] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:43:15.450] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:43:15.451] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:43:15.703] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:43:15.804] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:43:15.955] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:43:15.956] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:43:16.063] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:43:16.467] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:43:16.621] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:43:16.625] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:43:16.970] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:43:17.492] [PLC] Starting PLC Simulator Modbus TCP server on 0.0.0.0:5049
+[2026-11-02 17:43:17.644] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 17:43:19.078] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:43:19.230] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:43:19.353] [PLC] Stopping PLC Simulator...
+[2026-11-02 17:43:19.454] [PLC] PLC Simulator stopped cleanly.
+[2026-11-02 17:43:19.593] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:43:20.323] [PLC] Stopping PLC Simulator...
+[2026-11-02 17:43:20.324] [PLC] PLC Simulator stopped cleanly.
+[2026-11-02 17:44:53.655] [PLC] Starting PLC Simulator Modbus TCP server on 127.0.0.1:5048
+[2026-11-02 17:44:53.808] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 17:44:54.139] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 17:44:54.290] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 17:44:54.391] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:44:54.845] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:44:54.895] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:44:54.896] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:44:55.148] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:44:55.249] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:44:55.401] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:44:55.401] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:44:55.502] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:44:55.906] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:44:56.056] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:44:56.056] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:44:56.308] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:44:56.309] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:44:56.341] [PLC] Starting PLC Simulator Modbus TCP server on 0.0.0.0:5049
+[2026-11-02 17:44:56.493] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 17:44:57.957] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:44:58.107] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:44:58.211] [PLC] Stopping PLC Simulator...
+[2026-11-02 17:44:58.313] [PLC] PLC Simulator stopped cleanly.
+[2026-11-02 17:44:58.476] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:44:58.476] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:44:59.825] [PLC] Stopping PLC Simulator...
+[2026-11-02 17:44:59.825] [PLC] PLC Simulator stopped cleanly.
+[2026-11-02 17:49:00.045] [PLC] Starting PLC Simulator Modbus TCP server on 127.0.0.1:5048
+[2026-11-02 17:49:00.197] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 17:49:00.515] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 17:49:00.666] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 17:49:00.766] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:49:01.222] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:49:01.269] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:49:01.270] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:49:01.521] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:49:01.622] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:49:01.722] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:49:01.723] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:49:01.823] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:49:02.280] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:49:02.430] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:49:02.431] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:49:02.732] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:49:02.737] [PLC] Starting PLC Simulator Modbus TCP server on 0.0.0.0:5049
+[2026-11-02 17:49:02.889] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 17:49:04.306] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:49:04.506] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:49:04.610] [PLC] Stopping PLC Simulator...
+[2026-11-02 17:49:04.710] [PLC] PLC Simulator stopped cleanly.
+[2026-11-02 17:49:04.849] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:49:06.157] [PLC] Stopping PLC Simulator...
+[2026-11-02 17:49:06.158] [PLC] PLC Simulator stopped cleanly.
+[2026-11-02 17:49:58.497] [PLC] Starting PLC Simulator Modbus TCP server on 127.0.0.1:5048
+[2026-11-02 17:49:58.649] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 17:49:58.957] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 17:49:59.108] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 17:49:59.209] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:49:59.662] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:49:59.713] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:49:59.714] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:49:59.964] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:50:00.066] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:50:00.217] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:50:00.217] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:50:00.318] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:50:00.724] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:50:00.874] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:50:00.875] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:50:01.172] [PLC] Starting PLC Simulator Modbus TCP server on 0.0.0.0:5049
+[2026-11-02 17:50:01.176] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:50:01.325] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 17:50:02.737] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:50:02.888] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:50:03.033] [PLC] Stopping PLC Simulator...
+[2026-11-02 17:50:03.134] [PLC] PLC Simulator stopped cleanly.
+[2026-11-02 17:50:03.250] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:50:04.282] [PLC] Stopping PLC Simulator...
+[2026-11-02 17:50:04.282] [PLC] PLC Simulator stopped cleanly.
+[2026-11-02 17:57:24.900] [PLC] Starting PLC Simulator Modbus TCP server on 127.0.0.1:5048
+[2026-11-02 17:57:25.053] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 17:57:25.416] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 17:57:25.568] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 17:57:25.669] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:57:26.122] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:57:26.172] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:57:26.173] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:57:26.424] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:57:26.529] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:57:26.629] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:57:26.630] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:57:26.730] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:57:27.183] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:57:27.334] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:57:27.335] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:57:27.586] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:57:27.616] [PLC] Starting PLC Simulator Modbus TCP server on 0.0.0.0:5049
+[2026-11-02 17:57:27.637] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 17:57:27.768] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 17:57:29.181] [PLC] Alarm state changed: NORMAL -> ALARM
+[2026-11-02 17:57:29.332] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:57:29.474] [PLC] Stopping PLC Simulator...
+[2026-11-02 17:57:29.575] [PLC] PLC Simulator stopped cleanly.
+[2026-11-02 17:57:29.702] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 17:57:29.703] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 17:57:30.670] [PLC] Stopping PLC Simulator...
+[2026-11-02 17:57:30.671] [PLC] PLC Simulator stopped cleanly.
+[2026-11-02 22:08:53.143] [PLC] Starting PLC Simulator Modbus TCP server on 127.0.0.1:5020
+[2026-11-02 22:08:53.299] [PLC] PLC Simulator scan loop started (50 ms interval, stream-time keyed)
+[2026-11-02 22:09:13.091] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:09:13.192] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:10:36.946] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:10:36.997] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:37.196] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:10:37.499] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:37.549] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:38.055] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:38.106] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:38.614] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:38.664] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:39.167] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:39.219] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:39.724] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:39.774] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:40.329] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:40.379] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:40.884] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:40.936] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:41.438] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:41.488] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:41.991] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:42.093] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:42.600] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:42.650] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:43.102] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:43.202] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:43.657] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:43.708] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:44.267] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:44.315] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:44.822] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:44.924] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:45.429] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:45.479] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:46.031] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:46.132] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:46.585] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:46.687] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:47.142] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:47.241] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:47.696] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:47.747] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:48.300] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:48.350] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:48.803] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:48.905] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:49.412] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:49.463] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:49.917] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:50.017] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:50.525] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:50.575] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:51.130] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:51.181] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:51.685] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:51.736] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:52.292] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:52.343] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:52.847] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:52.895] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:53.453] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:53.503] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:54.008] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:54.058] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:54.615] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:54.665] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:55.170] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:55.224] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:55.722] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:55.772] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:56.276] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:56.326] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:56.835] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:56.886] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:57.387] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:57.439] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:57.892] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:57.992] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:58.447] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:58.496] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:59.000] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:59.051] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:10:59.555] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:10:59.605] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:00.111] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:00.162] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:00.667] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:00.718] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:01.221] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:01.271] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:01.775] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:01.825] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:02.333] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:02.383] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:02.887] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:02.988] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:03.440] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:03.490] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:03.996] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:04.098] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:04.603] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:04.653] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:05.209] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:05.260] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:05.766] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:05.817] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:06.372] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:06.421] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:06.926] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:06.978] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:07.533] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:07.583] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:08.090] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:08.140] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:08.694] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:08.745] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:09.200] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:09.250] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:09.753] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:09.803] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:10.360] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:10.410] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:10.915] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:10.966] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:11.469] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:11.519] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:11.971] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:12.072] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:12.528] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:12.630] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:13.337] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:13.388] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:13.942] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:14.042] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:14.552] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:14.602] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:15.106] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:15.207] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:15.658] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:15.709] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:16.216] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:16.312] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:16.766] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:16.868] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:17.322] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:17.372] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:17.931] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:17.982] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:18.487] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:18.536] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:19.090] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:19.141] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:19.700] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:19.751] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:20.202] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:20.254] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:20.759] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:20.809] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:21.366] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:21.417] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:21.921] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:21.970] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:22.425] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:22.474] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:22.981] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:11:22.985] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:11:23.032] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:11:23.737] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:11:23.835] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:11:23.987] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:24.088] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:11:24.139] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:11:24.240] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:11:24.290] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:11:24.341] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:24.546] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:11:24.646] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:24.798] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:25.254] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:25.401] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:11:25.403] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:11:25.452] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:11:25.554] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:11:25.606] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:11:25.657] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:25.805] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:25.855] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:26.060] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:11:26.310] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:11:26.313] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:11:26.360] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:11:26.615] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:26.813] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:27.268] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:27.369] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:11:27.572] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:11:27.773] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:27.875] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:27.926] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:28.129] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:11:28.432] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:28.533] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:28.583] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:11:28.587] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:11:28.732] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:11:28.832] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:28.983] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:29.034] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:29.236] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:11:29.542] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:29.742] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:11:29.747] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:11:29.792] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:11:29.843] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:30.096] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:11:30.147] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:11:30.399] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:30.499] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:11:30.550] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:11:30.903] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:30.954] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:11:31.154] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:11:31.409] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:11:31.561] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:11:31.964] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:32.168] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:11:32.317] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:32.469] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:32.820] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:11:32.871] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:11:33.381] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:11:33.385] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:12:06.108] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:12:06.159] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:12:06.367] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:12:06.613] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:12:06.665] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:12:07.170] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:12:07.221] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:12:07.727] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:12:07.778] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:12:47.895] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:12:47.900] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:12:53.041] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:12:53.091] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:12:53.294] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:12:53.647] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:12:53.696] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:12:54.354] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:12:54.404] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:12:54.960] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:12:55.011] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:12:55.566] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:12:55.615] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:12:56.176] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:12:56.178] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:12:58.196] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:12:58.251] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:12:58.446] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:12:58.799] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:12:58.848] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:12:59.402] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:12:59.504] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:00.161] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:00.212] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:00.773] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:00.875] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:01.430] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:13:01.435] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:13:06.118] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:13:06.168] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:06.372] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:13:06.826] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:06.929] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:07.429] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:07.483] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:07.994] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:08.045] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:08.753] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:08.802] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:09.408] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:09.509] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:10.114] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:10.163] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:10.823] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:10.872] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:11.527] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:13:11.530] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:13:16.799] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:13:16.849] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:17.050] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:13:17.402] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:13:17.405] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:13:19.422] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:13:19.775] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:19.975] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:20.127] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:20.334] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:13:20.736] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:20.785] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:21.491] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:21.698] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:22.202] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:22.252] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:22.960] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:13:22.964] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:13:23.011] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:13:23.060] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:23.262] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:13:23.361] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:13:23.364] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:13:23.616] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:13:23.671] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:23.875] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:13:24.276] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:13:24.281] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:13:24.627] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:13:25.635] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:13:25.937] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:13:26.038] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:13:26.342] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:13:26.393] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:26.597] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:13:26.998] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:27.048] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:27.705] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:13:27.709] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:13:30.481] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:13:30.583] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:13:30.935] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:13:31.138] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:13:33.109] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:13:33.160] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:33.362] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:13:33.765] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:13:33.769] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:13:35.180] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:13:35.231] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:35.431] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:13:35.835] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:13:35.838] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:13:47.190] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:13:47.240] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:47.440] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:13:47.792] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:47.894] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:48.551] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:13:48.604] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:13:49.207] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:13:49.210] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:14:02.499] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:03.205] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:03.408] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:14:03.862] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:03.917] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:04.466] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:14:04.469] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:14:04.516] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:04.566] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:04.768] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:14:05.125] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:05.175] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:05.828] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:14:05.831] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:14:17.994] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:18.044] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:18.248] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:14:18.600] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:18.651] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:19.314] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:19.365] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:19.865] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:19.917] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:20.523] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:20.573] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:21.131] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:14:21.135] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:14:22.944] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:22.994] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:23.198] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:14:23.605] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:23.652] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:24.208] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:24.258] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:24.919] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:24.967] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:25.518] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:25.569] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:26.121] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:14:26.123] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:14:30.359] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:30.410] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:30.611] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:14:30.962] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:31.066] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:31.566] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:31.667] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:32.224] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:32.274] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:32.830] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:32.880] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:33.488] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:33.539] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:34.040] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:34.090] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:34.646] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:34.745] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:35.249] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:14:35.250] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:14:40.097] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:40.198] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:40.404] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:14:40.805] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:14:40.809] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:14:42.876] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:43.226] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:43.477] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:43.632] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:43.836] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:14:44.182] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:44.235] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:44.788] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:44.990] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:45.496] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:45.545] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:46.101] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:14:46.105] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:14:46.201] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:46.250] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:46.452] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:14:46.552] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:14:46.555] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:14:46.755] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:46.806] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:47.009] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:14:47.362] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:14:47.367] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:14:47.716] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:48.518] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:14:48.822] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:48.923] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:14:49.125] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:49.225] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:49.428] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:14:49.779] [PLC] Alarm state changed: ALARM -> WARNING
+[2026-11-02 22:14:49.830] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:50.333] [PLC] Alarm state changed: ALARM -> NORMAL
+[2026-11-02 22:14:50.334] [PLC] MAINTENANCE REQUEST CLEARED: State returned to NORMAL
+[2026-11-02 22:14:53.057] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:53.108] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:14:53.460] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:53.611] [PLC] Alarm state changed: WARNING -> NORMAL
+[2026-11-02 22:14:55.527] [PLC] Alarm state changed: NORMAL -> WARNING
+[2026-11-02 22:14:55.580] [PLC] Alarm state changed: WARNING -> ALARM
+[2026-11-02 22:14:55.786] [PLC] MAINTENANCE REQUEST TRIGGERED: Alarm persisted >= 2.0s of stream time
+[2026-11-02 22:14:59.152] [PLC] Stopping PLC Simulator...
+[2026-11-02 22:14:59.255] [PLC] PLC Simulator stopped cleanly.

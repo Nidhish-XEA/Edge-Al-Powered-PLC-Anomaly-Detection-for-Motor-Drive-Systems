@@ -203,6 +203,7 @@ def test_end_to_end_demo_live_csv(tmp_path, plc_server):
             "group",
             "p2_role",
             "role_note",
+            "condition",
         ]
         assert reader.fieldnames == expected_cols
         rows = list(reader)
@@ -422,19 +423,19 @@ def test_demo_context_signal_alignment(tmp_path):
 
 
 def test_demo_and_docker_runner_csv_headers():
-    """(b) Header equals the 18-column list for both run_edge_demo.py and docker/edge_runner.py."""
+    """Header equals the 19-column list for both run_edge_demo.py and docker/edge_runner.py."""
     from src.inference.run_edge_demo import _CSV_COLUMNS as demo_cols
     from docker.edge_runner import _CSV_COLUMNS as docker_cols
 
-    expected_18 = [
+    expected_19 = [
         "timestamp", "bearing", "recording", "window_index", "anomaly_score",
         "threshold", "health_pct", "alarm_state", "latency_us", "note",
         "rms_i1", "rms_i2", "p2p_i1", "p2p_i2", "temp",
-        "group", "p2_role", "role_note",
+        "group", "p2_role", "role_note", "condition",
     ]
-    assert len(expected_18) == 18
-    assert demo_cols == expected_18, f"run_edge_demo columns mismatch: {demo_cols}"
-    assert docker_cols == expected_18, f"docker/edge_runner columns mismatch: {docker_cols}"
+    assert len(expected_19) == 19
+    assert demo_cols == expected_19, f"run_edge_demo columns mismatch: {demo_cols}"
+    assert docker_cols == expected_19, f"docker/edge_runner columns mismatch: {docker_cols}"
 
 
 def test_bearing_role_notes_per_role():
@@ -478,4 +479,157 @@ def test_default_playlist_is_test():
 
     # 3. Check default playlist resolves to PLAYLIST_TEST when omitted
     assert _resolve_playlist_bearings(None) == PLAYLIST_TEST
+
+
+# ── All-Recordings & Multi-Condition Tests ────────────────────────────────────
+
+def test_allrec_playlist_manifest_coverage():
+    """(1) --playlist allrec covers every entry in the manifest / index."""
+    import json
+    import pandas as pd
+    from docker.edge_runner import _build_allrec_playlist, _load_manifest
+    from src.inference.run_edge_demo import resolve_allrec_playlist, INDEX_PATH
+
+    manifest_path = ROOT / "docker" / "data" / "manifest.json"
+    assert manifest_path.exists(), "Manifest file not found at docker/data/manifest.json"
+    manifest_recordings = _load_manifest(manifest_path)
+
+    # 128 recordings (32 bearings x 4 conditions)
+    assert len(manifest_recordings) == 128
+    playlist, per_cond_counts, total_found = _build_allrec_playlist(manifest_path=manifest_path)
+    assert len(playlist) == 128
+    assert total_found == 128
+    manifest_files = {e["file"] for e in manifest_recordings}
+    playlist_files = {e["file"] for e in playlist}
+    assert playlist_files == manifest_files
+
+    # Native runner resolve_allrec_playlist with no filters returns all recordings in index
+    assert INDEX_PATH.exists()
+    index_df = pd.read_csv(INDEX_PATH)
+    native_allrec, native_counts, native_total = resolve_allrec_playlist(index_df)
+    assert len(native_allrec) >= 128
+
+
+def test_allrec_playlist_strict_order():
+    """(2) allrec ordering strictly follows: role -> group -> bearing -> condition -> repeat."""
+    import json
+    from docker.edge_runner import _build_allrec_playlist, ROLE_ORDER, GROUP_ORDER, COND_ORDER
+
+    manifest_path = ROOT / "docker" / "data" / "manifest.json"
+    playlist, _, _ = _build_allrec_playlist(manifest_path=manifest_path)
+
+    # Verify sort keys monotonically increase
+    prev_key = (-1, -1, "", -1, -1)
+    for entry in playlist:
+        curr_key = (
+            ROLE_ORDER[entry["p2_role"]],
+            GROUP_ORDER[entry["group"]],
+            entry["bearing"],
+            COND_ORDER[entry["condition"]],
+            int(entry.get("repeat", 1)),
+        )
+        assert curr_key >= prev_key, f"Sorting violation: {curr_key} came after {prev_key}"
+        prev_key = curr_key
+
+    # Test bearings first, then val, then train
+    roles_seen = [e["p2_role"] for e in playlist]
+    first_val = roles_seen.index("val")
+    first_train = roles_seen.index("train")
+    assert all(r == "test" for r in roles_seen[:first_val])
+    assert all(r == "val" for r in roles_seen[first_val:first_train])
+    assert all(r == "train" for r in roles_seen[first_train:])
+
+
+def test_allrec_missing_file_failure_handling(tmp_path):
+    """(3) Missing file is recorded as failure, reported, and exits with nonzero status unless --allow-failures."""
+    import pytest
+    from docker.edge_runner import main as docker_main
+
+    dummy_manifest = {
+        "recordings": [
+            {
+                "file": "non_existent.mat",
+                "npy_file": "non_existent.npy",
+                "condition": "N09_M07_F10",
+                "bearing": "K005",
+                "group": "healthy",
+                "p2_role": "test",
+                "repeat": 1,
+                "samples": 16000,
+                "temp": 20.0,
+            }
+        ]
+    }
+    manifest_file = tmp_path / "manifest.json"
+    with manifest_file.open("w", encoding="utf-8") as f:
+        import json
+        json.dump(dummy_manifest, f)
+
+    test_csv = tmp_path / "live_fail_test.csv"
+
+    # Without --allow-failures: must raise SystemExit(1)
+    with pytest.raises(SystemExit) as excinfo:
+        docker_main([
+            "--manifest", str(manifest_file),
+            "--data-dir", str(tmp_path),
+            "--speed", "0",
+            "--no-plc",
+            "--playlist", "allrec",
+            "--live-csv", str(test_csv),
+        ])
+    assert excinfo.value.code != 0
+
+    # With --allow-failures: must complete without non-zero exit
+    docker_main([
+        "--manifest", str(manifest_file),
+        "--data-dir", str(tmp_path),
+        "--speed", "0",
+        "--no-plc",
+        "--playlist", "allrec",
+        "--allow-failures",
+        "--live-csv", str(test_csv),
+    ])
+
+
+def test_default_playlist_remains_test():
+    """(4) Default playlist remains 'test' in parser and execution."""
+    import pandas as pd
+    from src.inference.run_edge_demo import resolve_playlist, INDEX_PATH
+    from docker.edge_runner import _resolve_playlist_bearings
+    from src.inference.bearing_roles import PLAYLIST_TEST
+
+    index_df = pd.read_csv(INDEX_PATH)
+    native_records = resolve_playlist("test", index_df)
+    bearings_in_native = [b for b, _, _ in native_records]
+    assert len(bearings_in_native) == 16
+    assert bearings_in_native == PLAYLIST_TEST
+
+    docker_bearings = _resolve_playlist_bearings("test")
+    assert docker_bearings == PLAYLIST_TEST
+    assert _resolve_playlist_bearings(None) == PLAYLIST_TEST
+
+
+def test_demo_and_docker_runner_csv_headers_19_cols(tmp_path):
+    """(5) CSV headers in both runners define 19 columns ending in 'condition'."""
+    from src.inference.run_edge_demo import _CSV_COLUMNS as demo_cols, _init_live_csv
+    from docker.edge_runner import _CSV_COLUMNS as docker_cols, _init_csv
+
+    assert len(demo_cols) == 19
+    assert len(docker_cols) == 19
+    assert demo_cols[-1] == "condition"
+    assert docker_cols[-1] == "condition"
+    assert demo_cols == docker_cols
+
+    # Verify initialized CSV files contain exact 19-column header
+    csv_demo = tmp_path / "test_demo.csv"
+    _init_live_csv(csv_demo)
+    with csv_demo.open("r", encoding="utf-8") as f:
+        line = f.readline().strip().split(",")
+    assert line == demo_cols
+
+    csv_docker = tmp_path / "test_docker.csv"
+    _init_csv(csv_docker)
+    with csv_docker.open("r", encoding="utf-8") as f:
+        line_docker = f.readline().strip().split(",")
+    assert line_docker == docker_cols
 

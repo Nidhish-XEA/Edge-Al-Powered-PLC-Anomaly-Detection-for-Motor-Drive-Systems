@@ -52,7 +52,18 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument(
         "--all-conditions",
         action="store_true",
-        help="Export 1 recording per bearing for each of the 4 operating conditions",
+        help="Export recordings for each of the 4 operating conditions",
+    )
+    parser.add_argument(
+        "--per-condition",
+        type=int,
+        default=1,
+        help="Number of recordings per bearing per condition (default: 1)",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Force export even if estimated size exceeds 3 GB",
     )
     args = parser.parse_args(argv)
 
@@ -67,7 +78,7 @@ def main(argv: list[str] | None = None) -> None:
     candidates: dict[tuple[str, str], list[dict]] = {}
     for r in rows:
         fname = Path(r["path"]).name
-        if fname in excluded:
+        if fname in excluded or r.get("file", "") in excluded:
             continue
         key = (r["bearing"], r["condition"])
         candidates.setdefault(key, []).append(r)
@@ -78,6 +89,7 @@ def main(argv: list[str] | None = None) -> None:
 
     conditions_to_export = ALL_CONDITIONS if args.all_conditions else [DEFAULT_CONDITION]
     all_bearings = sorted(BEARING_ROLES.keys())
+    per_cond_n = max(1, args.per_condition)
 
     selected_rows: list[dict] = []
     for b in all_bearings:
@@ -87,10 +99,25 @@ def main(argv: list[str] | None = None) -> None:
             if not cand_list:
                 print(f"[WARN] No recordings found for bearing {b} under {c}!")
                 continue
-            # Pick lowest repeat number
-            selected_rows.append(cand_list[0])
+            # Pick lowest repeat numbers up to per_cond_n
+            selected_rows.extend(cand_list[:per_cond_n])
 
-    print(f"Exporting {len(selected_rows)} recordings to {OUT_DIR} (all_conditions={args.all_conditions})...")
+    # Each recording exports 3 float32 npy arrays (vib, cur1, cur2), nominal ~256k samples each = ~3 MB total per recording
+    # More precisely: samples * 4 bytes * 3 arrays + overhead
+    total_files = len(selected_rows) * 3
+    approx_bytes = sum(int(r.get("n_high", 256000)) * 4 * 3 for r in selected_rows)
+    approx_mb = approx_bytes / (1024 * 1024)
+
+    print(f"Export summary:")
+    print(f"  Recordings: {len(selected_rows)} (conditions: {conditions_to_export}, per_condition: {per_cond_n})")
+    print(f"  Target files: {total_files} .npy files")
+    print(f"  Estimated size: {approx_mb:.1f} MB ({approx_bytes} bytes)")
+
+    if approx_bytes > 3 * 1024 * 1024 * 1024 and not args.force:
+        print(f"[ERROR] Estimated size {approx_mb:.1f} MB exceeds 3 GB limit. Use --force to proceed.", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"Exporting {len(selected_rows)} recordings to {OUT_DIR} (all_conditions={args.all_conditions}, per_condition={per_cond_n})...")
     manifest_entries = []
 
     for i, r in enumerate(selected_rows, 1):
@@ -120,11 +147,13 @@ def main(argv: list[str] | None = None) -> None:
             np.save(str(out_i2), cur2)
 
         role_info = get_bearing_info(rec.bearing)
+        rep_num = int(r.get("repeat", 1))
         entry = {
             "bearing": rec.bearing,
             "group": role_info["group"],
             "p2_role": role_info["p2_role"],
             "condition": rec.condition,
+            "repeat": rep_num,
             "file": rec.filename,
             "samples": int(len(vib)),
             "npy_file": npy_vib,
@@ -134,7 +163,7 @@ def main(argv: list[str] | None = None) -> None:
             "duration_s": round(float(rec.duration_s), 4),
         }
         manifest_entries.append(entry)
-        print(f"  [{i:03d}/{len(selected_rows)}] {rec.bearing:5s} ({role_info['p2_role']:5s}) | {fname:30s} -> {len(vib)} samples")
+        print(f"  [{i:03d}/{len(selected_rows)}] {rec.bearing:5s} ({role_info['p2_role']:5s}) | {fname:30s} (rep {rep_num}) -> {len(vib)} samples")
 
     manifest_data = {
         "n_recordings": len(manifest_entries),

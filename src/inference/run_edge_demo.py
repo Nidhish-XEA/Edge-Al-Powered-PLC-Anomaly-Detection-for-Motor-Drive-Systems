@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import csv
 from datetime import datetime
+import json
 import logging
 import math
 from pathlib import Path
@@ -59,13 +60,19 @@ from src.stream.replay import replay_signal
 
 INDEX_PATH = ROOT / "data" / "processed" / "metadata" / "file_index.csv"
 MODEL_PATH = ROOT / "results" / "models" / "anomaly_vib_v1.npz"
+MANIFEST_PATH = ROOT / "docker" / "data" / "manifest.json"
 LIVE_CSV = ROOT / "results" / "demo" / "live.csv"
 SUMMARY_CSV = ROOT / "results" / "demo" / "playlist_summary.csv"
+ALLREC_SUMMARY_JSON = ROOT / "results" / "demo" / "allrec_run_summary.json"
 
 STATE_NAMES = {0: "NORMAL", 1: "WARNING", 2: "ALARM"}
 _WINDOW_SAMPLES = 16_000
 
-# Full column list for live.csv (keep earlier order unchanged, append new role columns)
+ROLE_ORDER = {"test": 0, "val": 1, "train": 2}
+GROUP_ORDER = {"healthy": 0, "artificial": 1, "real": 2}
+COND_ORDER = {"N09_M07_F10": 0, "N15_M07_F10": 1, "N15_M01_F10": 2, "N15_M07_F04": 3}
+
+# Full column list for live.csv (keep earlier 18 columns unchanged, append condition as column 19)
 _CSV_COLUMNS = [
     "timestamp",
     "bearing",
@@ -85,6 +92,7 @@ _CSV_COLUMNS = [
     "group",
     "p2_role",
     "role_note",
+    "condition",
 ]
 
 
@@ -136,6 +144,7 @@ def _append_live_csv(
     group: str = "",
     p2_role: str = "",
     role_note: str = "",
+    condition: str = "",
 ) -> None:
     ts = datetime.now().isoformat(timespec="milliseconds")
     with csv_path.open("a", newline="", encoding="utf-8") as f:
@@ -158,6 +167,7 @@ def _append_live_csv(
             group,
             p2_role,
             role_note,
+            condition,
         ])
 
 
@@ -181,7 +191,7 @@ def get_files_for_bearings(
     return playlist
 
 
-def resolve_playlist(playlist_name: str, index_df: pd.DataFrame) -> list[tuple[str, Path]]:
+def resolve_playlist(playlist_name: str, index_df: pd.DataFrame) -> list[tuple[str, Path, str]]:
     """Map playlist name to bearing list and find files in index."""
     name = (playlist_name or "test").strip().lower()
     if name == "test":
@@ -200,7 +210,64 @@ def resolve_playlist(playlist_name: str, index_df: pd.DataFrame) -> list[tuple[s
         # Custom comma-separated list
         bearings = [b.strip() for b in playlist_name.split(",") if b.strip()]
 
-    return get_files_for_bearings(bearings, index_df)
+    raw_files = get_files_for_bearings(bearings, index_df)
+    # Return (bearing, path, condition)
+    out = []
+    for b, fpath in raw_files:
+        matches = index_df[index_df["file"] == fpath.name]
+        cond = matches.iloc[0]["condition"] if not matches.empty else "UNKNOWN"
+        out.append((b, fpath, cond))
+    return out
+
+
+def resolve_allrec_playlist(
+    index_df: pd.DataFrame,
+    conditions: list[str] | None = None,
+    role: str = "all",
+) -> tuple[list[tuple[str, Path, str]], dict[str, int], int]:
+    """Build allrec playlist sorted by role -> group -> bearing -> condition -> repeat.
+
+    Returns (file_list_with_cond, per_condition_counts, total_found).
+    Each element in file_list_with_cond is (bearing, full_path, condition).
+    """
+    total_found = len(index_df)
+    items = []
+    for _, r in index_df.iterrows():
+        b = r["bearing"]
+        info = get_bearing_info(b)
+        items.append({
+            "bearing": b,
+            "group": info["group"],
+            "p2_role": info["p2_role"],
+            "condition": r["condition"],
+            "repeat": int(r.get("repeat", 1)),
+            "path": ROOT / Path(r["path"]),
+            "file": r["file"],
+        })
+
+    role_norm = (role or "all").strip().lower()
+    if role_norm != "all":
+        items = [it for it in items if it["p2_role"].lower() == role_norm]
+
+    if conditions:
+        cond_set = {c.strip() for c in conditions if c.strip()}
+        items = [it for it in items if it["condition"] in cond_set]
+
+    items.sort(key=lambda it: (
+        ROLE_ORDER.get(it["p2_role"], 99),
+        GROUP_ORDER.get(it["group"], 99),
+        it["bearing"],
+        COND_ORDER.get(it["condition"], 99),
+        it["repeat"],
+    ))
+
+    per_condition: dict[str, int] = {}
+    for it in items:
+        c = it["condition"]
+        per_condition[c] = per_condition.get(c, 0) + 1
+
+    file_list = [(it["bearing"], it["path"], it["condition"]) for it in items]
+    return file_list, per_condition, total_found
 
 
 def run_recording(
@@ -222,6 +289,7 @@ def run_recording(
     rec = load_recording(rec_path)
     bearing = rec.bearing
     rec_name = rec_path.name
+    cond_str = rec.condition
     role_info = get_bearing_info(bearing)
     group = str(role_info["group"])
     p2_role = str(role_info["p2_role"])
@@ -229,7 +297,7 @@ def run_recording(
     role_code = int(role_info["role_code"])
 
     print(f"\n=======================================================")
-    print(f"STREAMING: {rec_name} (Bearing: {bearing}, Group: {group}, Role: {p2_role})")
+    print(f"STREAMING: {rec_name} (Bearing: {bearing}, Condition: {cond_str}, Group: {group}, Role: {p2_role})")
     print(f"Role note: {role_note}")
     print(f"Speed: {speed:.1f}x | Chunk: {chunk_size} samples (25ms)")
     print(f"=======================================================")
@@ -303,6 +371,7 @@ def run_recording(
                 group=group,
                 p2_role=p2_role,
                 role_note=role_note,
+                condition=cond_str,
             )
 
             state_str = STATE_NAMES.get(state, str(state))
@@ -324,6 +393,7 @@ def run_recording(
         "bearing": bearing,
         "group": group,
         "p2_role": p2_role,
+        "condition": cond_str,
         "windows": len(scores),
         "flagged_fraction": round(flagged_fraction, 4),
         "max_alarm_state": max_state,
@@ -334,12 +404,12 @@ def run_recording(
 def write_playlist_summary(summaries: list[dict[str, Any]], out_path: Path) -> None:
     """Save summary table of a full playlist pass to results/demo/playlist_summary.csv."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fieldnames = ["bearing", "group", "p2_role", "windows", "flagged_fraction", "max_alarm_state", "mean_score"]
+    fieldnames = ["bearing", "group", "p2_role", "condition", "windows", "flagged_fraction", "max_alarm_state", "mean_score"]
     with out_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(summaries)
-    print(f"\n[INFO] Wrote playlist summary ({len(summaries)} bearings) to {out_path}")
+    print(f"\n[INFO] Wrote playlist summary ({len(summaries)} recordings) to {out_path}")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -351,7 +421,34 @@ def main(argv: list[str] | None = None) -> None:
         nargs="?",
         const="test",
         default="test",
-        help="Playlist to run: test (default, 16 P2 test bearings), val, train, all (all 32), test16, playlist",
+        help="Playlist to run: test (default, 16 P2 test bearings), val, train, all (all 32), allrec (alias --all-recordings), test16, playlist",
+    )
+    parser.add_argument(
+        "--all-recordings",
+        action="store_true",
+        help="Alias for --playlist allrec",
+    )
+    parser.add_argument(
+        "--conditions",
+        default=None,
+        help="Comma-separated operating conditions to filter (e.g. N09_M07_F10,N15_M07_F10)",
+    )
+    parser.add_argument(
+        "--role",
+        default="all",
+        choices=["test", "val", "train", "all"],
+        help="Filter by P2 role (default: all)",
+    )
+    parser.add_argument(
+        "--allow-failures",
+        action="store_true",
+        help="Do not exit with nonzero status if any recordings fail",
+    )
+    parser.add_argument(
+        "--max-recordings",
+        type=int,
+        default=None,
+        help="Maximum number of recordings to play before exiting",
     )
     parser.add_argument("--test16", action="store_true", help="Run legacy test16 playlist")
     parser.add_argument("--speed", type=float, default=1.0, help="Replay speed multiplier (default: 1.0, 0 = unthrottled)")
@@ -371,7 +468,10 @@ def main(argv: list[str] | None = None) -> None:
     index_df = pd.read_csv(INDEX_PATH)
 
     # Determine files to run
-    file_list: list[tuple[str, Path]] = []
+    file_list: list[tuple[str, Path, str]] = []
+    is_allrec = args.all_recordings or (args.playlist and args.playlist.strip().lower() in ("allrec", "all-recordings"))
+    cond_list = [c.strip() for c in args.conditions.split(",") if c.strip()] if args.conditions else None
+
     if args.file:
         fpath = Path(args.file)
         if not fpath.exists():
@@ -383,21 +483,38 @@ def main(argv: list[str] | None = None) -> None:
                 sys.exit(1)
         m = index_df[index_df["file"] == fpath.name]
         b = m.iloc[0]["bearing"] if not m.empty else "UNKNOWN"
-        file_list = [(b, fpath)]
+        c = m.iloc[0]["condition"] if not m.empty else "UNKNOWN"
+        file_list = [(b, fpath, c)]
     elif args.bearing:
         subset = index_df[index_df["bearing"] == args.bearing]
         if subset.empty:
             print(f"Error: No recordings found for bearing {args.bearing}")
             sys.exit(1)
         for _, row in subset.iterrows():
-            file_list.append((args.bearing, ROOT / row["path"]))
+            file_list.append((args.bearing, ROOT / row["path"], row["condition"]))
     elif args.test16:
         file_list = resolve_playlist("test16", index_df)
+    elif is_allrec:
+        file_list, per_cond_counts, total_found = resolve_allrec_playlist(
+            index_df=index_df,
+            conditions=cond_list,
+            role=args.role,
+        )
+        print(f"[STARTUP] Manifest/Index total recordings found: {total_found}")
+        print(f"[STARTUP] Recordings selected: {len(file_list)}")
+        print(f"[STARTUP] Per-condition counts: {per_cond_counts}")
     else:
         # Default is now 'test' playlist
         pl_name = args.playlist if args.playlist else "test"
         print(f"[INFO] Running playlist: {pl_name}")
         file_list = resolve_playlist(pl_name, index_df)
+        if cond_list:
+            file_list = [it for it in file_list if it[2] in set(cond_list)]
+        if args.role and args.role != "all":
+            file_list = [it for it in file_list if get_bearing_info(it[0])["p2_role"].lower() == args.role.lower()]
+
+    if args.max_recordings is not None and args.max_recordings > 0:
+        file_list = file_list[:args.max_recordings]
 
     if not file_list:
         print("No files to process.")
@@ -419,20 +536,44 @@ def main(argv: list[str] | None = None) -> None:
     print(f"Streaming results will be appended to: {args.live_csv}")
 
     iteration = 0
+    total_played = 0
+    total_failed = 0
+    failures: list[dict[str, Any]] = []
+
     while True:
         iteration += 1
-        print(f"\n--- Sequence Iteration {iteration} ({len(file_list)} bearings) ---")
+        print(f"\n--- Sequence Iteration {iteration} ({len(file_list)} recordings) ---")
         summaries: list[dict[str, Any]] = []
-        for bearing, fpath in file_list:
-            res = run_recording(
-                engine=engine,
-                rec_path=fpath,
-                plc=plc,
-                speed=args.speed,
-                live_csv_path=args.live_csv,
-                chunk_size=args.chunk_size,
-            )
-            summaries.append(res)
+        for i_idx, item in enumerate(file_list, 1):
+            bearing, fpath, condition = item[0], item[1], item[2]
+            role = get_bearing_info(bearing)["p2_role"]
+            fn = fpath.name
+            print(f"[{i_idx}/{len(file_list)}] {bearing}, {condition}, {fn}, {role}")
+
+            if not fpath.exists():
+                err_msg = f"Recording file missing: {fn}"
+                print(f"[ERROR] {err_msg}")
+                total_failed += 1
+                failures.append({"file": fn, "bearing": bearing, "condition": condition, "error": err_msg})
+                continue
+
+            try:
+                res = run_recording(
+                    engine=engine,
+                    rec_path=fpath,
+                    plc=plc,
+                    speed=args.speed,
+                    live_csv_path=args.live_csv,
+                    chunk_size=args.chunk_size,
+                )
+                summaries.append(res)
+                total_played += 1
+            except Exception as exc:
+                err_msg = f"Failed to load or process: {exc}"
+                print(f"[ERROR] [{fn}] {err_msg}")
+                total_failed += 1
+                failures.append({"file": fn, "bearing": bearing, "condition": condition, "error": err_msg})
+                continue
 
         write_playlist_summary(summaries, SUMMARY_CSV)
 
@@ -441,7 +582,35 @@ def main(argv: list[str] | None = None) -> None:
 
     if plc is not None:
         plc.close()
+
+    total_candidates = len(file_list)
+    print("\n================ RUN SUMMARY ================")
+    print(f"Recordings selected: {total_candidates}")
+    print(f"Recordings played  : {total_played}")
+    print(f"Recordings failed  : {total_failed}")
+    if failures:
+        print("Failure details:")
+        for f in failures:
+            print(f"  - {f['file']} ({f['bearing']}, {f['condition']}): {f['error']}")
+    print("=============================================")
+
+    # Write summary JSON
+    ALLREC_SUMMARY_JSON.parent.mkdir(parents=True, exist_ok=True)
+    summary_data = {
+        "timestamp": datetime.now().isoformat(),
+        "playlist": "allrec" if is_allrec else args.playlist,
+        "selected": total_candidates,
+        "played": total_played,
+        "failed": total_failed,
+        "failures": failures,
+    }
+    with ALLREC_SUMMARY_JSON.open("w", encoding="utf-8") as f:
+        json.dump(summary_data, f, indent=2)
+    print(f"[INFO] Wrote run summary to {ALLREC_SUMMARY_JSON}")
+
     print("\nDemo runner completed.")
+    if total_failed > 0 and not args.allow_failures:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -32,6 +32,10 @@ python src/inference/run_edge_demo.py --playlist test --speed 4 --loop
 
 *Playlist Options (Role-Aware):*
 - `--playlist test` (**Default**): Streams all 16 P2 test bearings (unseen in model fitting; healthy first: `K005`, `K006`, then 14 real-damage bearings).
+- `--playlist allrec` (or `--all-recordings`): Multi-condition dataset playback streaming every exported recording across operating conditions, sorted strictly by role (`test` -> `val` -> `train`), group (`healthy` -> `artificial` -> `real`), bearing (alphabetical), condition (`N09_M07_F10` -> `N15_M07_F10` -> `N15_M01_F10` -> `N15_M07_F04`), and repeat index.
+- `--conditions <COND1,COND2>`: Filter recordings by comma-separated conditions (e.g. `--conditions N09_M07_F10,N15_M07_F10`).
+- `--role {test,val,train,all}`: Filter recordings by P2 split role.
+- `--allow-failures`: Continue execution without non-zero exit if any recordings encounter load or processing errors.
 - `--playlist val`: Streams the 3 validation bearings (`K004` healthy, `KA03`, `KI08` artificial damage).
 - `--playlist train`: Streams the 13 training-split bearings (`K001`..`K003` healthy, 10 artificial damage).
 - `--playlist all`: Streams all 32 bearings across test, validation, and training splits.
@@ -44,7 +48,7 @@ python src/inference/run_edge_demo.py --playlist test --speed 4 --loop
 - `--no-plc`: Run inference and CSV logging without connecting to Modbus PLC.
 
 > [!NOTE]
-> **Reporting Rule:** healthy K001 to K003 fitted the model, healthy K004 set the threshold, artificial-damage bearings have train/validation roles but their damaged windows are not used by the deployed model, and performance is reported only for TEST bearings. Upon completion of any playlist pass, a summary table is exported to `results/demo/playlist_summary.csv`.
+> **Reporting Rule:** healthy K001 to K003 fitted the model, healthy K004 set the threshold, artificial-damage bearings have train/validation roles but their damaged windows are not used by the deployed model, and performance is reported only for TEST bearings. Upon completion of any playlist pass, a summary table is exported to `results/demo/playlist_summary.csv` and an execution summary is saved to `results/demo/allrec_run_summary.json`.
 
 ---
 
@@ -96,7 +100,7 @@ python src/inference/benchmark_engine.py --recordings 24
 
 ## 4. Test Suite Execution
 
-Run the complete test suite (51 unit and integration tests across data indexing, preprocessing, model export, pure-NumPy edge engine, PLC Modbus registers, and live demo pipeline):
+Run the complete test suite (81 unit and integration tests across data indexing, preprocessing, model export, pure-NumPy edge engine, PLC Modbus registers, multi-condition playback, ordering, and live demo pipeline):
 
 ```powershell
 cd "D:\New folder\NEW PRJ_109\Motor-Anomaly-Detection"
@@ -174,6 +178,16 @@ The script:
 To select other playlists:
 
 ```powershell
+# Stream multi-condition all-recordings sequence (128 exported recordings)
+.\docker\run_edge_container.ps1 -Speed 4 -Playlist "allrec"
+
+# Filter by operating conditions and role
+docker run --rm --cpus=1 --memory=512m `
+  -v "${PWD}\docker\data:/app/docker/data:ro" `
+  -v "${PWD}\results\demo:/results/demo" `
+  motor-edge-runner `
+  python /app/docker/edge_runner.py --playlist allrec --conditions N09_M07_F10,N15_M07_F10 --role test --speed 4
+
 # Stream all 32 bearings
 .\docker\run_edge_container.ps1 -Speed 4 -Playlist "all"
 
@@ -182,6 +196,20 @@ To select other playlists:
 
 # Stream training bearings
 .\docker\run_edge_container.ps1 -Speed 4 -Playlist "train"
+```
+
+### Exporting Dataset Recordings (`docker/export_recordings.py`)
+
+The exporter writes raw channel arrays to `.npy` files for container or native playback:
+```powershell
+# Default export: 1 recording per bearing at condition N09_M07_F10 (32 recordings)
+python docker/export_recordings.py
+
+# Multi-condition export: 1 recording per condition per bearing (128 recordings)
+python docker/export_recordings.py --all-conditions --per-condition 1
+
+# Custom repetitions per condition with safety threshold (> 3 GB requires --force)
+python docker/export_recordings.py --all-conditions --per-condition 2 --force
 ```
 
 **Terminal 3 – Streamlit Dashboard (unchanged from native demo)**

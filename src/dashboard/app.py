@@ -219,10 +219,12 @@ window_idx = 0
 latest_group = "N/A"
 latest_role = "N/A"
 latest_role_note = ""
+latest_condition = "N/A"
 
 if not live_df.empty:
     last_row = live_df.iloc[-1]
     latest_bearing = str(last_row.get("bearing", "N/A"))
+    latest_condition = str(last_row.get("condition", "N/A"))
     latest_score = float(last_row.get("anomaly_score", 0.0))
     threshold = float(last_row.get("threshold", threshold))
     latest_health = float(last_row.get("health_pct", 100.0))
@@ -253,7 +255,8 @@ kpi1, kpi2, kpi3, kpi4, kpi5 = st.columns(5)
 
 with kpi1:
     st.markdown('<div class="metric-card">', unsafe_allow_html=True)
-    st.metric("Monitored Bearing", latest_bearing)
+    bearing_display = f"{latest_bearing} ({latest_condition})" if latest_condition and latest_condition != "N/A" else latest_bearing
+    st.metric("Monitored Bearing", bearing_display)
     if latest_role == "test":
         role_badge = '<span class="badge-role-test">TEST</span>'
     elif latest_group == "artificial":
@@ -268,7 +271,8 @@ with kpi1:
         role_badge = ""
     if role_badge:
         st.markdown(role_badge, unsafe_allow_html=True)
-    st.caption(f"Group: {latest_group} | Win: #{window_idx:05d}")
+    cond_str = f" | Cond: {latest_condition}" if latest_condition and latest_condition != "N/A" else ""
+    st.caption(f"Group: {latest_group}{cond_str} | Win: #{window_idx:05d}")
     if latest_role_note:
         st.caption(f"_{latest_role_note}_")
     st.markdown('</div>', unsafe_allow_html=True)
@@ -419,9 +423,9 @@ if SUMMARY_CSV.exists():
         summary_df = pd.read_csv(SUMMARY_CSV)
         if not summary_df.empty:
             st.markdown("---")
-            with st.expander("📊 Playlist Execution Summary (Per-Bearing)", expanded=True):
+            with st.expander("📊 Playlist Execution Summary (Per-Bearing / Per-Condition)", expanded=True):
                 st.markdown("> **Note:** Detection performance is reported only for **TEST** bearings.")
-                st.caption("One recording per bearing. Not a performance measure; see engine_p2_eval.csv for the full test result (7/14 real-damage bearings detected).")
+                st.caption("One recording per bearing/condition. Not a performance measure; see engine_p2_eval.csv for the full test result.")
                 st.dataframe(summary_df, use_container_width=True, hide_index=True)
     except Exception as exc:
         pass
