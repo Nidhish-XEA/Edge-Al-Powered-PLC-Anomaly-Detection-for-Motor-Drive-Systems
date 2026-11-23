@@ -31,6 +31,10 @@
 - Energy is calculated in $\pm 2$ Hz bands around BPFO, BPFI, and their $2\times$ harmonics from the Hilbert envelope spectrum of bandpass-filtered vibration (2–10 kHz), normalized by total envelope spectral energy.
 - Global StandardScaler, Ledoit-Wolf Mahalanobis on 15 features, with single global threshold from `K004`.
 
+#### C3 status
+C3 was NOT implemented or evaluated.
+
+
 ### Candidate C4: Condition-Aware Thresholds with Speed-Stratified Scaling
 - **Architecture:** Combination of C1 condition-aware thresholding with speed-stratified centering: because the primary distribution shift is between 900 rpm (`N09`) and 1500 rpm (`N15`), features are centered using speed-specific healthy means ($N09$ vs $N15$) prior to global Ledoit-Wolf Mahalanobis scoring, paired with condition-specific thresholds $\tau_c$.
 

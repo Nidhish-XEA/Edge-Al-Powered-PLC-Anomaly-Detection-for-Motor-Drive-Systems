@@ -105,3 +105,22 @@
 - Total usable recordings: **2559** (2,559 expected)
 - Distinct conditions: **4** (4 expected)
 - Bearings with ≠ 80 recordings: ['KA08'] (KA08 expected due to excluded file)
+
+## 6. Duplicate recordings verification
+
+A scan of all 2,559 recordings in `file_index.csv` for identical vibration signals (matching float32 byte representations of the first 64,000 samples) revealed 3 collision groups comprising 5 identical recording pairs. All duplicate pairs occur strictly within the same bearing (`KA04`); zero cross-bearing duplicates exist:
+
+1. `N09_M07_F10_KA04_17.mat` == `N09_M07_F10_KA04_18.mat`
+2. `N15_M07_F04_KA04_15.mat` == `N15_M07_F04_KA04_20.mat` == `N15_M07_F04_KA04_6.mat` (3 pairs among 3 identical recordings)
+3. `N15_M07_F04_KA04_19.mat` == `N15_M07_F04_KA04_5.mat`
+
+Full-array comparisons using `np.array_equal` confirm that in each pair, the full `vibration`, `current_1`, and `current_2` arrays are bit-for-bit identical across all samples.
+
+### Deduplication Impact on KA04
+Retaining only one unique recording per duplicate group reduces KA04's recording count from 80 to 76 (1,215 full-length windows instead of 1,279).
+Evaluating the deduplicated 76 recordings shows no change in anomaly detection performance:
+- **Baseline v1**: 1,215 / 1,215 windows flagged ($1.0000$)
+- **Candidate C4**: 1,215 / 1,215 windows flagged ($1.0000$)
+- Detected status remains True.
+No raw or split data files were modified.
+

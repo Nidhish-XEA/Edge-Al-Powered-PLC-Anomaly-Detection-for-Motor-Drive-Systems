@@ -1,9 +1,11 @@
 # Pre-Registration: Model v3 Speed-Only Regime Variant
 
 > **Strict Protocol Notice:**  
+> Written after per-condition test results of v1 and C4 were seen; exploratory.  
 > This pre-registration document records the candidate specification, mathematical formulation, and calibrated thresholds for a simplified two-regime speed-only variant.  
 > All thresholds were derived using **ONLY** healthy validation data (`K004`).  
 > **No test bearings were evaluated in this task.**
+
 
 ---
 

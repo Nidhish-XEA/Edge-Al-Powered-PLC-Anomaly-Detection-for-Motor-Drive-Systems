@@ -1,15 +1,8 @@
 {
-  "timestamp": "2026-11-02T17:57:30.583242",
+  "timestamp": "2026-11-24T02:58:08.807869",
   "playlist": "allrec",
-  "selected": 1,
-  "played": 0,
-  "failed": 1,
-  "failures": [
-    {
-      "file": "non_existent.mat",
-      "bearing": "K005",
-      "condition": "N09_M07_F10",
-      "error": "Vibration file missing: non_existent.npy"
-    }
-  ]
+  "selected": 60,
+  "played": 60,
+  "failed": 0,
+  "failures": []
 }

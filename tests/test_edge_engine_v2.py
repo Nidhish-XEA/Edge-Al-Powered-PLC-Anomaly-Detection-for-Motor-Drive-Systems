@@ -165,3 +165,54 @@ def test_desktop_latency_measurement():
     print(f"\n[LATENCY REPORT - Windows desktop emulation] Mean: {mean_lat_us:.1f} us, P95: {p95_lat_us:.1f} us")
     assert mean_lat_us < 10000.0, f"Inference latency too slow: {mean_lat_us:.1f} us"
 
+
+def test_v1_full_length_matches_engine_p2_eval():
+    """Regression test: v1 full-length fraction equals engine_p2_eval.csv within 0.005 for all 16 test bearings."""
+    import csv
+    p2_eval_csv = ROOT / "results" / "metrics" / "engine_p2_eval.csv"
+    full_length_csv = ROOT / "results" / "metrics" / "improvement_v2_full_length.csv"
+    assert p2_eval_csv.exists(), f"Missing {p2_eval_csv}"
+    assert full_length_csv.exists(), f"Missing {full_length_csv}"
+
+    with open(p2_eval_csv, "r", encoding="utf-8") as f:
+        p2_rows = {r["bearing"]: float(r["flagged_fraction_full"]) for r in csv.DictReader(f)}
+    with open(full_length_csv, "r", encoding="utf-8") as f:
+        full_rows = {r["bearing"]: float(r["v1_flagged"]) for r in csv.DictReader(f)}
+
+    for b, p2_frac in p2_rows.items():
+        assert b in full_rows, f"Bearing {b} missing from improvement_v2_full_length.csv"
+        v1_frac = full_rows[b]
+        diff = abs(p2_frac - v1_frac)
+        assert diff <= 0.005, f"Bearing {b} v1 full-length {v1_frac} differs from engine_p2_eval {p2_frac} by {diff:.4f} > 0.005"
+
+
+def test_full_length_vs_first15_within_bound():
+    """Regression test: for every test bearing and model (v1, C1, C4), |full-length - first-15| <= 0.08."""
+    import csv
+    eval_v2_csv = ROOT / "results" / "metrics" / "improvement_v2_eval.csv"
+    full_length_csv = ROOT / "results" / "metrics" / "improvement_v2_full_length.csv"
+    assert eval_v2_csv.exists(), f"Missing {eval_v2_csv}"
+    assert full_length_csv.exists(), f"Missing {full_length_csv}"
+
+    with open(eval_v2_csv, "r", encoding="utf-8") as f:
+        df_15 = {r["bearing"]: r for r in csv.DictReader(f)}
+    with open(full_length_csv, "r", encoding="utf-8") as f:
+        df_full = {r["bearing"]: r for r in csv.DictReader(f)}
+
+    models = [
+        ("v1", "v1_first15_flagged", "v1_flagged"),
+        ("C1", "c1_flagged", "c1_flagged"),
+        ("C4", "c4_flagged", "c4_flagged"),
+    ]
+
+    for b, r_15 in df_15.items():
+        assert b in df_full, f"Bearing {b} missing from improvement_v2_full_length.csv"
+        r_full = df_full[b]
+        for m_name, col_15, col_full in models:
+            val_15 = float(r_15[col_15])
+            val_full = float(r_full[col_full])
+            diff = abs(val_15 - val_full)
+            assert diff <= 0.08, f"Bearing {b} model {m_name} |full ({val_full}) - first15 ({val_15})| = {diff:.4f} > 0.08"
+
+
+
