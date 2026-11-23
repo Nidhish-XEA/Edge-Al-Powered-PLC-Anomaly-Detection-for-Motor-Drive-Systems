@@ -501,6 +501,14 @@ def main(argv: list[str] | None = None) -> None:
         "--live-csv", type=Path, default=LIVE_CSV,
         help=f"Path to live CSV output (default: {LIVE_CSV})",
     )
+    parser.add_argument(
+        "--summary-csv", type=Path, default=SUMMARY_CSV,
+        help=f"Path to playlist summary CSV output (default: {SUMMARY_CSV})",
+    )
+    parser.add_argument(
+        "--summary-json", type=Path, default=ALLREC_SUMMARY_JSON,
+        help=f"Path to run summary JSON output (default: {ALLREC_SUMMARY_JSON})",
+    )
     args = parser.parse_args(argv)
 
     manifest_path = Path(args.manifest).resolve() if args.manifest else MANIFEST
@@ -595,7 +603,7 @@ def main(argv: list[str] | None = None) -> None:
                 failures.append({"file": fn, "bearing": b, "condition": cond, "error": err_msg})
                 continue
 
-        write_playlist_summary(summaries, SUMMARY_CSV)
+        write_playlist_summary(summaries, Path(args.summary_csv))
 
         if not args.loop:
             break
@@ -615,7 +623,8 @@ def main(argv: list[str] | None = None) -> None:
     print("=============================================", flush=True)
 
     # Write summary JSON
-    ALLREC_SUMMARY_JSON.parent.mkdir(parents=True, exist_ok=True)
+    out_json = Path(args.summary_json)
+    out_json.parent.mkdir(parents=True, exist_ok=True)
     summary_data = {
         "timestamp": datetime.now().isoformat(),
         "playlist": "allrec" if is_allrec else args.playlist,
@@ -624,9 +633,9 @@ def main(argv: list[str] | None = None) -> None:
         "failed": total_failed,
         "failures": failures,
     }
-    with ALLREC_SUMMARY_JSON.open("w", encoding="utf-8") as f:
+    with out_json.open("w", encoding="utf-8") as f:
         json.dump(summary_data, f, indent=2)
-    print(f"[INFO] Wrote run summary to {ALLREC_SUMMARY_JSON}", flush=True)
+    print(f"[INFO] Wrote run summary to {out_json}", flush=True)
 
     print("\nEdge runner completed.", flush=True)
     if total_failed > 0 and not args.allow_failures:

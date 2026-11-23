@@ -26,7 +26,6 @@ from __future__ import annotations
 import argparse
 import csv
 from datetime import datetime
-import json
 import logging
 import math
 from pathlib import Path
@@ -444,12 +443,6 @@ def main(argv: list[str] | None = None) -> None:
         action="store_true",
         help="Do not exit with nonzero status if any recordings fail",
     )
-    parser.add_argument(
-        "--max-recordings",
-        type=int,
-        default=None,
-        help="Maximum number of recordings to play before exiting",
-    )
     parser.add_argument("--test16", action="store_true", help="Run legacy test16 playlist")
     parser.add_argument("--speed", type=float, default=1.0, help="Replay speed multiplier (default: 1.0, 0 = unthrottled)")
     parser.add_argument("--loop", action="store_true", help="Loop playlist or file continuously")
@@ -459,6 +452,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--model", type=Path, default=MODEL_PATH, help="Path to exported model .npz")
     parser.add_argument("--chunk-size", type=int, default=1600, help="Chunk size in samples")
     parser.add_argument("--live-csv", type=Path, default=LIVE_CSV, help="Path to live output CSV")
+    parser.add_argument("--summary-csv", type=Path, default=SUMMARY_CSV, help="Path to playlist summary CSV")
+    parser.add_argument("--summary-json", type=Path, default=ALLREC_SUMMARY_JSON, help="Path to run summary JSON")
     args = parser.parse_args(argv)
 
     if not INDEX_PATH.exists():
@@ -512,9 +507,6 @@ def main(argv: list[str] | None = None) -> None:
             file_list = [it for it in file_list if it[2] in set(cond_list)]
         if args.role and args.role != "all":
             file_list = [it for it in file_list if get_bearing_info(it[0])["p2_role"].lower() == args.role.lower()]
-
-    if args.max_recordings is not None and args.max_recordings > 0:
-        file_list = file_list[:args.max_recordings]
 
     if not file_list:
         print("No files to process.")
@@ -575,7 +567,7 @@ def main(argv: list[str] | None = None) -> None:
                 failures.append({"file": fn, "bearing": bearing, "condition": condition, "error": err_msg})
                 continue
 
-        write_playlist_summary(summaries, SUMMARY_CSV)
+        write_playlist_summary(summaries, Path(args.summary_csv))
 
         if not args.loop:
             break
@@ -595,7 +587,8 @@ def main(argv: list[str] | None = None) -> None:
     print("=============================================")
 
     # Write summary JSON
-    ALLREC_SUMMARY_JSON.parent.mkdir(parents=True, exist_ok=True)
+    out_json = Path(args.summary_json)
+    out_json.parent.mkdir(parents=True, exist_ok=True)
     summary_data = {
         "timestamp": datetime.now().isoformat(),
         "playlist": "allrec" if is_allrec else args.playlist,
@@ -604,9 +597,9 @@ def main(argv: list[str] | None = None) -> None:
         "failed": total_failed,
         "failures": failures,
     }
-    with ALLREC_SUMMARY_JSON.open("w", encoding="utf-8") as f:
+    with out_json.open("w", encoding="utf-8") as f:
         json.dump(summary_data, f, indent=2)
-    print(f"[INFO] Wrote run summary to {ALLREC_SUMMARY_JSON}")
+    print(f"[INFO] Wrote run summary to {out_json}")
 
     print("\nDemo runner completed.")
     if total_failed > 0 and not args.allow_failures:

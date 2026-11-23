@@ -540,10 +540,15 @@ def test_allrec_playlist_strict_order():
     assert all(r == "train" for r in roles_seen[first_train:])
 
 
-def test_allrec_missing_file_failure_handling(tmp_path):
+def test_allrec_missing_file_failure_handling(tmp_path, monkeypatch):
     """(3) Missing file is recorded as failure, reported, and exits with nonzero status unless --allow-failures."""
     import pytest
+    import docker.edge_runner as der
     from docker.edge_runner import main as docker_main
+
+    # Ensure defaults in module point to tmp_path as well for complete test hygiene
+    monkeypatch.setattr(der, "ALLREC_SUMMARY_JSON", tmp_path / "allrec_run_summary.json")
+    monkeypatch.setattr(der, "SUMMARY_CSV", tmp_path / "playlist_summary.csv")
 
     dummy_manifest = {
         "recordings": [
@@ -566,6 +571,8 @@ def test_allrec_missing_file_failure_handling(tmp_path):
         json.dump(dummy_manifest, f)
 
     test_csv = tmp_path / "live_fail_test.csv"
+    test_summary_csv = tmp_path / "playlist_summary.csv"
+    test_summary_json = tmp_path / "allrec_run_summary.json"
 
     # Without --allow-failures: must raise SystemExit(1)
     with pytest.raises(SystemExit) as excinfo:
@@ -576,6 +583,8 @@ def test_allrec_missing_file_failure_handling(tmp_path):
             "--no-plc",
             "--playlist", "allrec",
             "--live-csv", str(test_csv),
+            "--summary-csv", str(test_summary_csv),
+            "--summary-json", str(test_summary_json),
         ])
     assert excinfo.value.code != 0
 
@@ -588,6 +597,8 @@ def test_allrec_missing_file_failure_handling(tmp_path):
         "--playlist", "allrec",
         "--allow-failures",
         "--live-csv", str(test_csv),
+        "--summary-csv", str(test_summary_csv),
+        "--summary-json", str(test_summary_json),
     ])
 
 
