@@ -30,6 +30,7 @@ import json
 import logging
 
 import math
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -65,6 +66,38 @@ MANIFEST_PATH = ROOT / "docker" / "data" / "manifest.json"
 LIVE_CSV = ROOT / "results" / "demo" / "live.csv"
 SUMMARY_CSV = ROOT / "results" / "demo" / "playlist_summary.csv"
 ALLREC_SUMMARY_JSON = ROOT / "results" / "demo" / "allrec_run_summary.json"
+RUN_INFO_JSON = ROOT / "results" / "demo" / "run_info.json"
+
+
+def write_run_info(out_path: Path, playlist: str, mode: str = "native", cpus: Any = None, memory_limit: Any = None) -> None:
+    """Write run_info.json at runner startup."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    info = {
+        "mode": mode,
+        "cpus": cpus,
+        "memory_limit": memory_limit,
+        "playlist": playlist,
+        "started_at": datetime.now().isoformat(),
+        "pid": os.getpid(),
+    }
+    with out_path.open("w", encoding="utf-8") as f:
+        json.dump(info, f, indent=2)
+    print(f"[INFO] Wrote run info to {out_path}")
+
+
+def mark_run_stopped(out_path: Path) -> None:
+    """Set status='stopped' in run_info.json on normal exit."""
+    if not out_path.exists():
+        return
+    try:
+        with out_path.open("r", encoding="utf-8") as f:
+            info = json.load(f)
+        info["status"] = "stopped"
+        with out_path.open("w", encoding="utf-8") as f:
+            json.dump(info, f, indent=2)
+    except Exception:
+        pass
+
 
 STATE_NAMES = {0: "NORMAL", 1: "WARNING", 2: "ALARM"}
 _WINDOW_SAMPLES = 16_000
@@ -456,6 +489,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--live-csv", type=Path, default=LIVE_CSV, help="Path to live output CSV")
     parser.add_argument("--summary-csv", type=Path, default=SUMMARY_CSV, help="Path to playlist summary CSV")
     parser.add_argument("--summary-json", type=Path, default=ALLREC_SUMMARY_JSON, help="Path to run summary JSON")
+    parser.add_argument("--run-info", type=Path, default=RUN_INFO_JSON, help="Path to run info JSON output")
     args = parser.parse_args(argv)
 
     if not INDEX_PATH.exists():
@@ -513,6 +547,9 @@ def main(argv: list[str] | None = None) -> None:
     if not file_list:
         print("No files to process.")
         sys.exit(1)
+
+    effective_playlist = "allrec" if is_allrec else (args.playlist if args.playlist else "test")
+    write_run_info(Path(args.run_info), playlist=effective_playlist, mode="native", cpus=None, memory_limit=None)
 
     print(f"Loading EdgeEngine model: {args.model}")
     engine = EdgeEngine(args.model)
@@ -604,6 +641,7 @@ def main(argv: list[str] | None = None) -> None:
     print(f"[INFO] Wrote run summary to {out_json}")
 
     print("\nDemo runner completed.")
+    mark_run_stopped(Path(args.run_info))
     if total_failed > 0 and not args.allow_failures:
         sys.exit(1)
 

@@ -23,6 +23,7 @@ import argparse
 import csv
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -71,6 +72,38 @@ DEMO_DIR    = Path("/results/demo") if Path("/results/demo").exists() else BASE_
 LIVE_CSV    = DEMO_DIR / "live.csv"
 SUMMARY_CSV = DEMO_DIR / "playlist_summary.csv"
 ALLREC_SUMMARY_JSON = DEMO_DIR / "allrec_run_summary.json"
+RUN_INFO_JSON = DEMO_DIR / "run_info.json"
+
+
+def write_run_info(out_path: Path, playlist: str, mode: str = "docker", cpus: Any = None, memory_limit: Any = None) -> None:
+    """Write run_info.json at runner startup."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    info = {
+        "mode": mode,
+        "cpus": cpus,
+        "memory_limit": memory_limit,
+        "playlist": playlist,
+        "started_at": datetime.now().isoformat(),
+        "pid": os.getpid(),
+    }
+    with out_path.open("w", encoding="utf-8") as f:
+        json.dump(info, f, indent=2)
+    print(f"[INFO] Wrote run info to {out_path}", flush=True)
+
+
+def mark_run_stopped(out_path: Path) -> None:
+    """Set status='stopped' in run_info.json on normal exit."""
+    if not out_path.exists():
+        return
+    try:
+        with out_path.open("r", encoding="utf-8") as f:
+            info = json.load(f)
+        info["status"] = "stopped"
+        with out_path.open("w", encoding="utf-8") as f:
+            json.dump(info, f, indent=2)
+    except Exception:
+        pass
+
 
 ROLE_ORDER = {"test": 0, "val": 1, "train": 2}
 GROUP_ORDER = {"healthy": 0, "artificial": 1, "real": 2}
@@ -509,6 +542,10 @@ def main(argv: list[str] | None = None) -> None:
         "--summary-json", type=Path, default=ALLREC_SUMMARY_JSON,
         help=f"Path to run summary JSON output (default: {ALLREC_SUMMARY_JSON})",
     )
+    parser.add_argument(
+        "--run-info", type=Path, default=RUN_INFO_JSON,
+        help=f"Path to run info JSON output (default: {RUN_INFO_JSON})",
+    )
     args = parser.parse_args(argv)
 
     manifest_path = Path(args.manifest).resolve() if args.manifest else MANIFEST
@@ -543,6 +580,24 @@ def main(argv: list[str] | None = None) -> None:
     if not playlist:
         print("ERROR: No valid recordings found in manifest for requested playlist/filters.", flush=True)
         sys.exit(1)
+
+    env_cpus = os.environ.get("EDGE_CPUS")
+    cpus_val: Any = None
+    if env_cpus:
+        try:
+            cpus_val = int(env_cpus) if "." not in env_cpus else float(env_cpus)
+        except ValueError:
+            cpus_val = env_cpus
+    mem_val = os.environ.get("EDGE_MEM")
+
+    effective_pl = "allrec" if is_allrec else (args.playlist if args.playlist else "test")
+    write_run_info(
+        Path(args.run_info),
+        playlist=effective_pl,
+        mode="docker",
+        cpus=cpus_val,
+        memory_limit=mem_val,
+    )
 
     print(f"Loading EdgeEngine from {MODEL_PATH}", flush=True)
     engine = EdgeEngine(MODEL_PATH)
@@ -638,6 +693,7 @@ def main(argv: list[str] | None = None) -> None:
     print(f"[INFO] Wrote run summary to {out_json}", flush=True)
 
     print("\nEdge runner completed.", flush=True)
+    mark_run_stopped(Path(args.run_info))
     if total_failed > 0 and not args.allow_failures:
         sys.exit(1)
 
