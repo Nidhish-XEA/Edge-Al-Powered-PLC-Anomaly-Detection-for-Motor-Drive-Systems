@@ -1,6 +1,9 @@
 data/
 docker/data/
 results/figures/*.png
+results/demo/*.csv
+results/demo/*.log
+results/demo/run_info.json
 __pycache__/
 .pytest_cache/
 tmp_re/

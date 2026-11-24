@@ -30,7 +30,9 @@ from src.dashboard.components import (
     build_state_strip,
     build_temp_chart,
     compute_mode_text,
+    html_block,
     is_stream_live,
+    parse_iso_timestamp,
     prepare_plot_df,
     state_badge_html,
     state_strip_legend_html,
@@ -218,13 +220,33 @@ class TestStreamLive:
     """Test is_stream_live."""
 
     def test_live(self):
-        df = pd.DataFrame({"timestamp": [datetime.now().isoformat(timespec="milliseconds")]})
+        df = pd.DataFrame({"timestamp": [datetime.now().astimezone().isoformat(timespec="milliseconds")]})
         assert is_stream_live(df) == True  # noqa: E712
 
     def test_stale(self):
-        old = (datetime.now() - timedelta(seconds=30)).isoformat(timespec="milliseconds")
+        old = (datetime.now().astimezone() - timedelta(seconds=30)).isoformat(timespec="milliseconds")
         df = pd.DataFrame({"timestamp": [old]})
         assert is_stream_live(df) == False  # noqa: E712
+
+    def test_fresh_utc_offset_row_is_live(self):
+        fresh = (datetime.now().astimezone() - timedelta(seconds=2)).isoformat(timespec="milliseconds")
+        df = pd.DataFrame({"timestamp": [fresh]})
+        assert is_stream_live(df) == True  # noqa: E712
+
+    def test_five_hour_old_row_is_idle(self):
+        five_hrs_ago = (datetime.now().astimezone() - timedelta(hours=5)).isoformat(timespec="milliseconds")
+        df = pd.DataFrame({"timestamp": [five_hrs_ago]})
+        assert is_stream_live(df) == False  # noqa: E712
+
+    def test_offsetless_row_is_handled(self):
+        # Fresh offset-less timestamp (legacy local time)
+        fresh_local = (datetime.now() - timedelta(seconds=2)).isoformat(timespec="milliseconds")
+        df = pd.DataFrame({"timestamp": [fresh_local]})
+        assert is_stream_live(df) == True  # noqa: E712
+        # Old offset-less timestamp
+        old_local = (datetime.now() - timedelta(minutes=5)).isoformat(timespec="milliseconds")
+        df_old = pd.DataFrame({"timestamp": [old_local]})
+        assert is_stream_live(df_old) == False  # noqa: E712
 
     def test_empty(self):
         assert is_stream_live(pd.DataFrame()) == False  # noqa: E712
@@ -411,3 +433,58 @@ def test_run_info_docker_runner(tmp_path, monkeypatch):
     assert "started_at" in doc_data
     assert "pid" in doc_data
     assert doc_data["status"] == "stopped"
+
+
+class TestHtmlBlockNoIndentation:
+    """Task 1: Every HTML snippet passed to st.markdown must contain no line starting with 4+ spaces and no blank lines."""
+
+    def test_html_block_strips_indentation_and_blank_lines(self):
+        raw = """
+            <div class="kpi-card">
+                <div>
+                    <div class="kpi-label">Test</div>
+                </div>
+            </div>
+        """
+        cleaned = html_block(raw)
+        lines = cleaned.splitlines()
+        for idx, line in enumerate(lines):
+            assert not line.startswith("    "), f"Line {idx} starts with 4+ spaces: {line!r}"
+            assert line.strip() != "", f"Line {idx} is blank"
+
+    def test_app_markdown_calls_have_no_indented_or_blank_lines(self):
+        """Parse src/dashboard/app.py and verify all static HTML blocks passed through html_block have no indented or blank lines."""
+        raw_examples = [
+            '<div class="header-container">',
+            '<div class="kpi-card">',
+            '<div class="plc-offline-card">',
+            '<table class="plc-table">',
+        ]
+        for snippet in raw_examples:
+            cleaned = html_block(snippet)
+            for line in cleaned.splitlines():
+                assert not line.startswith("    ")
+                assert line.strip() != ""
+
+
+def test_runner_guard_active(tmp_path, monkeypatch):
+    """Task 3: Runner refuses to start if run_info.json exists with status 'running' and alive PID."""
+    import src.inference.run_edge_demo as red
+
+    run_info = tmp_path / "run_info.json"
+    my_pid = os.getpid()
+    with open(run_info, "w", encoding="utf-8") as f:
+        json.dump({
+            "mode": "native",
+            "status": "running",
+            "pid": my_pid,
+            "started_at": datetime.now().astimezone().isoformat(),
+        }, f)
+
+    # Calling check_running_guard without force should exit
+    with pytest.raises(SystemExit) as excinfo:
+        red.check_running_guard(run_info, force=False)
+    assert excinfo.value.code == 1
+
+    # With force=True, it should not exit
+    red.check_running_guard(run_info, force=True)

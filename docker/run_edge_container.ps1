@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Build the edge-runner Docker image and start it with resource limits.
 
@@ -60,6 +60,8 @@ $DemoDir = "$ProjectRoot\results\demo"
 if (-not (Test-Path $DemoDir)) { New-Item -ItemType Directory -Path $DemoDir | Out-Null }
 
 # ── assemble runner arguments ─────────────────────────────────────────────────
+$TzOffset = [System.DateTimeOffset]::Now.ToString("zzz")
+
 $RunnerArgs = @(
     "--playlist", $Playlist,
     "--speed",    $Speed,
@@ -81,6 +83,9 @@ docker run --rm `
     --name edge_runner `
     --cpus=1 `
     --memory=512m `
+    -e EDGE_CPUS=1 `
+    -e EDGE_MEM=512m `
+    -e EDGE_TZ_OFFSET="$TzOffset" `
     --network bridge `
     --add-host "host.docker.internal:host-gateway" `
     -v "${DemoDir}:/results/demo" `

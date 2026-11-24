@@ -6,11 +6,22 @@ imported and unit-tested without a running Streamlit session.
 """
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
+import re
+import textwrap
 from typing import Any
 
 import altair as alt
 import pandas as pd
+
+
+def html_block(s: str) -> str:
+    """Format an HTML string so it has NO leading indentation and NO blank lines.
+    
+    This ensures Streamlit markdown never interprets indented lines as Markdown code blocks.
+    """
+    lines = [line.strip() for line in s.splitlines()]
+    return "\n".join(line for line in lines if line)
 
 
 # ── colour constants ──────────────────────────────────────────────────────────
@@ -289,16 +300,43 @@ def compute_mode_text(
         }
 
 
+def parse_iso_timestamp(ts_str: str) -> datetime | None:
+    """Parse ISO 8601 timestamp string into a timezone-aware datetime.
+    
+    If the string lacks an offset/timezone, it is treated as local time.
+    """
+    if not ts_str or not isinstance(ts_str, str):
+        return None
+    try:
+        # datetime.fromisoformat handles '+05:30', 'Z', etc. in Python 3.11+
+        # Handle trailing Z
+        s = ts_str.strip()
+        if s.endswith("Z"):
+            s = s[:-1] + "+00:00"
+        dt = datetime.fromisoformat(s)
+        if dt.tzinfo is None:
+            # Treat offset-less legacy timestamp as local time
+            dt = dt.astimezone()
+        return dt
+    except Exception:
+        return None
+
+
 def is_stream_live(df: pd.DataFrame, now: datetime | None = None) -> bool:
     """True if the last timestamp in live data is less than 10 s old."""
     if df.empty or "timestamp" not in df.columns:
         return False
     try:
-        last_ts = pd.to_datetime(df["timestamp"].iloc[-1])
+        ts_val = df["timestamp"].iloc[-1]
+        last_dt = parse_iso_timestamp(str(ts_val))
+        if last_dt is None:
+            return False
         if now is None:
-            now = datetime.now()
-        delta = (now - last_ts.to_pydatetime().replace(tzinfo=None)).total_seconds()
-        return delta < 10.0
+            now = datetime.now().astimezone()
+        elif now.tzinfo is None:
+            now = now.astimezone()
+        delta = (now - last_dt).total_seconds()
+        return 0.0 <= delta < 10.0
     except Exception:
         return False
 

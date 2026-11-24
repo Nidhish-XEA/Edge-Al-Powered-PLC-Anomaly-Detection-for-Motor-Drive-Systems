@@ -28,8 +28,11 @@ from pathlib import Path
 import shutil
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
+import re
 from typing import Any
+
+import psutil
 
 import numpy as np
 
@@ -75,20 +78,105 @@ ALLREC_SUMMARY_JSON = DEMO_DIR / "allrec_run_summary.json"
 RUN_INFO_JSON = DEMO_DIR / "run_info.json"
 
 
+def get_container_tz() -> timezone | None:
+    """Resolve timezone from EDGE_TZ_OFFSET env var (e.g. '+05:30').
+    
+    If not provided or invalid, falls back to the system's local timezone.
+    """
+    offset_str = os.environ.get("EDGE_TZ_OFFSET")
+    if offset_str:
+        m = re.match(r"^([+-])(\d{1,2}):?(\d{2})$", offset_str.strip())
+        if m:
+            sign = 1 if m.group(1) == "+" else -1
+            hours = int(m.group(2))
+            minutes = int(m.group(3))
+            return timezone(sign * timedelta(hours=hours, minutes=minutes))
+    return datetime.now().astimezone().tzinfo
+
+
+def now_iso() -> str:
+    """Return ISO 8601 string with UTC offset matching host / configured timezone."""
+    tz = get_container_tz()
+    return datetime.now(tz).isoformat(timespec="milliseconds")
+
+
+def check_running_guard(run_info_path: Path, force: bool = False) -> None:
+    """Guard against multiple concurrent runner instances."""
+    if force or not run_info_path.exists():
+        return
+    try:
+        with run_info_path.open("r", encoding="utf-8") as f:
+            info = json.load(f)
+        status = info.get("status", "running")
+        pid = info.get("pid")
+        mode = info.get("mode", "docker")
+        if status == "running":
+            # If native, check PID existence. If docker, host PID cannot be verified directly from container
+            # unless running in same namespace; still reject if status is running.
+            if mode == "native" and pid is not None:
+                if psutil.pid_exists(int(pid)):
+                    print(
+                        f"[ERROR] Another runner is already running (PID {pid}, mode '{mode}', "
+                        f"started at {info.get('started_at')}).\n"
+                        f"Use --force to override.",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                    sys.exit(1)
+            elif mode == "docker":
+                # In docker, if heartbeat_at is less than 10s old, another container is active
+                hb_str = info.get("heartbeat_at") or info.get("started_at")
+                if hb_str:
+                    try:
+                        hb_dt = datetime.fromisoformat(hb_str.replace("Z", "+00:00"))
+                        if hb_dt.tzinfo is None:
+                            hb_dt = hb_dt.astimezone()
+                        now_dt = datetime.now().astimezone()
+                        if (now_dt - hb_dt).total_seconds() < 10.0:
+                            print(
+                                f"[ERROR] Another Docker runner appears active (started {info.get('started_at')}, "
+                                f"heartbeat {hb_str}). Use --force to override.",
+                                file=sys.stderr,
+                                flush=True,
+                            )
+                            sys.exit(1)
+                    except Exception:
+                        pass
+    except Exception as exc:
+        print(f"[WARN] Failed checking run guard: {exc}", file=sys.stderr, flush=True)
+
+
 def write_run_info(out_path: Path, playlist: str, mode: str = "docker", cpus: Any = None, memory_limit: Any = None) -> None:
     """Write run_info.json at runner startup."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    ts = now_iso()
     info = {
         "mode": mode,
+        "status": "running",
         "cpus": cpus,
         "memory_limit": memory_limit,
         "playlist": playlist,
-        "started_at": datetime.now().isoformat(),
+        "started_at": ts,
+        "heartbeat_at": ts,
         "pid": os.getpid(),
     }
     with out_path.open("w", encoding="utf-8") as f:
         json.dump(info, f, indent=2)
     print(f"[INFO] Wrote run info to {out_path}", flush=True)
+
+
+def update_run_heartbeat(out_path: Path) -> None:
+    """Update heartbeat_at in run_info.json periodically."""
+    if not out_path.exists():
+        return
+    try:
+        with out_path.open("r", encoding="utf-8") as f:
+            info = json.load(f)
+        info["heartbeat_at"] = now_iso()
+        with out_path.open("w", encoding="utf-8") as f:
+            json.dump(info, f, indent=2)
+    except Exception:
+        pass
 
 
 def mark_run_stopped(out_path: Path) -> None:
@@ -173,7 +261,7 @@ def _append_csv(
     role_note: str = "",
     condition: str = "",
 ) -> None:
-    ts = datetime.now().isoformat(timespec="milliseconds")
+    ts = now_iso()
     with path.open("a", newline="", encoding="utf-8") as f:
         csv.writer(f).writerow([
             ts, bearing, recording, window_idx,
@@ -546,6 +634,10 @@ def main(argv: list[str] | None = None) -> None:
         "--run-info", type=Path, default=RUN_INFO_JSON,
         help=f"Path to run info JSON output (default: {RUN_INFO_JSON})",
     )
+    parser.add_argument(
+        "--force", action="store_true",
+        help="Force run even if another runner is reported running in run_info.json",
+    )
     args = parser.parse_args(argv)
 
     manifest_path = Path(args.manifest).resolve() if args.manifest else MANIFEST
@@ -580,6 +672,8 @@ def main(argv: list[str] | None = None) -> None:
     if not playlist:
         print("ERROR: No valid recordings found in manifest for requested playlist/filters.", flush=True)
         sys.exit(1)
+
+    check_running_guard(Path(args.run_info), force=args.force)
 
     env_cpus = os.environ.get("EDGE_CPUS")
     cpus_val: Any = None

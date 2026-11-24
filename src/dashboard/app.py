@@ -37,6 +37,7 @@ from src.dashboard.components import (
     build_state_strip,
     build_temp_chart,
     compute_mode_text,
+    html_block,
     is_stream_live,
     state_badge_html,
     state_strip_legend_html,
@@ -62,7 +63,7 @@ st.set_page_config(
 
 # Single clearly separated CSS block
 st.markdown(
-    """
+    html_block("""
     <style>
     /* Hide the Streamlit status widget (bicycle/running animation) */
     [data-testid="stStatusWidget"] {
@@ -288,7 +289,7 @@ st.markdown(
         color: #e2e8f0;
     }
     </style>
-    """,
+    """),
     unsafe_allow_html=True,
 )
 
@@ -454,7 +455,7 @@ mode_chip_text = mode_info["chip_text"]
 pl_val = run_info.get("playlist", "test") if run_info else "test"
 
 st.markdown(
-    f"""
+    html_block(f"""
     <div class="header-container">
         <h1 class="header-title">Bearing Condition Monitor</h1>
         <div class="chip-group">
@@ -463,14 +464,14 @@ st.markdown(
             <span class="status-chip">Playlist: {pl_val}</span>
         </div>
     </div>
-    """,
+    """),
     unsafe_allow_html=True,
 )
 
 # ── Slim Info Bar ─────────────────────────────────────────────────────────────
 if stream_live:
     st.markdown(
-        f'<div class="info-bar">{mode_info["info_bar"]}</div>',
+        html_block(f'<div class="info-bar">{mode_info["info_bar"]}</div>'),
         unsafe_allow_html=True,
     )
 else:
@@ -478,7 +479,7 @@ else:
     last_run = mode_info["last_run_text"]
     extra = f"<br><span style='font-size:0.75rem;color:#64748b;'>{last_run}</span>" if last_run else ""
     st.markdown(
-        f'<div class="info-bar-muted">{idle_text}{extra}</div>',
+        html_block(f'<div class="info-bar-muted">{idle_text}{extra}</div>'),
         unsafe_allow_html=True,
     )
 
@@ -499,7 +500,7 @@ with c1:
 
     grp_cond = f"{latest_group}" + (f" &bull; {latest_condition}" if latest_condition and latest_condition != "N/A" else "")
     st.markdown(
-        f"""
+        html_block(f"""
         <div class="{kpi_card_class}">
             <div>
                 {kpi_prefix}
@@ -508,14 +509,14 @@ with c1:
             </div>
             <div class="kpi-sub">{grp_cond}<br>Window #{window_idx:05d}</div>
         </div>
-        """,
+        """),
         unsafe_allow_html=True,
     )
 
 with c2:
     health_color = '#10b981' if latest_health >= 70 else ('#f59e0b' if latest_health >= 50 else '#ef4444')
     st.markdown(
-        f"""
+        html_block(f"""
         <div class="{kpi_card_class}">
             <div>
                 {kpi_prefix}
@@ -529,7 +530,7 @@ with c2:
                 Display mapping: 50% at threshold, not a probability
             </div>
         </div>
-        """,
+        """),
         unsafe_allow_html=True,
     )
 
@@ -537,7 +538,7 @@ with c3:
     diff_val = latest_score - threshold
     diff_sign = "+" if diff_val >= 0 else ""
     st.markdown(
-        f"""
+        html_block(f"""
         <div class="{kpi_card_class}">
             <div>
                 {kpi_prefix}
@@ -549,7 +550,7 @@ with c3:
                 Ledoit-Wolf Mahalanobis distance
             </div>
         </div>
-        """,
+        """),
         unsafe_allow_html=True,
     )
 
@@ -557,7 +558,7 @@ with c4:
     state_names = {0: "NORMAL", 1: "WARNING", 2: "ALARM"}
     badge_disp = state_badge_html(latest_state)
     st.markdown(
-        f"""
+        html_block(f"""
         <div class="{kpi_card_class}">
             <div>
                 {kpi_prefix}
@@ -569,13 +570,13 @@ with c4:
                 Modbus coil 0 &amp; coil 1 trigger
             </div>
         </div>
-        """,
+        """),
         unsafe_allow_html=True,
     )
 
 with c5:
     st.markdown(
-        f"""
+        html_block(f"""
         <div class="{kpi_card_class}">
             <div>
                 {kpi_prefix}
@@ -587,7 +588,7 @@ with c5:
                 Budget: 250,000 &micro;s (0.25 s window)
             </div>
         </div>
-        """,
+        """),
         unsafe_allow_html=True,
     )
 
@@ -619,12 +620,12 @@ with col_plc:
         hb_color = "#10b981" if hb_alive else "#ef4444"
         hb_status_text = "Alive" if hb_alive else "Stale (>3s)"
         st.markdown(
-            f"""
+            html_block(f"""
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding:6px 10px; background-color:#1e293b; border-radius:6px; border:1px solid #334155;">
                 <span style="font-size:0.8rem; color:#94a3b8;">Heartbeat Monitor:</span>
                 <span style="font-size:0.8rem; font-weight:600; color:{hb_color};">● HR0 {hb_status_text}</span>
             </div>
-            """,
+            """),
             unsafe_allow_html=True,
         )
 
@@ -659,16 +660,16 @@ with col_plc:
             </tbody>
         </table>
         """
-        st.markdown(table_html, unsafe_allow_html=True)
+        st.markdown(html_block(table_html), unsafe_allow_html=True)
     else:
         st.markdown(
-            """
+            html_block("""
             <div class="plc-offline-card">
                 <h4>PLC simulator not reachable</h4>
                 <p>Start it with: <code>python src/plc/plc_simulator.py</code><br>
                 (add <code>--host 0.0.0.0 --port 5020</code> when the engine runs in Docker)</p>
             </div>
-            """,
+            """),
             unsafe_allow_html=True,
         )
 

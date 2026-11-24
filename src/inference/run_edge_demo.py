@@ -37,6 +37,8 @@ import sys
 import time
 from typing import Any
 
+import psutil
+
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -69,15 +71,38 @@ ALLREC_SUMMARY_JSON = ROOT / "results" / "demo" / "allrec_run_summary.json"
 RUN_INFO_JSON = ROOT / "results" / "demo" / "run_info.json"
 
 
+def check_running_guard(run_info_path: Path, force: bool = False) -> None:
+    """Guard against multiple concurrent runner instances."""
+    if force or not run_info_path.exists():
+        return
+    try:
+        with run_info_path.open("r", encoding="utf-8") as f:
+            info = json.load(f)
+        status = info.get("status", "running")
+        pid = info.get("pid")
+        if status == "running" and pid is not None:
+            if psutil.pid_exists(int(pid)):
+                print(
+                    f"[ERROR] Another runner is already running (PID {pid}, mode '{info.get('mode')}', "
+                    f"started at {info.get('started_at')}).\n"
+                    f"Use --force to override or stop the existing runner.",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+    except Exception as exc:
+        print(f"[WARN] Failed checking run guard: {exc}", file=sys.stderr)
+
+
 def write_run_info(out_path: Path, playlist: str, mode: str = "native", cpus: Any = None, memory_limit: Any = None) -> None:
     """Write run_info.json at runner startup."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     info = {
         "mode": mode,
+        "status": "running",
         "cpus": cpus,
         "memory_limit": memory_limit,
         "playlist": playlist,
-        "started_at": datetime.now().isoformat(),
+        "started_at": datetime.now().astimezone().isoformat(timespec="milliseconds"),
         "pid": os.getpid(),
     }
     with out_path.open("w", encoding="utf-8") as f:
@@ -180,7 +205,7 @@ def _append_live_csv(
     role_note: str = "",
     condition: str = "",
 ) -> None:
-    ts = datetime.now().isoformat(timespec="milliseconds")
+    ts = datetime.now().astimezone().isoformat(timespec="milliseconds")
     with csv_path.open("a", newline="", encoding="utf-8") as f:
         csv.writer(f).writerow([
             ts,
@@ -490,6 +515,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--summary-csv", type=Path, default=SUMMARY_CSV, help="Path to playlist summary CSV")
     parser.add_argument("--summary-json", type=Path, default=ALLREC_SUMMARY_JSON, help="Path to run summary JSON")
     parser.add_argument("--run-info", type=Path, default=RUN_INFO_JSON, help="Path to run info JSON output")
+    parser.add_argument("--force", action="store_true", help="Force run even if another runner is reported running in run_info.json")
     args = parser.parse_args(argv)
 
     if not INDEX_PATH.exists():
@@ -547,6 +573,8 @@ def main(argv: list[str] | None = None) -> None:
     if not file_list:
         print("No files to process.")
         sys.exit(1)
+
+    check_running_guard(Path(args.run_info), force=args.force)
 
     effective_playlist = "allrec" if is_allrec else (args.playlist if args.playlist else "test")
     write_run_info(Path(args.run_info), playlist=effective_playlist, mode="native", cpus=None, memory_limit=None)
