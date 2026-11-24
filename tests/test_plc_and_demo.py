@@ -585,6 +585,7 @@ def test_allrec_missing_file_failure_handling(tmp_path, monkeypatch):
             "--live-csv", str(test_csv),
             "--summary-csv", str(test_summary_csv),
             "--summary-json", str(test_summary_json),
+            "--run-info", str(tmp_path / "run_info.json"),
         ])
     assert excinfo.value.code != 0
 
@@ -599,6 +600,7 @@ def test_allrec_missing_file_failure_handling(tmp_path, monkeypatch):
         "--live-csv", str(test_csv),
         "--summary-csv", str(test_summary_csv),
         "--summary-json", str(test_summary_json),
+            "--run-info", str(tmp_path / "run_info.json"),
     ])
 
 

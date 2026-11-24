@@ -204,10 +204,10 @@ class PlcSimulator:
 class PlcClient:
     """Helper client to read/write PLC registers and coils via Modbus TCP."""
 
-    def __init__(self, host: str = DEFAULT_HOST, port: int = DEFAULT_PORT):
+    def __init__(self, host: str = DEFAULT_HOST, port: int = DEFAULT_PORT, timeout: float = 3.0):
         self.host = host
         self.port = port
-        self.client = ModbusTcpClient(self.host, port=self.port)
+        self.client = ModbusTcpClient(self.host, port=self.port, timeout=timeout)
 
     def connect(self) -> bool:
         return bool(self.client.connect())

@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Build the edge-runner Docker image and start it with resource limits.
 

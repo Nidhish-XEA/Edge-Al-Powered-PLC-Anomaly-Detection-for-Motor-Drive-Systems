@@ -357,8 +357,9 @@ def query_plc(host: str = "127.0.0.1", port: int = 5020, timeout: float = 1.0) -
             tags = client.read_all()
             client.close()
             return tags
-    except Exception:
-        pass
+    except Exception as exc:
+        import logging
+        logging.getLogger(__name__).debug("PLC query failed: %r", exc)
     return None
 
 
